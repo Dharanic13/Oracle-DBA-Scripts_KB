@@ -1,0 +1,2130 @@
+SQL>
+SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           AUTO
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+SQL>
+SQL> alter system set standby_file_management=manual;
+
+System altered.
+
+SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           MANUAL
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+SQL>
+SQL>
+SQL> select * from v$standby_log;
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#      BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM NEXT_CHANGE#
+---------- ---------------------------------------- ---------- ---------- ---------- ---------- ---------- --- ---------- ------------- --------- ------------
+NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+--------- ------------ --------- ----------
+        11 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        12 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        13 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        14 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        15 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        16 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        17 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        18 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        19 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        20 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+        21 UNASSIGNED                                        1          0 2147483648        512          0 YES UNASSIGNED
+                                          0
+
+
+11 rows selected.
+
+SQL>
+SQL> alter database drop standby logfile GROUP 11;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 12;
+
+Database altered.
+
+SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           MANUAL
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+SQL>
+SQL> alter database drop standby logfile GROUP 13;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 14;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 15;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 16;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 17;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 18;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 19;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 20;
+
+Database altered.
+
+SQL> alter database drop standby logfile GROUP 21;
+
+Database altered.
+
+SQL> select * from v$standby_log;
+
+no rows selected
+
+SQL>
+SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           MANUAL
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+SQL>
+SQL>
+SQL> alter database add standby logfile THREAD 1 GROUP 11 '/REDO1/FRMAMLDB/redolog/stdbyredo11.log'  SIZE 4096M;
+
+Database altered.
+
+SQL> set time on
+se11:38:55 SQL> t timing on
+11:38:57 SQL> alter database add standby logfile THREAD 1 GROUP 12 '/REDO2/FRMAMLDB/redolog/stdbyredo12.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:34.17
+11:39:40 SQL> alter database add standby logfile THREAD 1 GROUP 13 '/REDO3/FRMAMLDB/redolog/stdbyredo13.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:41.30
+11:40:24 SQL> alter database add standby logfile THREAD 1 GROUP 14 '/REDO1/FRMAMLDB/redolog/stdbyredo14.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:36.84
+11:43:54 SQL> alter database add standby logfile THREAD 1 GROUP 15 '/REDO2/FRMAMLDB/redolog/stdbyredo15.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:37.10
+11:44:33 SQL> alter database add standby logfile THREAD 1 GROUP 16 '/REDO3/FRMAMLDB/redolog/stdbyredo16.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:52.01
+11:45:28 SQL> alter database add standby logfile THREAD 1 GROUP 17 '/REDO1/FRMAMLDB/redolog/stdbyredo17.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:27.38
+11:46:16 SQL> alter database add standby logfile THREAD 1 GROUP 18 '/REDO2/FRMAMLDB/redolog/stdbyredo18.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:33.92
+11:48:52 SQL> alter database add standby logfile THREAD 1 GROUP 19 '/REDO3/FRMAMLDB/redolog/stdbyredo19.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:52.10
+11:50:18 SQL> alter database add standby logfile THREAD 1 GROUP 20 '/REDO1/FRMAMLDB/redolog/stdbyredo20.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:33.35
+11:51:07 SQL> alter database add standby logfile THREAD 1 GROUP 21 '/REDO2/FRMAMLDB/redolog/stdbyredo21.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:36.72
+11:51:54 SQL> alter database add standby logfile THREAD 1 GROUP 24 '/REDO3/FRMAMLDB/redolog/stdbyredo24.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:45.91
+11:53:02 SQL> alter database add standby logfile THREAD 1 GROUP 25 '/REDO1/FRMAMLDB/redolog/stdbyredo25.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:27.40
+11:53:32 SQL> select * from v$standby_log;
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#      BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM NEXT_CHANGE#
+---------- ---------------------------------------- ---------- ---------- ---------- ---------- ---------- --- ---------- ------------- --------- ------------
+NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+--------- ------------ --------- ----------
+        11 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        12 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        13 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        14 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        15 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        16 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        17 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        18 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        19 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        20 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        21 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        24 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        25 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+
+13 rows selected.
+
+Elapsed: 00:00:00.00
+11:53:51 SQL>
+11:53:52 SQL> select * from v$logfile;
+
+    GROUP# STATUS  TYPE    MEMBER                                             IS_     CON_ID
+---------- ------- ------- -------------------------------------------------- --- ----------
+         2         ONLINE  /REDO2/FRMAMLDB/redolog/redo_02a.log               NO           0
+         3         ONLINE  /REDO3/FRMAMLDB/redolog/redo_03a.log               NO           0
+         1         ONLINE  /REDO1/FRMAMLDB/redolog/redo_01a.log               NO           0
+         4         ONLINE  /REDO1/FRMAMLDB/redolog/redo_04a.log               NO           0
+         5         ONLINE  /REDO2/FRMAMLDB/redolog/redo_05a.log               NO           0
+         6         ONLINE  /REDO3/FRMAMLDB/redolog/redo_06a.log               NO           0
+         7         ONLINE  /REDO1/FRMAMLDB/redolog/redo_07a.log               NO           0
+         8         ONLINE  /REDO2/FRMAMLDB/redolog/redo_08a.log               NO           0
+         9         ONLINE  /REDO3/FRMAMLDB/redolog/redo_09a.log               NO           0
+        10         ONLINE  /REDO1/FRMAMLDB/redolog/redo_10a.log               NO           0
+        11         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo11.log            NO           0
+        12         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo12.log            NO           0
+        13         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo13.log            NO           0
+        14         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo14.log            NO           0
+        15         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo15.log            NO           0
+        16         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo16.log            NO           0
+        17         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo17.log            NO           0
+        18         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo18.log            NO           0
+        19         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo19.log            NO           0
+        20         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo20.log            NO           0
+        21         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo21.log            NO           0
+         2         ONLINE  /REDO3/FRMAMLDB/redolog/redo_02b.log               NO           0
+         3         ONLINE  /REDO1/FRMAMLDB/redolog/redo_03b.log               NO           0
+         4         ONLINE  /REDO2/FRMAMLDB/redolog/redo_04b.log               NO           0
+         5         ONLINE  /REDO3/FRMAMLDB/redolog/redo_05b.log               NO           0
+         6         ONLINE  /REDO1/FRMAMLDB/redolog/redo_06b.log               NO           0
+         7         ONLINE  /REDO2/FRMAMLDB/redolog/redo_07b.log               NO           0
+         8         ONLINE  /REDO3/FRMAMLDB/redolog/redo_08b.log               NO           0
+         9         ONLINE  /REDO1/FRMAMLDB/redolog/redo_09b.log               NO           0
+        10         ONLINE  /REDO2/FRMAMLDB/redolog/redo_10b.log               NO           0
+         1         ONLINE  /REDO2/FRMAMLDB/redolog/redo_01b.log               NO           0
+        22         ONLINE  /REDO1/FRMAMLDB/redolog/redo_22a.log               NO           0
+        22         ONLINE  /REDO2/FRMAMLDB/redolog/redo_22b.log               NO           0
+        23         ONLINE  /REDO3/FRMAMLDB/redolog/redo_23a.log               NO           0
+        23         ONLINE  /REDO1/FRMAMLDB/redolog/redo_23b.log               NO           0
+        24         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo24.log            NO           0
+        25         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo25.log            NO           0
+
+37 rows selected.
+
+Elapsed: 00:00:00.11
+11:55:20 SQL>
+11:55:21 SQL> 1
+  1* select * from v$logfile
+11:55:23 SQL>
+11:55:23 SQL> select * from v$logfile where TYPE='ONLINE' order by MEMBER;
+
+    GROUP# STATUS  TYPE    MEMBER                                             IS_     CON_ID
+---------- ------- ------- -------------------------------------------------- --- ----------
+         1         ONLINE  /REDO1/FRMAMLDB/redolog/redo_01a.log               NO           0
+         3         ONLINE  /REDO1/FRMAMLDB/redolog/redo_03b.log               NO           0
+         4         ONLINE  /REDO1/FRMAMLDB/redolog/redo_04a.log               NO           0
+         6         ONLINE  /REDO1/FRMAMLDB/redolog/redo_06b.log               NO           0
+         7         ONLINE  /REDO1/FRMAMLDB/redolog/redo_07a.log               NO           0
+         9         ONLINE  /REDO1/FRMAMLDB/redolog/redo_09b.log               NO           0
+        10         ONLINE  /REDO1/FRMAMLDB/redolog/redo_10a.log               NO           0
+        22         ONLINE  /REDO1/FRMAMLDB/redolog/redo_22a.log               NO           0
+        23         ONLINE  /REDO1/FRMAMLDB/redolog/redo_23b.log               NO           0
+         1         ONLINE  /REDO2/FRMAMLDB/redolog/redo_01b.log               NO           0
+         2         ONLINE  /REDO2/FRMAMLDB/redolog/redo_02a.log               NO           0
+         4         ONLINE  /REDO2/FRMAMLDB/redolog/redo_04b.log               NO           0
+         5         ONLINE  /REDO2/FRMAMLDB/redolog/redo_05a.log               NO           0
+         7         ONLINE  /REDO2/FRMAMLDB/redolog/redo_07b.log               NO           0
+         8         ONLINE  /REDO2/FRMAMLDB/redolog/redo_08a.log               NO           0
+        10         ONLINE  /REDO2/FRMAMLDB/redolog/redo_10b.log               NO           0
+        22         ONLINE  /REDO2/FRMAMLDB/redolog/redo_22b.log               NO           0
+         2         ONLINE  /REDO3/FRMAMLDB/redolog/redo_02b.log               NO           0
+         3         ONLINE  /REDO3/FRMAMLDB/redolog/redo_03a.log               NO           0
+         5         ONLINE  /REDO3/FRMAMLDB/redolog/redo_05b.log               NO           0
+         6         ONLINE  /REDO3/FRMAMLDB/redolog/redo_06a.log               NO           0
+         8         ONLINE  /REDO3/FRMAMLDB/redolog/redo_08b.log               NO           0
+         9         ONLINE  /REDO3/FRMAMLDB/redolog/redo_09a.log               NO           0
+        23         ONLINE  /REDO3/FRMAMLDB/redolog/redo_23a.log               NO           0
+
+24 rows selected.
+
+Elapsed: 00:00:00.03
+11:55:45 SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           MANUAL
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+11:56:05 SQL>
+a11:56:06 SQL> lter system set standby_file_management=auto;
+
+System altered.
+
+Elapsed: 00:00:00.04
+11:56:15 SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           AUTO
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+11:56:17 SQL>
+11:56:19 SQL>
+11:56:19 SQL> archive log list;
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            /Backup/FRMAMLDB/ARCHIVELOG
+Oldest online log sequence     188870
+Next log sequence to archive   188880
+Current log sequence           188881
+11:56:33 SQL>
+a11:56:34 SQL> lter system switch logfile;
+
+System altered.
+
+Elapsed: 00:00:00.14
+11:56:38 SQL> /
+
+System altered.
+
+Elapsed: 00:00:00.12
+11:56:39 SQL> /
+
+System altered.
+
+Elapsed: 00:00:00.30
+11:56:40 SQL>
+11:56:41 SQL> archive log list;
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            /Backup/FRMAMLDB/ARCHIVELOG
+Oldest online log sequence     188873
+Next log sequence to archive   188880
+Current log sequence           188884
+11:56:44 SQL>
+11:56:45 SQL> select * from v$logfile order by type;
+
+    GROUP# STATUS  TYPE    MEMBER                                             IS_     CON_ID
+---------- ------- ------- -------------------------------------------------- --- ----------
+         3         ONLINE  /REDO3/FRMAMLDB/redolog/redo_03a.log               NO           0
+         4         ONLINE  /REDO2/FRMAMLDB/redolog/redo_04b.log               NO           0
+        23         ONLINE  /REDO3/FRMAMLDB/redolog/redo_23a.log               NO           0
+        22         ONLINE  /REDO2/FRMAMLDB/redolog/redo_22b.log               NO           0
+        22         ONLINE  /REDO1/FRMAMLDB/redolog/redo_22a.log               NO           0
+         1         ONLINE  /REDO2/FRMAMLDB/redolog/redo_01b.log               NO           0
+        10         ONLINE  /REDO2/FRMAMLDB/redolog/redo_10b.log               NO           0
+         9         ONLINE  /REDO1/FRMAMLDB/redolog/redo_09b.log               NO           0
+         8         ONLINE  /REDO3/FRMAMLDB/redolog/redo_08b.log               NO           0
+         7         ONLINE  /REDO2/FRMAMLDB/redolog/redo_07b.log               NO           0
+         6         ONLINE  /REDO1/FRMAMLDB/redolog/redo_06b.log               NO           0
+         5         ONLINE  /REDO3/FRMAMLDB/redolog/redo_05b.log               NO           0
+         1         ONLINE  /REDO1/FRMAMLDB/redolog/redo_01a.log               NO           0
+         4         ONLINE  /REDO1/FRMAMLDB/redolog/redo_04a.log               NO           0
+         5         ONLINE  /REDO2/FRMAMLDB/redolog/redo_05a.log               NO           0
+         6         ONLINE  /REDO3/FRMAMLDB/redolog/redo_06a.log               NO           0
+         7         ONLINE  /REDO1/FRMAMLDB/redolog/redo_07a.log               NO           0
+         8         ONLINE  /REDO2/FRMAMLDB/redolog/redo_08a.log               NO           0
+         9         ONLINE  /REDO3/FRMAMLDB/redolog/redo_09a.log               NO           0
+        10         ONLINE  /REDO1/FRMAMLDB/redolog/redo_10a.log               NO           0
+         2         ONLINE  /REDO2/FRMAMLDB/redolog/redo_02a.log               NO           0
+         2         ONLINE  /REDO3/FRMAMLDB/redolog/redo_02b.log               NO           0
+         3         ONLINE  /REDO1/FRMAMLDB/redolog/redo_03b.log               NO           0
+        23         ONLINE  /REDO1/FRMAMLDB/redolog/redo_23b.log               NO           0
+        24         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo24.log            NO           0
+        21         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo21.log            NO           0
+        20         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo20.log            NO           0
+        25         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo25.log            NO           0
+        18         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo18.log            NO           0
+        17         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo17.log            NO           0
+        16         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo16.log            NO           0
+        15         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo15.log            NO           0
+        14         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo14.log            NO           0
+        13         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo13.log            NO           0
+        12         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo12.log            NO           0
+        11         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo11.log            NO           0
+        19         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo19.log            NO           0
+
+37 rows selected.
+
+Elapsed: 00:00:00.01
+11:59:08 SQL> archive log list;
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            /Backup/FRMAMLDB/ARCHIVELOG
+Oldest online log sequence     188879
+Next log sequence to archive   188889
+Current log sequence           188890
+12:12:59 SQL>
+12:13:55 SQL> alter system switch logfile;
+
+System altered.
+
+Elapsed: 00:00:00.17
+12:14:09 SQL> /
+
+System altered.
+
+Elapsed: 00:00:00.21
+12:14:11 SQL> /
+
+System altered.
+
+Elapsed: 00:00:00.13
+12:14:20 SQL>
+12:14:22 SQL> archive log list;
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            /Backup/FRMAMLDB/ARCHIVELOG
+Oldest online log sequence     188882
+Next log sequence to archive   188890
+Current log sequence           188893
+12:14:24 SQL>
+12:14:26 SQL> SELECT ARCH.THREAD# "Thread", ARCH.SEQUENCE# "Last Sequence Received", APPL.SEQUENCE# "Last Sequence Applied" FROM (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log group by thread#) ARCH, (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log where applied='YES' group by thread#) APPL;
+
+
+    Thread Last Sequence Received Last Sequence Applied
+---------- ---------------------- ---------------------
+         1                 188892                188874
+
+Elapsed: 00:00:00.34
+12:14:38 SQL> 12:14:38 SQL> SELECT ARCH.THREAD# "Thread", ARCH.SEQUENCE# "Last Sequence Received", APPL.SEQUENCE# "Last Sequence Applied" FROM (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log group by thread#) ARCH, (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log where applied='YES' group by thread#) APPL;
+
+    Thread Last Sequence Received Last Sequence Applied
+---------- ---------------------- ---------------------
+         1                 188892                188874
+
+Elapsed: 00:00:00.21
+12:14:39 SQL>
+12:14:40 SQL>
+13:11:38 SQL> /
+
+    Thread Last Sequence Received Last Sequence Applied
+---------- ---------------------- ---------------------
+         1                 188910                188908
+
+Elapsed: 00:00:00.26
+13:11:39 SQL> show parameter dg_broker;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_config_file1               string                           /Backup/FRMAMLDB/dr1FRMAMLDB.d
+                                                                      at
+dg_broker_config_file2               string                           /Backup/FRMAMLDB/dr2FRMAMLDB.d
+                                                                      at
+dg_broker_start                      boolean                          TRUE
+13:16:01 SQL>
+13:16:02 SQL>
+13:22:41 SQL>
+13:22:41 SQL> !ls -lrth /Backup/FRMAMLDB/dr1FRMAMLDB.d*
+-rw-r-----. 1 oracle oinstall 8.0K Jul 25 10:28 /Backup/FRMAMLDB/dr1FRMAMLDB.dat
+
+13:22:54 SQL>
+13:22:59 SQL> alter system set dg_broker_start=false scope=both;
+
+System altered.
+
+Elapsed: 00:00:02.02
+13:23:12 SQL> show parameter dg_broker;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_config_file1               string                           /Backup/FRMAMLDB/dr1FRMAMLDB.d
+                                                                      at
+dg_broker_config_file2               string                           /Backup/FRMAMLDB/dr2FRMAMLDB.d
+                                                                      at
+dg_broker_start                      boolean                          FALSE
+13:23:14 SQL>
+13:23:15 SQL> alter system set dg_broker_config_file1='/Backup/FRMAMLDB/dr1FRMAMLDB.dat' scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.16
+13:23:27 SQL> alter system set dg_broker_config_file2='/Backup/FRMAMLDB/dr2FRMAMLDB.dat' scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.23
+13:23:45 SQL> show parameter dg_broker;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_config_file1               string                           /Backup/FRMAMLDB/dr1FRMAMLDB.d
+                                                                      at
+dg_broker_config_file2               string                           /Backup/FRMAMLDB/dr2FRMAMLDB.d
+                                                                      at
+dg_broker_start                      boolean                          FALSE
+13:23:48 SQL>
+13:23:48 SQL> alter system set dg_broker_start=true scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.17
+13:24:01 SQL> show parameter dg_broker;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_config_file1               string                           /Backup/FRMAMLDB/dr1FRMAMLDB.d
+                                                                      at
+dg_broker_config_file2               string                           /Backup/FRMAMLDB/dr2FRMAMLDB.d
+                                                                      at
+dg_broker_start                      boolean                          TRUE
+13:24:03 SQL>
+13:28:02 SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.27.0.0.0
+[oracle@FRMAMLPROD dbs]$
+[oracle@FRMAMLPROD dbs]$
+[oracle@FRMAMLPROD dbs]$ env |grep ORA
+ORACLE_BASE=/ORACLE_DB/19c
+PWD=/ORACLE_DB/19c/product/dbhome_1/dbs
+ORACLE_HOME=/ORACLE_DB/19c/product/dbhome_1
+ORACLE_HOSTNAME=FRMAMLPROD
+CLASSPATH=/ORACLE_DB/19c/product/dbhome_1/jlib:/ORACLE_DB/19c/product/dbhome_1/rdbms/jlib
+LD_LIBRARY_PATH=/ORACLE_DB/19c/product/dbhome_1/lib:/lib:/usr/lib
+ORACLE_SID=FRMAMLDB
+PATH=/usr/sbin:/home/oracle/.local/bin:/home/oracle/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/oracle/.local/bin:/home/oracle/bin:/ORACLE_DB/19c/product/dbhome_1/bin:/ORACLE_DB/19c/product/dbhome_1/OPatch
+[oracle@FRMAMLPROD dbs]$
+[oracle@FRMAMLPROD dbs]$ dgmgrl
+DGMGRL for Linux: Release 19.0.0.0.0 - Production on Fri Jul 25 13:28:24 2025
+Version 19.27.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Welcome to DGMGRL, type "help" for information.
+DGMGRL>
+DGMGRL> connect sys
+Password:
+Connected to "FRMAMLDB"
+Connected as SYSDBA.
+DGMGRL>
+DGMGRL> show configuration
+ORA-16596: member not part of the Oracle Data Guard broker configuration
+
+Configuration details cannot be determined by DGMGRL
+DGMGRL>
+DGMGRL> create configuration FRMAMLDBDG as primary database is FRMAMLDB connect identifier is FRMAMLDB;
+Configuration "frmamldbdg" created with primary database "frmamldb"
+DGMGRL>
+DGMGRL> show configuration;
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb - Primary database
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+DISABLED
+
+DGMGRL>
+DGMGRL> add database FRMAMLDBDR as connect identifier is FRM_DR maintained as physical;
+Database "frmamldbdr" added
+DGMGRL> show configuration;
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+DISABLED
+
+DGMGRL>
+DGMGRL> show configuration;
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+DISABLED
+
+DGMGRL>
+DGMGRL>
+DGMGRL> ENABLE CONFIGURATION;
+Enabled.
+DGMGRL>
+DGMGRL> show configuration
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+      Warning: ORA-16809: multiple warnings detected for the member
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+WARNING   (status updated 39 seconds ago)
+
+DGMGRL>
+DGMGRL> SHOW DATABASE frmamldb
+
+Database - frmamldb
+
+  Role:               PRIMARY
+  Intended State:     TRANSPORT-ON
+  Instance(s):
+    FRMAMLDB
+
+Database Status:
+SUCCESS
+
+DGMGRL>
+DGMGRL> SHOW DATABASE frmamldbdr;
+
+Database - frmamldbdr
+
+  Role:               PHYSICAL STANDBY
+  Intended State:     APPLY-ON
+  Transport Lag:      5 minutes 46 seconds (computed 0 seconds ago)
+  Apply Lag:          12 minutes 24 seconds (computed 1 second ago)
+  Average Apply Rate: 156.09 MByte/s
+  Real Time Query:    OFF
+  Instance(s):
+    FRMAMLDB
+
+  Database Warning(s):
+    ORA-16853: apply lag has exceeded specified threshold
+    ORA-16855: transport lag has exceeded specified threshold
+
+Database Status:
+WARNING
+
+DGMGRL>
+DGMGRL> VALIDATE DATABASE frmamldb
+
+  Database Role:    Primary database
+
+  Ready for Switchover:  Yes
+
+  Flashback Database Status:
+    frmamldb:  Off
+
+  Managed by Clusterware:
+    frmamldb:  NO
+    Validating static connect identifier for the primary database frmamldb...
+Unable to connect to database using (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=FRMAMLPROD)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=FRMAMLDB_DGMGRL)(INSTANCE_NAME=FRMAMLDB)(SERVER=DEDICATED)(STATIC_SERVICE=TRUE)))
+ORA-12541: TNS:no listener
+
+Failed.
+    Warning: Ensure primary database's StaticConnectIdentifier property
+    is configured properly so that the primary database can be restarted
+    by DGMGRL after switchover
+
+DGMGRL> VALIDATE DATABASE frmamldbdr
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+Unable to connect to database using (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=FRMAMLPROD)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=FRMAMLDB_DGMGRL)(INSTANCE_NAME=FRMAMLDB)(SERVER=DEDICATED)(STATIC_SERVICE=TRUE)))
+ORA-12541: TNS:no listener
+
+Failed.
+    Warning: Ensure primary database's StaticConnectIdentifier property
+    is configured properly so that the primary database can be restarted
+    by DGMGRL after switchover
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        6 minutes 52 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+DGMGRL>
+DGMGRL> validate database verbose frmamldb;
+
+  Database Role:    Primary database
+
+  Ready for Switchover:  Yes
+
+  Flashback Database Status:
+    frmamldb:  Off
+
+  Capacity Information:
+    Database  Instances        Threads
+    frmamldb  1                1
+
+  Managed by Clusterware:
+    frmamldb:  NO
+    Validating static connect identifier for the primary database frmamldb...
+Unable to connect to database using (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=FRMAMLPROD)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=FRMAMLDB_DGMGRL)(INSTANCE_NAME=FRMAMLDB)(SERVER=DEDICATED)(STATIC_SERVICE=TRUE)))
+ORA-12541: TNS:no listener
+
+Failed.
+    Warning: Ensure primary database's StaticConnectIdentifier property
+    is configured properly so that the primary database can be restarted
+    by DGMGRL after switchover
+
+  Temporary Tablespace File Information:
+    frmamldb TEMP Files:  7
+
+  Data file Online Move in Progress:
+    frmamldb:  No
+
+  Transport-Related Information:
+    Transport On:  Yes
+
+  Log Files Cleared:
+    frmamldb Standby Redo Log Files:  Cleared
+
+DGMGRL>
+DGMGRL> show configuration
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+      Warning: ORA-16809: multiple warnings detected for the member
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+WARNING   (status updated 16 seconds ago)
+
+DGMGRL>  SHOW DATABASE frmamldb StaticConnectIdentifier;
+  StaticConnectIdentifier = '(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=FRMAMLPROD)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=FRMAMLDB_DGMGRL)(INSTANCE_NAME=FRMAMLDB)(SERVER=DEDICATED)))'
+DGMGRL>
+DGMGRL>
+DGMGRL>  SHOW DATABASE frmamldb StaticConnectIdentifier;
+  StaticConnectIdentifier = '(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=FRMAMLPROD)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=FRMAMLDB_DGMGRL)(INSTANCE_NAME=FRMAMLDB)(SERVER=DEDICATED)))'
+DGMGRL>
+DGMGRL>
+DGMGRL> edit database frmamldb set property StaticConnectIdentifier='frmamldb';
+Property "staticconnectidentifier" updated
+DGMGRL>
+DGMGRL> SHOW DATABASE frmamldb StaticConnectIdentifier;
+  StaticConnectIdentifier = 'frmamldb'
+DGMGRL>
+DGMGRL>
+DGMGRL> SHOW DATABASE frmamldbdr StaticConnectIdentifier;
+  StaticConnectIdentifier = '(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.123.83)(PORT=5555))(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.123.83)(PORT=1861)))(CONNECT_DATA=(SERVICE_NAME=FRMAMLDBDR_DGMGRL)(INSTANCE_NAME=FRMAMLDB)(SERVER=DEDICATED)))'
+DGMGRL>
+DGMGRL>
+DGMGRL> edit database frmamldbdr set property StaticConnectIdentifier='FRM_DR';
+Property "staticconnectidentifier" updated
+DGMGRL>
+DGMGRL> SHOW DATABASE frmamldbdr StaticConnectIdentifier;
+  StaticConnectIdentifier = 'FRM_DR'
+DGMGRL>
+DGMGRL>
+DGMGRL> SHOW DATABASE frmamldbdr StaticConnectIdentifier;
+  StaticConnectIdentifier = 'FRM_DR'
+DGMGRL>
+DGMGRL> show configuration
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+      Warning: ORA-16809: multiple warnings detected for the member
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+WARNING   (status updated 57 seconds ago)
+
+DGMGRL>
+DGMGRL> validate database verbose frmamldb
+
+  Database Role:    Primary database
+
+  Ready for Switchover:  Yes
+
+  Flashback Database Status:
+    frmamldb:  Off
+
+  Capacity Information:
+    Database  Instances        Threads
+    frmamldb  1                1
+
+  Managed by Clusterware:
+    frmamldb:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Temporary Tablespace File Information:
+    frmamldb TEMP Files:  7
+
+  Data file Online Move in Progress:
+    frmamldb:  No
+
+  Transport-Related Information:
+    Transport On:  Yes
+
+  Log Files Cleared:
+    frmamldb Standby Redo Log Files:  Cleared
+
+DGMGRL>
+DGMGRL> validate database verbose frmamldbdr;
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Capacity Information:
+    Database    Instances        Threads
+    frmamldb    1                1
+    frmamldbdr  1                1
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Temporary Tablespace File Information:
+    frmamldb TEMP Files:    7
+    frmamldbdr TEMP Files:  7
+
+  Data file Online Move in Progress:
+    frmamldb:    No
+    frmamldbdr:  No
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        9 minutes 14 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+  Transport-Related Information:
+    Transport On:  Yes
+    Gap Status:    No Gap
+    Transport Lag:  9 minutes 14 seconds (computed 0 seconds ago)
+    Transport Status:  Success
+
+  Log Files Cleared:
+    frmamldb Standby Redo Log Files:    Cleared
+    frmamldbdr Online Redo Log Files:   Cleared
+    frmamldbdr Standby Redo Log Files:  Available
+
+  Current Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (frmamldb)              (frmamldbdr)
+    1         12                      13                      Sufficient SRLs
+
+  Future Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (frmamldbdr)            (frmamldb)
+    1         12                      13                      Sufficient SRLs
+
+  Current Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (frmamldb)                (frmamldbdr)
+    1          0 Bytes                   0 Bytes
+
+  Future Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (frmamldbdr)              (frmamldb)
+    1          0 Bytes                   0 Bytes
+
+  Apply-Related Property Settings:
+    Property                        frmamldb Value           frmamldbdr Value
+    DelayMins                       0                        0
+    ApplyParallel                   AUTO                     AUTO
+    ApplyInstances                  0                        0
+
+  Transport-Related Property Settings:
+    Property                        frmamldb Value           frmamldbdr Value
+    LogShipping                     ON                       ON
+    LogXptMode                      ASYNC                    ASYNC
+    Dependency                      <empty>                  <empty>
+    DelayMins                       0                        0
+    Binding                         optional                 OPTIONAL
+    MaxFailure                      0                        0
+    ReopenSecs                      300                      300
+    NetTimeout                      30                       30
+    RedoCompression                 DISABLE                  DISABLE
+
+DGMGRL>
+DGMGRL> show configuration frmamldb
+Error: ORA-16606: unable to find property "frmamldb"
+
+DGMGRL> validate database frmamldbdr
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        11 minutes 58 seconds (computed 1 second ago)
+    Apply Delay:      0 minutes
+
+DGMGRL>
+DGMGRL>
+DGMGRL> show configuration;
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+      Warning: ORA-16809: multiple warnings detected for the member
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+WARNING   (status updated 36 seconds ago)
+
+DGMGRL>
+DGMGRL> validate network configuration for  frmamldb;
+Connecting to instance "FRMAMLDB" on database "frmamldb" ...
+Connected to "FRMAMLDB"
+Checking connectivity from instance "FRMAMLDB" on database "frmamldb" to instance "FRMAMLDB" on database "frmamldbdr"...
+Succeeded.
+Connecting to instance "FRMAMLDB" on database "frmamldbdr" ...
+Connected to "FRMAMLDBDR"
+Checking connectivity from instance "FRMAMLDB" on database "frmamldbdr" to instance "FRMAMLDB" on database "frmamldb"...
+Succeeded.
+
+Oracle Clusterware is not configured on database "frmamldb".
+Connecting to database "frmamldb" using static connect identifier "(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=172.16.209.56)(PORT=5555)))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FRMAMLDB)(CID=(PROGRAM=dgmgrl)(HOST=FRMAMLPROD)(USER=oracle))(STATIC_SERVICE=TRUE)))" ...
+Succeeded.
+The static connect identifier allows for a connection to database "frmamldb".
+
+DGMGRL>
+DGMGRL> validate network configuration for frmamldbdr
+Connecting to instance "FRMAMLDB" on database "frmamldbdr" ...
+Connected to "FRMAMLDBDR"
+Checking connectivity from instance "FRMAMLDB" on database "frmamldbdr" to instance "FRMAMLDB" on database "frmamldb"...
+Succeeded.
+Connecting to instance "FRMAMLDB" on database "frmamldb" ...
+Connected to "FRMAMLDB"
+Checking connectivity from instance "FRMAMLDB" on database "frmamldb" to instance "FRMAMLDB" on database "frmamldbdr"...
+Succeeded.
+
+Oracle Clusterware is not configured on database "frmamldbdr".
+Connecting to database "frmamldbdr" using static connect identifier "(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.123.83)(PORT=5555)))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FRMAMLDB)(CID=(PROGRAM=dgmgrl)(HOST=FRMAMLPROD)(USER=oracle))(STATIC_SERVICE=TRUE)))" ...
+Succeeded.
+The static connect identifier allows for a connection to database "frmamldbdr".
+
+DGMGRL>
+DGMGRL>
+DGMGRL> VALIDATE STATIC CONNECT IDENTIFIER FOR ALL;
+Oracle Clusterware is not configured on database "frmamldb".
+Connecting to database "frmamldb" using static connect identifier "(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=172.16.209.56)(PORT=5555)))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FRMAMLDB)(CID=(PROGRAM=dgmgrl)(HOST=FRMAMLPROD)(USER=oracle))(STATIC_SERVICE=TRUE)))" ...
+Succeeded.
+The static connect identifier allows for a connection to database "frmamldb".
+
+Oracle Clusterware is not configured on database "frmamldbdr".
+Connecting to database "frmamldbdr" using static connect identifier "(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.123.83)(PORT=5555)))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FRMAMLDB)(CID=(PROGRAM=dgmgrl)(HOST=FRMAMLPROD)(USER=oracle))(STATIC_SERVICE=TRUE)))" ...
+Succeeded.
+The static connect identifier allows for a connection to database "frmamldbdr".
+
+DGMGRL>
+DGMGRL>
+DGMGRL>
+DGMGRL> select name,open_mode,database_role,switchover_status from v$database;
+Unrecognized command "select", try "help"
+DGMGRL>
+DGMGRL>
+DGMGRL> VALIDATE DATABASE frmamldbdr
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        7 minutes 36 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+DGMGRL>
+DGMGRL> VALIDATE DATABASE frmamldbdr
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        7 minutes 46 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+DGMGRL>
+DGMGRL> VALIDATE DATABASE frmamldbdr
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        8 minutes 8 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+DGMGRL> show configuration;
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+      Warning: ORA-16809: multiple warnings detected for the member
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+WARNING   (status updated 32 seconds ago)
+
+DGMGRL>
+DGMGRL>
+DGMGRL> VALIDATE DATABASE frmamldbdr
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        9 minutes 50 seconds (computed 1 second ago)
+    Apply Delay:      0 minutes
+
+DGMGRL> show configuration
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+      Warning: ORA-16809: multiple warnings detected for the member
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+WARNING   (status updated 30 seconds ago)
+
+DGMGRL>
+DGMGRL> disable configuration;
+Disabled.
+DGMGRL>  show configuration
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+DISABLED
+
+DGMGRL>
+DGMGRL> enable configuration
+Enabled.
+DGMGRL>
+DGMGRL> show configuration
+
+Configuration - frmamldbdg
+
+  Protection Mode: MaxPerformance
+  Members:
+  frmamldb   - Primary database
+    frmamldbdr - Physical standby database
+      Warning: ORA-16809: multiple warnings detected for the member
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+WARNING   (status updated 20 seconds ago)
+
+DGMGRL>
+DGMGRL>  validate database verbose frmamldbdr;
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Capacity Information:
+    Database    Instances        Threads
+    frmamldb    1                1
+    frmamldbdr  1                1
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Temporary Tablespace File Information:
+    frmamldb TEMP Files:    7
+    frmamldbdr TEMP Files:  7
+
+  Data file Online Move in Progress:
+    frmamldb:    No
+    frmamldbdr:  No
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        11 minutes 20 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+  Transport-Related Information:
+    Transport On:  Yes
+    Gap Status:    No Gap
+    Transport Lag:  11 minutes 20 seconds (computed 0 seconds ago)
+    Transport Status:  Success
+
+  Log Files Cleared:
+    frmamldb Standby Redo Log Files:    Cleared
+    frmamldbdr Online Redo Log Files:   Cleared
+    frmamldbdr Standby Redo Log Files:  Available
+
+  Current Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (frmamldb)              (frmamldbdr)
+    1         12                      13                      Sufficient SRLs
+
+  Future Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (frmamldbdr)            (frmamldb)
+    1         12                      13                      Sufficient SRLs
+
+  Current Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (frmamldb)                (frmamldbdr)
+    1          0 Bytes                   0 Bytes
+
+  Future Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (frmamldbdr)              (frmamldb)
+    1          0 Bytes                   0 Bytes
+
+  Apply-Related Property Settings:
+    Property                        frmamldb Value           frmamldbdr Value
+    DelayMins                       0                        0
+    ApplyParallel                   AUTO                     AUTO
+    ApplyInstances                  0                        0
+
+  Transport-Related Property Settings:
+    Property                        frmamldb Value           frmamldbdr Value
+    LogShipping                     ON                       ON
+    LogXptMode                      ASYNC                    ASYNC
+    Dependency                      <empty>                  <empty>
+    DelayMins                       0                        0
+    Binding                         optional                 OPTIONAL
+    MaxFailure                      0                        0
+    ReopenSecs                      300                      300
+    NetTimeout                      30                       30
+    RedoCompression                 DISABLE                  DISABLE
+
+DGMGRL>
+DGMGRL>
+DGMGRL>
+DGMGRL>     1          0 Bytes                   0 Bytes
+
+  Future Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (frmamldbdr)              (frmamldb)
+    1          0 Bytes                   0 Bytes
+Unrecognized command "1", try "help"
+DGMGRL> DGMGRL> Unrecognized command "future", try "help"
+DGMGRL> Unrecognized command "thread", try "help"
+DGMGRL> Unrecognized command "log", try "help"
+DGMGRL> Unrecognized command "(frmamldbdr)", try "help"
+DGMGRL> Unrecognized command "1", try "help"
+DGMGRL>
+DGMGRL>
+DGMGRL> validate database verbose frmamldb
+
+  Database Role:    Primary database
+
+  Ready for Switchover:  Yes
+
+  Flashback Database Status:
+    frmamldb:  Off
+
+  Capacity Information:
+    Database  Instances        Threads
+    frmamldb  1                1
+
+  Managed by Clusterware:
+    frmamldb:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Temporary Tablespace File Information:
+    frmamldb TEMP Files:  7
+
+  Data file Online Move in Progress:
+    frmamldb:  No
+
+  Transport-Related Information:
+    Transport On:  Yes
+
+  Log Files Cleared:
+    frmamldb Standby Redo Log Files:  Cleared
+
+DGMGRL>
+DGMGRL> validate database verbose frmamldbdr
+
+  Database Role:     Physical standby database
+  Primary Database:  frmamldb
+
+  Ready for Switchover:  No
+    The current transport lag exceeds the lag limit specified with the TransportLagThreshold property.
+    The current apply lag exceeds the lag limit specified with the ApplyLagThreshold property.
+
+  Ready for Failover:    Yes (Primary Running)
+
+  Flashback Database Status:
+    frmamldb  :  Off
+    frmamldbdr:  Off
+
+  Capacity Information:
+    Database    Instances        Threads
+    frmamldb    1                1
+    frmamldbdr  1                1
+
+  Managed by Clusterware:
+    frmamldb  :  NO
+    frmamldbdr:  NO
+    Validating static connect identifier for the primary database frmamldb...
+    The static connect identifier allows for a connection to database "frmamldb".
+
+  Temporary Tablespace File Information:
+    frmamldb TEMP Files:    7
+    frmamldbdr TEMP Files:  7
+
+  Data file Online Move in Progress:
+    frmamldb:    No
+    frmamldbdr:  No
+
+  Standby Apply-Related Information:
+    Apply State:      Running
+    Apply Lag:        6 minutes 41 seconds (computed 0 seconds ago)
+    Apply Delay:      0 minutes
+
+  Transport-Related Information:
+    Transport On:  Yes
+    Gap Status:    No Gap
+    Transport Lag:  6 minutes 5 seconds (computed 0 seconds ago)
+    Transport Status:  Success
+
+  Log Files Cleared:
+    frmamldb Standby Redo Log Files:    Cleared
+    frmamldbdr Online Redo Log Files:   Cleared
+    frmamldbdr Standby Redo Log Files:  Available
+
+  Current Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (frmamldb)              (frmamldbdr)
+    1         12                      13                      Sufficient SRLs
+
+  Future Log File Groups Configuration:
+    Thread #  Online Redo Log Groups  Standby Redo Log Groups Status
+              (frmamldbdr)            (frmamldb)
+    1         12                      13                      Sufficient SRLs
+
+  Current Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (frmamldb)                (frmamldbdr)
+    1          0 Bytes                   0 Bytes
+
+  Future Configuration Log File Sizes:
+    Thread #   Smallest Online Redo      Smallest Standby Redo
+               Log File Size             Log File Size
+               (frmamldbdr)              (frmamldb)
+    1          0 Bytes                   0 Bytes
+
+  Apply-Related Property Settings:
+    Property                        frmamldb Value           frmamldbdr Value
+    DelayMins                       0                        0
+    ApplyParallel                   AUTO                     AUTO
+    ApplyInstances                  0                        0
+
+  Transport-Related Property Settings:
+    Property                        frmamldb Value           frmamldbdr Value
+    LogShipping                     ON                       ON
+    LogXptMode                      ASYNC                    ASYNC
+    Dependency                      <empty>                  <empty>
+    DelayMins                       0                        0
+    Binding                         optional                 OPTIONAL
+    MaxFailure                      0                        0
+    ReopenSecs                      300                      300
+    NetTimeout                      30                       30
+    RedoCompression                 DISABLE                  DISABLE
+
+DGMGRL>
+
+
+===========STANDBY=================
+
+[oracle@DRFRMAMLPROD redolog]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Fri Jul 25 12:04:45 2025
+Version 19.27.0.0.0
+
+Copyright (c) 1982, 2024, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.27.0.0.0
+
+SQL>
+set tiSQL> me on
+set12:04:49 SQL>  timing on
+c12:04:51 SQL> ol member for a50
+12:04:54 SQL> set lines 165 pages 9999
+s12:05:00 SQL> elect * from v$logfile;
+
+    GROUP# STATUS  TYPE    MEMBER                                             IS_     CON_ID
+---------- ------- ------- -------------------------------------------------- --- ----------
+         2         ONLINE  /REDO2/FRMAMLDB/redolog/redo_02a.log               NO           0
+         3         ONLINE  /REDO3/FRMAMLDB/redolog/redo_03a.log               NO           0
+         1         ONLINE  /REDO1/FRMAMLDB/redolog/redo_01a.log               NO           0
+         4         ONLINE  /REDO1/FRMAMLDB/redolog/redo_04a.log               NO           0
+         5         ONLINE  /REDO2/FRMAMLDB/redolog/redo_05a.log               NO           0
+         6         ONLINE  /REDO3/FRMAMLDB/redolog/redo_06a.log               NO           0
+         7         ONLINE  /REDO1/FRMAMLDB/redolog/redo_07a.log               NO           0
+         8         ONLINE  /REDO2/FRMAMLDB/redolog/redo_08a.log               NO           0
+         9         ONLINE  /REDO3/FRMAMLDB/redolog/redo_09a.log               NO           0
+        10         ONLINE  /REDO1/FRMAMLDB/redolog/redo_10a.log               NO           0
+         2         ONLINE  /REDO3/FRMAMLDB/redolog/redo_02b.log               NO           0
+         3         ONLINE  /REDO1/FRMAMLDB/redolog/redo_03b.log               NO           0
+         4         ONLINE  /REDO2/FRMAMLDB/redolog/redo_04b.log               NO           0
+         5         ONLINE  /REDO3/FRMAMLDB/redolog/redo_05b.log               NO           0
+         6         ONLINE  /REDO1/FRMAMLDB/redolog/redo_06b.log               NO           0
+         7         ONLINE  /REDO2/FRMAMLDB/redolog/redo_07b.log               NO           0
+         8         ONLINE  /REDO3/FRMAMLDB/redolog/redo_08b.log               NO           0
+         9         ONLINE  /REDO1/FRMAMLDB/redolog/redo_09b.log               NO           0
+        10         ONLINE  /REDO2/FRMAMLDB/redolog/redo_10b.log               NO           0
+         1         ONLINE  /REDO2/FRMAMLDB/redolog/redo_01b.log               NO           0
+        22         ONLINE  /REDO1/FRMAMLDB/redolog/redo_22a.log               NO           0
+        22         ONLINE  /REDO2/FRMAMLDB/redolog/redo_22b.log               NO           0
+        23         ONLINE  /REDO3/FRMAMLDB/redolog/redo_23a.log               NO           0
+        23         ONLINE  /REDO1/FRMAMLDB/redolog/redo_23b.log               NO           0
+
+24 rows selected.
+
+Elapsed: 00:00:00.01
+12:05:04 SQL> select * from v$standby_log;
+
+no rows selected
+
+Elapsed: 00:00:00.01
+12:05:11 SQL>
+12:05:12 SQL> alter database add standby logfile THREAD 1 GROUP 11 '/REDO1/FRMAMLDB/redolog/stdbyredo11.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:17.64
+12:05:41 SQL> alter database add standby logfile THREAD 1 GROUP 12 '/REDO2/FRMAMLDB/redolog/stdbyredo12.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:17.35
+12:06:02 SQL> alter database add standby logfile THREAD 1 GROUP 13 '/REDO3/FRMAMLDB/redolog/stdbyredo13.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:17.27
+12:06:25 SQL> alter database add standby logfile THREAD 1 GROUP 14 '/REDO1/FRMAMLDB/redolog/stdbyredo14.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:18.20
+12:06:49 SQL> alter database add standby logfile THREAD 1 GROUP 15 '/REDO2/FRMAMLDB/redolog/stdbyredo15.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:19.83
+12:07:39 SQL> alter database add standby logfile THREAD 1 GROUP 16 '/REDO3/FRMAMLDB/redolog/stdbyredo16.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:17.80
+12:08:20 SQL>
+12:09:07 SQL> alter database add standby logfile THREAD 1 GROUP 17 '/REDO1/FRMAMLDB/redolog/stdbyredo17.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:17.50
+12:09:30 SQL> alter database add standby logfile THREAD 1 GROUP 18 '/REDO2/FRMAMLDB/redolog/stdbyredo18.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:17.89
+12:09:51 SQL> alter database add standby logfile THREAD 1 GROUP 19 '/REDO3/FRMAMLDB/redolog/stdbyredo19.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:17.88
+12:10:12 SQL> alter database add standby logfile THREAD 1 GROUP 20 '/REDO1/FRMAMLDB/redolog/stdbyredo20.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:19.52
+12:10:35 SQL> alter database add standby logfile THREAD 1 GROUP 21 '/REDO2/FRMAMLDB/redolog/stdbyredo21.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:20.73
+12:10:58 SQL> alter database add standby logfile THREAD 1 GROUP 24 '/REDO3/FRMAMLDB/redolog/stdbyredo24.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:19.77
+12:11:21 SQL> alter database add standby logfile THREAD 1 GROUP 25 '/REDO1/FRMAMLDB/redolog/stdbyredo25.log'  SIZE 4096M;
+
+Database altered.
+
+Elapsed: 00:00:18.27
+12:11:42 SQL> select * from v$standby_log;
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#      BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM NEXT_CHANGE#
+---------- ---------------------------------------- ---------- ---------- ---------- ---------- ---------- --- ---------- ------------- --------- ------------
+NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+--------- ------------ --------- ----------
+        11 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        12 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        13 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        14 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        15 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        16 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        17 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        18 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        19 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        20 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        21 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        24 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+        25 UNASSIGNED                                        1          0 4294967296        512          0 YES UNASSIGNED
+                                          0
+
+
+13 rows selected.
+
+Elapsed: 00:00:00.01
+12:11:48 SQL>
+12:11:50 SQL> seelect * from v$logfile;
+SP2-0734: unknown command beginning "seelect * ..." - rest of line ignored.
+12:12:15 SQL>
+s12:12:16 SQL> elect * from v$logfile;
+
+    GROUP# STATUS  TYPE    MEMBER                                             IS_     CON_ID
+---------- ------- ------- -------------------------------------------------- --- ----------
+         2         ONLINE  /REDO2/FRMAMLDB/redolog/redo_02a.log               NO           0
+         3         ONLINE  /REDO3/FRMAMLDB/redolog/redo_03a.log               NO           0
+         1         ONLINE  /REDO1/FRMAMLDB/redolog/redo_01a.log               NO           0
+         4         ONLINE  /REDO1/FRMAMLDB/redolog/redo_04a.log               NO           0
+         5         ONLINE  /REDO2/FRMAMLDB/redolog/redo_05a.log               NO           0
+         6         ONLINE  /REDO3/FRMAMLDB/redolog/redo_06a.log               NO           0
+         7         ONLINE  /REDO1/FRMAMLDB/redolog/redo_07a.log               NO           0
+         8         ONLINE  /REDO2/FRMAMLDB/redolog/redo_08a.log               NO           0
+         9         ONLINE  /REDO3/FRMAMLDB/redolog/redo_09a.log               NO           0
+        10         ONLINE  /REDO1/FRMAMLDB/redolog/redo_10a.log               NO           0
+        11         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo11.log            NO           0
+        12         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo12.log            NO           0
+        13         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo13.log            NO           0
+        14         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo14.log            NO           0
+        15         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo15.log            NO           0
+        16         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo16.log            NO           0
+        17         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo17.log            NO           0
+        18         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo18.log            NO           0
+        19         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo19.log            NO           0
+        20         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo20.log            NO           0
+        21         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo21.log            NO           0
+         2         ONLINE  /REDO3/FRMAMLDB/redolog/redo_02b.log               NO           0
+         3         ONLINE  /REDO1/FRMAMLDB/redolog/redo_03b.log               NO           0
+         4         ONLINE  /REDO2/FRMAMLDB/redolog/redo_04b.log               NO           0
+         5         ONLINE  /REDO3/FRMAMLDB/redolog/redo_05b.log               NO           0
+         6         ONLINE  /REDO1/FRMAMLDB/redolog/redo_06b.log               NO           0
+         7         ONLINE  /REDO2/FRMAMLDB/redolog/redo_07b.log               NO           0
+         8         ONLINE  /REDO3/FRMAMLDB/redolog/redo_08b.log               NO           0
+         9         ONLINE  /REDO1/FRMAMLDB/redolog/redo_09b.log               NO           0
+        10         ONLINE  /REDO2/FRMAMLDB/redolog/redo_10b.log               NO           0
+         1         ONLINE  /REDO2/FRMAMLDB/redolog/redo_01b.log               NO           0
+        22         ONLINE  /REDO1/FRMAMLDB/redolog/redo_22a.log               NO           0
+        22         ONLINE  /REDO2/FRMAMLDB/redolog/redo_22b.log               NO           0
+        23         ONLINE  /REDO3/FRMAMLDB/redolog/redo_23a.log               NO           0
+        23         ONLINE  /REDO1/FRMAMLDB/redolog/redo_23b.log               NO           0
+        24         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo24.log            NO           0
+        25         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo25.log            NO           0
+
+37 rows selected.
+
+Elapsed: 00:00:00.01
+12:12:17 SQL> elect * from v$logfile order by type
+;SP2-0734: unknown command beginning "elect * fr..." - rest of line ignored.
+12:12:26 SQL>
+  1* select * from v$logfile
+12:12:26 SQL>
+12:12:28 SQL> select * from v$logfile order by type;
+
+    GROUP# STATUS  TYPE    MEMBER                                             IS_     CON_ID
+---------- ------- ------- -------------------------------------------------- --- ----------
+         3         ONLINE  /REDO3/FRMAMLDB/redolog/redo_03a.log               NO           0
+         4         ONLINE  /REDO2/FRMAMLDB/redolog/redo_04b.log               NO           0
+        23         ONLINE  /REDO3/FRMAMLDB/redolog/redo_23a.log               NO           0
+        22         ONLINE  /REDO2/FRMAMLDB/redolog/redo_22b.log               NO           0
+        22         ONLINE  /REDO1/FRMAMLDB/redolog/redo_22a.log               NO           0
+         1         ONLINE  /REDO2/FRMAMLDB/redolog/redo_01b.log               NO           0
+        10         ONLINE  /REDO2/FRMAMLDB/redolog/redo_10b.log               NO           0
+         9         ONLINE  /REDO1/FRMAMLDB/redolog/redo_09b.log               NO           0
+         8         ONLINE  /REDO3/FRMAMLDB/redolog/redo_08b.log               NO           0
+         7         ONLINE  /REDO2/FRMAMLDB/redolog/redo_07b.log               NO           0
+         6         ONLINE  /REDO1/FRMAMLDB/redolog/redo_06b.log               NO           0
+         5         ONLINE  /REDO3/FRMAMLDB/redolog/redo_05b.log               NO           0
+         1         ONLINE  /REDO1/FRMAMLDB/redolog/redo_01a.log               NO           0
+         4         ONLINE  /REDO1/FRMAMLDB/redolog/redo_04a.log               NO           0
+         5         ONLINE  /REDO2/FRMAMLDB/redolog/redo_05a.log               NO           0
+         6         ONLINE  /REDO3/FRMAMLDB/redolog/redo_06a.log               NO           0
+         7         ONLINE  /REDO1/FRMAMLDB/redolog/redo_07a.log               NO           0
+         8         ONLINE  /REDO2/FRMAMLDB/redolog/redo_08a.log               NO           0
+         9         ONLINE  /REDO3/FRMAMLDB/redolog/redo_09a.log               NO           0
+        10         ONLINE  /REDO1/FRMAMLDB/redolog/redo_10a.log               NO           0
+         2         ONLINE  /REDO2/FRMAMLDB/redolog/redo_02a.log               NO           0
+         2         ONLINE  /REDO3/FRMAMLDB/redolog/redo_02b.log               NO           0
+         3         ONLINE  /REDO1/FRMAMLDB/redolog/redo_03b.log               NO           0
+        23         ONLINE  /REDO1/FRMAMLDB/redolog/redo_23b.log               NO           0
+        24         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo24.log            NO           0
+        21         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo21.log            NO           0
+        20         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo20.log            NO           0
+        25         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo25.log            NO           0
+        18         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo18.log            NO           0
+        17         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo17.log            NO           0
+        16         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo16.log            NO           0
+        15         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo15.log            NO           0
+        14         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo14.log            NO           0
+        13         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo13.log            NO           0
+        12         STANDBY /REDO2/FRMAMLDB/redolog/stdbyredo12.log            NO           0
+        11         STANDBY /REDO1/FRMAMLDB/redolog/stdbyredo11.log            NO           0
+        19         STANDBY /REDO3/FRMAMLDB/redolog/stdbyredo19.log            NO           0
+
+37 rows selected.
+
+Elapsed: 00:00:00.00
+12:12:35 SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           MANUAL
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+12:12:54 SQL>
+12:13:01 SQL> alter system set standby_file_management=auto;
+
+System altered.
+
+Elapsed: 00:00:00.01
+12:13:06 SQL> show parameter standby
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+enabled_PDBs_on_standby              string                           *
+standby_db_preserve_states           string                           NONE
+standby_file_management              string                           AUTO
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+12:13:09 SQL>
+12:13:11 SQL>
+12:13:11 SQL> recover managed standby database cancel;
+ORA-16136: Managed Standby Recovery not active
+
+
+12:13:24 SQL>
+12:13:26 SQL> recover managed standby database disconnect from session;
+Media recovery complete.
+12:13:41 SQL> set lines 165
+select process, pid, client_process,status,group#,sequence#,block# from v$managed_standby;
+12:13:45 SQL>
+PROCESS   PID                      CLIENT_P STATUS       GROUP#                                    SEQUENCE#     BLOCK#
+--------- ------------------------ -------- ------------ ---------------------------------------- ---------- ----------
+ARCH      1852809                  ARCH     CONNECTED    N/A                                               0          0
+DGRD      1852811                  N/A      ALLOCATED    N/A                                               0          0
+DGRD      1852814                  N/A      ALLOCATED    N/A                                               0          0
+ARCH      1852816                  ARCH     CONNECTED    N/A                                               0          0
+ARCH      1852818                  ARCH     CONNECTED    N/A                                               0          0
+ARCH      1852820                  ARCH     CONNECTED    N/A                                               0          0
+MRP0      2569450                  N/A      APPLYING_LOG N/A                                          188874     524259
+RFS       2328154                  Archival IDLE         N/A                                               0          0
+RFS       2329342                  LGWR     RECEIVING    1                                            188886    5128194
+RFS       2447404                  UNKNOWN  RECEIVING    N/A                                          188885    5380097
+RFS       2450804                  UNKNOWN  RECEIVING    N/A                                          188887    1847297
+RFS       2464075                  UNKNOWN  RECEIVING    N/A                                          188888    1060865
+RFS       2467280                  UNKNOWN  RECEIVING    N/A                                          188889      10241
+RFS       2478136                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2500859                  UNKNOWN  RECEIVING    N/A                                          188880    7055361
+RFS       2505717                  UNKNOWN  RECEIVING    N/A                                          188884    4548609
+
+16 rows selected.
+
+Elapsed: 00:00:00.00
+12:13:45 SQL>
+12:13:52 SQL> /
+
+PROCESS   PID                      CLIENT_P STATUS       GROUP#                                    SEQUENCE#     BLOCK#
+--------- ------------------------ -------- ------------ ---------------------------------------- ---------- ----------
+ARCH      1852809                  ARCH     CONNECTED    N/A                                               0          0
+DGRD      1852811                  N/A      ALLOCATED    N/A                                               0          0
+DGRD      1852814                  N/A      ALLOCATED    N/A                                               0          0
+ARCH      1852816                  ARCH     CONNECTED    N/A                                               0          0
+ARCH      1852818                  ARCH     CONNECTED    N/A                                               0          0
+ARCH      1852820                  ARCH     CONNECTED    N/A                                               0          0
+MRP0      2569450                  N/A      APPLYING_LOG N/A                                          188875    1097175
+RFS       2328154                  Archival IDLE         N/A                                               0          0
+RFS       2329342                  LGWR     RECEIVING    1                                            188886    5236738
+RFS       2447404                  UNKNOWN  RECEIVING    N/A                                          188885    5543937
+RFS       2450804                  UNKNOWN  RECEIVING    N/A                                          188887    1990657
+RFS       2464075                  UNKNOWN  RECEIVING    N/A                                          188888    1173505
+RFS       2467280                  UNKNOWN  RECEIVING    N/A                                          188889      83969
+RFS       2478136                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2500859                  UNKNOWN  RECEIVING    N/A                                          188880    7163905
+RFS       2505717                  UNKNOWN  RECEIVING    N/A                                          188884    4718593
+
+16 rows selected.
+
+Elapsed: 00:00:00.00
+12:14:13 SQL> /
+
+PROCESS   PID                      CLIENT_P STATUS       GROUP#                                    SEQUENCE#     BLOCK#
+--------- ------------------------ -------- ------------ ---------------------------------------- ---------- ----------
+ARCH      1852809                  ARCH     CONNECTED    N/A                                               0          0
+DGRD      1852811                  N/A      ALLOCATED    N/A                                               0          0
+DGRD      1852814                  N/A      ALLOCATED    N/A                                               0          0
+ARCH      1852816                  ARCH     CONNECTED    N/A                                               0          0
+ARCH      1852818                  ARCH     CONNECTED    N/A                                               0          0
+ARCH      1852820                  ARCH     CONNECTED    N/A                                               0          0
+MRP0      2569450                  N/A      APPLYING_LOG N/A                                          188875    6313198
+RFS       2328154                  Archival IDLE         N/A                                               0          0
+RFS       2329342                  LGWR     RECEIVING    1                                            188886    5326850
+RFS       2447404                  UNKNOWN  RECEIVING    N/A                                          188885    5644289
+RFS       2450804                  UNKNOWN  RECEIVING    N/A                                          188887    2113537
+RFS       2464075                  UNKNOWN  RECEIVING    N/A                                          188888    1277953
+RFS       2467280                  UNKNOWN  RECEIVING    N/A                                          188889     118785
+RFS       2478136                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2500859                  UNKNOWN  WRITING      N/A                                          188880    7211009
+RFS       2505717                  UNKNOWN  RECEIVING    N/A                                          188884    4794369
+
+16 rows selected.
+
+Elapsed: 00:00:00.00
+12:14:29 SQL> /
+
+PROCESS   PID                      CLIENT_P STATUS       GROUP#                                    SEQUENCE#     BLOCK#
+--------- ------------------------ -------- ------------ ---------------------------------------- ---------- ----------
+ARCH      1852809                  ARCH     CLOSING      12                                           188906    7075840
+DGRD      1852811                  N/A      ALLOCATED    N/A                                               0          0
+DGRD      1852814                  N/A      ALLOCATED    N/A                                               0          0
+ARCH      1852816                  ARCH     CLOSING      11                                           188908    7147520
+ARCH      1852818                  ARCH     CLOSING      12                                           188902    7186432
+ARCH      1852820                  ARCH     CLOSING      11                                           188904    7137280
+MRP0      2569450                  N/A      WAIT_FOR_LOG N/A                                          188909          0
+RFS       2328154                  Archival IDLE         N/A                                               0          0
+RFS       2329342                  LGWR     RECEIVING    1                                            188910    5406722
+RFS       2447404                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2450804                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2464075                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2467280                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2478136                  UNKNOWN  WRITING      N/A                                          188909    5920769
+RFS       2500859                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2505717                  UNKNOWN  IDLE         N/A                                               0          0
+
+16 rows selected.
+
+Elapsed: 00:00:00.00
+13:11:55 SQL> set lines 165 pages 999
+select process, pid, client_process,status,group#,sequence#,block# from v$managed_standby;13:15:15 SQL>
+
+PROCESS   PID                      CLIENT_P STATUS       GROUP#                                    SEQUENCE#     BLOCK#
+--------- ------------------------ -------- ------------ ---------------------------------------- ---------- ----------
+ARCH      1852809                  ARCH     CLOSING      12                                           188906    7075840
+DGRD      1852811                  N/A      ALLOCATED    N/A                                               0          0
+DGRD      1852814                  N/A      ALLOCATED    N/A                                               0          0
+ARCH      1852816                  ARCH     CLOSING      11                                           188908    7147520
+ARCH      1852818                  ARCH     CLOSING      12                                           188910    7100416
+ARCH      1852820                  ARCH     CLOSING      11                                           188904    7137280
+MRP0      2569450                  N/A      WAIT_FOR_LOG N/A                                          188911          0
+RFS       2328154                  Archival IDLE         N/A                                               0          0
+RFS       2329342                  LGWR     RECEIVING    7                                            188912    3407874
+RFS       2447404                  UNKNOWN  RECEIVING    N/A                                          188911    2598913
+RFS       2450804                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2464075                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2467280                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2478136                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2500859                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2505717                  UNKNOWN  IDLE         N/A                                               0          0
+
+16 rows selected.
+
+Elapsed: 00:00:00.00
+13:15:16 SQL>
+13:15:17 SQL> alter database recover managed standby database cancel;
+
+Database altered.
+
+Elapsed: 00:00:02.00
+13:15:26 SQL> select process, pid, client_process,status,group#,sequence#,block# from v$managed_standby;
+
+PROCESS   PID                      CLIENT_P STATUS       GROUP#                                    SEQUENCE#     BLOCK#
+--------- ------------------------ -------- ------------ ---------------------------------------- ---------- ----------
+ARCH      1852809                  ARCH     CLOSING      12                                           188906    7075840
+DGRD      1852811                  N/A      ALLOCATED    N/A                                               0          0
+DGRD      1852814                  N/A      ALLOCATED    N/A                                               0          0
+ARCH      1852816                  ARCH     CLOSING      11                                           188908    7147520
+ARCH      1852818                  ARCH     CLOSING      12                                           188910    7100416
+ARCH      1852820                  ARCH     CLOSING      11                                           188904    7137280
+RFS       2328154                  Archival IDLE         N/A                                               0          0
+RFS       2329342                  LGWR     RECEIVING    7                                            188912    3729410
+RFS       2447404                  UNKNOWN  RECEIVING    N/A                                          188911    2877441
+RFS       2450804                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2464075                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2467280                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2478136                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2500859                  UNKNOWN  IDLE         N/A                                               0          0
+RFS       2505717                  UNKNOWN  IDLE         N/A                                               0          0
+
+15 rows selected.
+
+Elapsed: 00:00:00.00
+13:15:29 SQL>
+13:15:30 SQL> show parameter dg_broker;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_config_file1               string                           /u01/app/oracle/product/EE/19c
+                                                                      /dbhome_1/dbs/dr1FRMAMLDBDR.da
+                                                                      t
+dg_broker_config_file2               string                           /u01/app/oracle/product/EE/19c
+                                                                      /dbhome_1/dbs/dr2FRMAMLDBDR.da
+                                                                      t
+dg_broker_start                      boolean                          TRUE
+13:15:38 SQL>
+13:15:39 SQL> alter system set dg_broker_config_file1='/ARCH/FRMDR/dr1FRMAMLDBDR.dat' scope=both;
+alter system set dg_broker_config_file1='/ARCH/FRMDR/dr1FRMAMLDBDR.dat' scope=both
+*
+ERROR at line 1:
+ORA-02097: parameter cannot be modified because specified value is invalid
+ORA-16573: attempt to change or access configuration file for an enabled broker configuration
+
+
+Elapsed: 00:00:00.00
+13:17:00 SQL>
+13:17:02 SQL> alter system set dg_broker_config_file1='/ARCH/FRMDR/dr1FRMAMLDBDR.dat' scope=both;
+alter system set dg_broker_config_file1='/ARCH/FRMDR/dr1FRMAMLDBDR.dat' scope=both
+*
+ERROR at line 1:
+ORA-02097: parameter cannot be modified because specified value is invalid
+ORA-16573: attempt to change or access configuration file for an enabled broker configuration
+
+
+Elapsed: 00:00:00.00
+13:17:41 SQL> SHOW PARAMETER dg_broker_start;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_start                      boolean                          TRUE
+13:18:02 SQL>
+13:18:03 SQL> alter system set dg_broker_start=false scope=both;
+
+System altered.
+
+Elapsed: 00:00:02.01
+13:18:50 SQL> alter system set dg_broker_config_file1='/ARCH/FRMDR/dr1FRMAMLDBDR.dat' scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.01
+13:19:13 SQL>
+13:19:15 SQL> alter system set dg_broker_config_file2='/ARCH/FRMDR/dr2FRMAMLDBDR.dat' scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.01
+13:19:44 SQL> show parameter dg_broker;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_config_file1               string                           /ARCH/FRMDR/dr1FRMAMLDBDR.dat
+dg_broker_config_file2               string                           /ARCH/FRMDR/dr2FRMAMLDBDR.dat
+dg_broker_start                      boolean                          FALSE
+13:19:54 SQL>
+13:19:55 SQL>
+13:19:55 SQL> SHOW PARAMETER dg_broker_start;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_start                      boolean                          FALSE
+13:19:59 SQL>
+13:20:00 SQL> alter system set dg_broker_start=TRUE scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.02
+13:20:50 SQL> SHOW PARAMETER dg_broker_start;
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+dg_broker_start                      boolean                          TRUE
+13:20:53 SQL>
+13:20:54 SQL>
+13:20:54 SQL> show parameter LOG_ARCHIVE_DEST
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+log_archive_dest                     string
+log_archive_dest_1                   string                           LOCATION=/ARCH/FRMDR/archivelo
+                                                                      gs
+log_archive_dest_10                  string
+log_archive_dest_11                  string
+log_archive_dest_12                  string
+log_archive_dest_13                  string
+log_archive_dest_14                  string
+log_archive_dest_15                  string
+log_archive_dest_16                  string
+log_archive_dest_17                  string
+log_archive_dest_18                  string
+log_archive_dest_19                  string
+log_archive_dest_2                   string                           service=FRM_DR async valid_for
+                                                                      =(online_logfiles,primary_role
+                                                                      ) db_unique_name=FRMAMLDBDR
+log_archive_dest_20                  string
+log_archive_dest_21                  string
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+log_archive_dest_3                   string
+log_archive_dest_30                  string
+log_archive_dest_31                  string
+log_archive_dest_4                   string
+log_archive_dest_5                   string
+log_archive_dest_6                   string
+log_archive_dest_7                   string
+log_archive_dest_8                   string
+log_archive_dest_9                   string
+log_archive_dest_state_1             string                           ENABLE
+log_archive_dest_state_10            string                           enable
+log_archive_dest_state_11            string                           enable
+log_archive_dest_state_12            string                           enable
+log_archive_dest_state_13            string                           enable
+log_archive_dest_state_14            string                           enable
+log_archive_dest_state_15            string                           enable
+log_archive_dest_state_16            string                           enable
+log_archive_dest_state_17            string                           enable
+log_archive_dest_state_18            string                           enable
+log_archive_dest_state_19            string                           enable
+log_archive_dest_state_2             string                           ENABLE
+log_archive_dest_state_20            string                           enable
+log_archive_dest_state_21            string                           enable
+log_archive_dest_state_22            string                           enable
+log_archive_dest_state_23            string                           enable
+log_archive_dest_state_24            string                           enable
+log_archive_dest_state_25            string                           enable
+log_archive_dest_state_26            string                           enable
+log_archive_dest_state_27            string                           enable
+log_archive_dest_state_28            string                           enable
+log_archive_dest_state_29            string                           enable
+log_archive_dest_state_3             string                           enable
+log_archive_dest_state_30            string                           enable
+log_archive_dest_state_31            string                           enable
+log_archive_dest_state_4             string                           enable
+log_archive_dest_state_5             string                           enable
+log_archive_dest_state_6             string                           enable
+log_archive_dest_state_7             string                           enable
+log_archive_dest_state_8             string                           enable
+log_archive_dest_state_9             string                           enable
+13:21:06 SQL>
+13:21:07 SQL>
+13:21:37 SQL>
+s13:21:37 SQL> how parameter log_archive_dest_2
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+log_archive_dest_2                   string                           service=FRM_DR async valid_for
+                                                                      =(online_logfiles,primary_role
+                                                                      ) db_unique_name=FRMAMLDBDR
+log_archive_dest_20                  string
+log_archive_dest_21                  string
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+13:21:40 SQL>
+13:21:40 SQL> alter system reset log_archive_dest_2 scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.01
+13:21:57 SQL> show parameter log_archive_dest_2
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+log_archive_dest_2                   string
+log_archive_dest_20                  string
+log_archive_dest_21                  string
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+13:22:00 SQL>
+13:22:01 SQL> show parameter unique
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+db_unique_name                       string                           FRMAMLDBDR
+13:35:08 SQL>
+13:53:36 SQL>
