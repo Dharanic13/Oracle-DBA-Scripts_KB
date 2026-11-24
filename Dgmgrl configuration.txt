@@ -1,0 +1,130 @@
+1.check dg_broker in listener in both primary and standby
+(SID_DESC =
+      (GLOBAL_DBNAME =test_s_DGMGRL)
+      (SID_NAME =test_s)
+      (ORACLE_HOME =/u01/app/oracle/product/11.2.0)
+    )
+
+2.stop MRP
+
+On standby:
+===========
+SQL> alter database recover managed standby database cancel;
+SQL> alter system set LOG_ARCHIVE_DEST_2='' SCOPE=BOTH sid='*';
+
+On primary:
+===========
+SQL> alter system set LOG_ARCHIVE_DEST_2='' SCOPE=BOTH sid='*';
+
+3.Enable broker
+
+On primary:
+===========
+SQL> alter system set dg_broker_start=true;
+SQL> show parameter dg_broker_start;
+
+On standby:
+===========
+SQL> alter system set dg_broker_start=true;
+SQL> show parameter dg_broker_start;
+
+
+4.Register primary with broker
+On primary:
+===========
+dgmgrl sys/sys@proddb
+DGMGRL> create configuration proddb as primary database is proddb connect identifier is proddb;
+DGMGRL> show configuration;
+
+
+5.Register standby with broker
+DGMGRL> add database proddb_st as connect identifier is proddb_st;
+DGMGRL> show configuration;
+
+6.Enable Data Guard broker
+DGMGRL> ENABLE CONFIGURATION;
+DGMGRL> SHOW CONFIGURATION;
+DGMGRL> SHOW DATABASE proddb;
+DGMGRL> SHOW DATABASE proddb_st;
+
+7.Manage Redo Apply via Broker
+Stop log apply:
+===============
+dgmgrl sys/sys@proddb
+DGMGRL> show configuration;
+DGMGRL> show database proddb_st;
+DGMGRL> edit database proddb_st set state=APPLY-OFF;
+DGMGRL> show database proddb_st;
+
+Start log apply:
+================
+dgmgrl sys/sys@proddb
+DGMGRL> show configuration;
+DGMGRL> show database proddb_st;
+DGMGRL> edit database proddb_st set state=APPLY-ON;
+DGMGRL> show database proddb_st;
+
+8.Start/stop log shipping via Broker
+Disable log shipping/transport:
+===============================
+dgmgrl sys/sys@proddb
+DGMGRL> show configuration;
+DGMGRL> show database proddb;
+DGMGRL> edit database proddb set state=TRANSPORT-OFF;
+DGMGRL> show database proddb;
+
+Enable log shipping/transport:
+==============================
+dgmgrl sys/sys@proddb
+DGMGRL> show configuration;
+DGMGRL> show database proddb;
+DGMGRL> edit database proddb set state=TRANSPORT-ON;
+DGMGRL> show database proddb;
+
+
+======================================================================================
+Perform Switchover
+
+On primary:
+===========
+dgmgrl sys/sys@proddb
+
+DGMGRL> show configuration;
+
+DGMGRL> SWITCHOVER TO proddb_st;
+Performing switchover NOW, please wait...
+Operation requires a connection to instance "proddb_st" on database "proddb_st"
+Connecting to instance "proddb_st"...
+Connected.
+New primary database "proddb_st" is opening...
+Operation requires startup of instance "proddb" on database "proddb"
+Starting instance "proddb"...
+ORACLE instance started.
+Database mounted.
+Switchover succeeded, new primary is "proddb_st"
+
+DGMGRL> show configuration;
+
+
+
+Revert Back:
+
+On current primary(proddb_st):
+==============================
+dgmgrl sys/sys@proddb_st
+
+DGMGRL> show configuration;
+
+DGMGRL> switchover to proddb;
+Performing switchover NOW, please wait...
+Operation requires a connection to instance "proddb" on database "proddb"
+Connecting to instance "proddb"...
+Connected.
+New primary database "proddb" is opening...
+Operation requires startup of instance "proddb_st" on database "proddb_st"
+Starting instance "proddb_st"...
+ORACLE instance started.
+Database mounted.
+Switchover succeeded, new primary is "proddb"
+
+DGMGRL> show configuration;

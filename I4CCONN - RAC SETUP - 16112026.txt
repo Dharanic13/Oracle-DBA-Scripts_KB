@@ -1,0 +1,250 @@
+*._tablespace_encryption_default_algorithm='AES256'
+*._trace_files_public=FALSE
+*.audit_trail='xml'
+*.compatible='19.0.0'
+*.control_files='+DATA/I4CCONN/CONTROLFILE/control01.ctl','+RECO/I4CCONN/CONTROLFILE/control02.ctl'
+*.db_block_size=8192
+*.db_name='I4CCONN'
+*.diagnostic_dest='/u02/app/oracle/diag'
+*.encrypt_new_tablespaces='ALWAYS'
+*.global_names=TRUE
+*.log_archive_dest_1='LOCATION=USE_DB_RECOVERY_FILE_DEST'
+*.db_recovery_file_dest='+RECO'
+*.db_recovery_file_dest_size=80G
+*.log_archive_format='I4CCONN_%t_%s_%r.arc'
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=300
+*.pga_aggregate_target=1g
+*.processes=640
+*.remote_login_passwordfile='EXCLUSIVE'
+*.sec_protocol_error_trace_action='LOG'
+*.sga_target=2g
+*.tde_configuration='KEYSTORE_CONFIGURATION=FILE'
+*.undo_tablespace='UNDOTBS1'
+*.wallet_root='/u01/app/oracle/admin/I4CCONN/wallet'
+*.db_create_file_dest='+DATA'
+*.db_create_online_log_dest_1='+DATA'
+*.db_create_online_log_dest_2='+DATA'
+
+
+
+
+CREATE DISKGROUP RECO EXTERNAL REDUNDANCY DISK 'ORCL:RECO';
+
+
+
+
+run
+{
+set newname for datafile 1 to '+DATA/;
+set newname for datafile 2 to '+DATA/;
+set newname for datafile 3 to '+DATA/;
+set newname for datafile 4 to '+DATA/;
+set newname for datafile 5 to '+DATA/;
+set newname for datafile 6 to '+DATA/;
+set newname for datafile 7 to '+DATA/;
+set newname for datafile 8 to '+DATA/;
+restore database;
+switch datafile all;
+}
+
+
+
+
+
+ORACLE_HOME="/u02/app/oracle/product/19c/db_2"
+export ORACLE_HOME
+PATH="/usr/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/oracle/.local/bin:/home/oracle/bin:/u02/app/oracle/product/19c/db_2/bin"
+export PATH
+ORACLE_SID=I4CCONN
+export ORACLE_SID
+rman target / msglog /home/oracle/DBA/rman_i4cuat_restore.log cmdfile=/home/oracle/DBA/rman_restore.cmd
+
+
+
+
+alter database rename file '/redo1/I4CCONN/redolog/redo_1a.log' to '+DATA/';
+alter database rename file '/redo2/I4CCONN/redolog/redo_1b.log' to '+DATA/';
+alter database rename file '/redo1/I4CCONN/redolog/redo_2a.log' to '+DATA/';
+alter database rename file '/redo2/I4CCONN/redolog/redo_2b.log' to '+DATA/';
+alter database rename file '/redo1/I4CCONN/redolog/redo_3a.log' to '+DATA/';
+alter database rename file '/redo2/I4CCONN/redolog/redo_3b.log' to '+DATA/';
+
+
+*.cluster_database=true
+*.I4CCONN1.thread=1
+*.I4CCONN2.thread=2
+*.I4CCONN2.undo_tablespace='UNDOTBS2'
+*.I4CCONN1.undo_tablespace='UNDOTBS1'
+*.I4CCONN1.instance_number=1
+*.I4CCONN2.instance_number=2
+
+
+
+
+*._tablespace_encryption_default_algorithm='AES256'
+*._trace_files_public=FALSE
+*.audit_trail='xml'
+*.compatible='19.0.0'
+*.control_files='+DATA/I4CCONN/CONTROLFILE/control01.ctl','+RECO/I4CCONN/CONTROLFILE/control02.ctl'
+*.db_block_size=8192
+*.db_name='I4CCONN'
+*.diagnostic_dest='/u02/app/oracle/diag'
+*.encrypt_new_tablespaces='ALWAYS'
+*.global_names=TRUE
+*.log_archive_dest_1='LOCATION=USE_DB_RECOVERY_FILE_DEST'
+*.db_recovery_file_dest='+RECO'
+*.db_recovery_file_dest_size=80G
+*.log_archive_format='I4CCONN_%t_%s_%r.arc'
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=300
+*.pga_aggregate_target=1g
+*.processes=640
+*.remote_login_passwordfile='EXCLUSIVE'
+*.sec_protocol_error_trace_action='LOG'
+*.sga_target=2g
+*.tde_configuration='KEYSTORE_CONFIGURATION=FILE'
+*.undo_tablespace='UNDOTBS1'
+*.wallet_root='/u02/app/oracle/admin/I4CCONN/wallet'
+*.db_create_file_dest='+DATA'
+*.db_create_online_log_dest_1='+DATA'
+*.db_create_online_log_dest_2='+DATA'
+*.cluster_database=true
+I4CCONN1.thread=1
+I4CCONN2.thread=2
+I4CCONN2.undo_tablespace='UNDOTBS2'
+I4CCONN1.undo_tablespace='UNDOTBS1'
+I4CCONN1.instance_number=1
+I4CCONN2.instance_number=2
+
+
+
+srvctl add database -db I4CCONN -oraclehome /u02/app/oracle/product/19c/db_2 -dbtype RAC -spfile +DATA/I4CCONN/PARAMETERFILE/spfile.284.1249486113
+  
+srvctl add instance -d I4CCONN -instance I4CCONN1 -n dcractestdb01.ktkbank.com
+
+srvctl add instance -d I4CCONN -instance I4CCONN2 -n dcractestdb02.ktkbank.com
+
+
+alter database add logfile thread 2 group 11 ('+DATA','+DATA')  SIZE 104857600; 
+alter database add logfile thread 2 group 12 ('+DATA','+DATA')  SIZE 104857600;
+alter database add logfile thread 2 group 13 ('+DATA','+DATA')  SIZE 104857600;
+
+
+
+srvctl add service -db I4CCONN -s i4cconn_srv -preferred I4CCONN1,I4CCONN2
+
+
+pwcreate --dbuniquename I4CCONN +DATA Kbl_I4CpW!13579
+
+
++DATA/I4CCONN/PASSWORD/pwdi4cconn.291.1249487461
+
+srvctl modify database -d I4CCONN -pwfile +DATA/I4CCONN/PASSWORD/pwdi4cconn.291.1249487461
+
+
+CREATE UNDO TABLESPACE UNDOTBS2 DATAFILE '+DATA' SIZE 2G;
+
+cat /etc/hosts
+===============
+
+172.16.221.106    dcractestdb-scan     dcractestdb-scan.ktkbank.com
+172.16.221.107    dcractestdb-scan     dcractestdb-scan.ktkbank.com
+172.16.221.108    dcractestdb-scan     dcractestdb-scan.ktkbank.com
+
+
+srvctl modify scan_listener -endpoints TCP:1525,1526,1527
+srvctl modify scan_listener -endpoints 'TCP:1525,1526,1527/TCPS:2484'
+srvctl config scan_listener
+
+
+Local Listener Configuration: (Take a VIP to configure, Local Listener)
+=========================================================================
+
+For Node 1:
+==============
+alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.104)(PORT = 1525)) (ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.104)(PORT = 1526))(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.104)(PORT = 1527)))' scope=both sid='I4CCONN1';
+
+alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.104)(PORT = 1525)) (ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.104)(PORT = 1526))(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.104)(PORT = 1527)) (ADDRESS = (PROTOCOL = TCPS)(HOST = 172.16.221.104)(PORT = 2484)))' scope=both sid='I4CCONN1';
+
+  
+I4CCONN1 =
+  (DESCRIPTION =
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.104)(PORT=1525)))
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.104)(PORT=1526)))
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.104)(PORT=1527)))
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.104)(PORT=2484)))
+        (CONNECT_DATA =(SERVER = DEDICATED)
+        (SID = I4CCONN)
+    )
+  )
+
+
+For Node 2:
+==============
+alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.105)(PORT = 1525)) (ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.105)(PORT = 1526))(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.105)(PORT = 1527)))' scope=both sid='I4CCONN2';
+
+alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.105)(PORT = 1525)) (ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.105)(PORT = 1526))(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.105)(PORT = 1527)) (ADDRESS = (PROTOCOL = TCPS)(HOST = 172.16.221.105)(PORT = 2484)))' scope=both sid='I4CCONN2';
+
+  
+I4CCONN2 =
+  (DESCRIPTION =
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.105)(PORT=1525)))
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.105)(PORT=1526)))
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.105)(PORT=1527)))
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.221.105)(PORT=2484)))
+        (CONNECT_DATA =(SERVER = DEDICATED)
+        (SID = I4CCONN)
+    )
+  )
+
+Remote Listener Configuration:
+=============================
+alter system set remote_listener="dcractestdb-scan:1525,dcractestdb-scan:1526,dcractestdb-scan:1527" scope=both sid='I4CCONN1';
+alter system set remote_listener="dcractestdb-scan:1525,dcractestdb-scan:1526,dcractestdb-scan:1527" scope=both sid='I4CCONN2';
+
+
+LISTENER_I4CCONN_SSL =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCPS)(HOST = 172.16.221.104)(PORT = 2484)(queuesize=32))
+)
+DIAG_ADR_ENABLED_LISTENER_I4CCONN_SSL =OFF
+STARTUP_WAIT_TIME_LISTENER_I4CCONN_SSL = 0
+CONNECT_TIMEOUT_LISTENER_I4CCONN_SSL = 0
+TRACE_LEVEL_LISTENER_I4CCONN_SSL =OFF
+LOGGING_LISTENER_I4CCONN_SSL =ON
+
+SID_LIST_LISTENER_I4CCONN_SSL =
+  (SID_LIST =
+    (SID_DESC =
+      (ORACLE_HOME = /u02/app/oracle/product/19c/db_2)
+      (SID_NAME = I4CCONN)
+        (ENVS='EPC_DISABLED=TRUE')
+    )
+  )
+
+WALLET_LOCATION =
+  (SOURCE =
+    (METHOD = FILE)
+    (METHOD_DATA =
+      (DIRECTORY = /u02/app/oracle/admin/I4CCONN/wallet/tls)
+    )
+  )
+
+SSL_CLIENT_AUTHENTICATION = FALSE
+SSL_VERSION = 1.2
+
+
+
+I4CCONN =
+     (DESCRIPTION=
+        (ADDRESS=(PROTOCOL= TCP) (HOST= 172.16.221.106) (PORT= 1525))
+        (ADDRESS=(PROTOCOL= TCP) (HOST= 172.16.221.107) (PORT= 1526))
+        (ADDRESS=(PROTOCOL= TCP) (HOST= 172.16.221.108) (PORT= 1527))
+        (CONNECT_DATA=
+           (SERVER= DEDICATED)
+           (SERVICE_NAME= i4cconn_srv.ktkbank.com)))
+		   
+		   

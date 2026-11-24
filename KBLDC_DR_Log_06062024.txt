@@ -1,0 +1,890 @@
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$ ps -ef|grep pmon
+oracledb 11124     1   0 03:26:30 ?           0:01 ora_pmon_WASDC
+oracledb  7881  5585   0 05:00:38 pts/6       0:00 grep pmon
+oracledb 21409     1   0 03:38:16 ?           0:01 ora_pmon_kbldc
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$ ps -ef|grep tns
+oracledb  2332     1   0 04:57:16 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr LISTENER12 -inherit
+oracledb  2324     1   0 04:57:16 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener7 -inherit
+oracledb  7887  5585   0 05:00:41 pts/6       0:00 grep tns
+oracledb  2311     1   0 04:57:15 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener4 -inherit
+oracledb  2320     1   0 04:57:16 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener6 -inherit
+oracledb  2328     1   0 04:57:16 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr LISTENER11 -inherit
+oracledb  2315     1   0 04:57:15 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener5 -inherit
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$ export ORACLE_SID=SEEDB
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Thu Jun 6 05:00:52 2024
+Version 19.22.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.22.0.0.0
+
+SQL> shut immediate;
+ORA-01092: ORACLE instance terminated. Disconnection forced
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.22.0.0.0
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Thu Jun 6 05:01:00 2024
+Version 19.22.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL> startup
+ORACLE instance started.
+
+Total System Global Area 8589929784 bytes
+Fixed Size                  8932664 bytes
+Variable Size            2533359616 bytes
+Database Buffers         6023020544 bytes
+Redo Buffers               24616960 bytes
+Database mounted.
+Database opened.
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.22.0.0.0
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$ ps -ef|grep pmon
+oracledb 11124     1   0 03:26:30 ?           0:01 ora_pmon_WASDC
+oracledb 13378  5585   0 05:01:30 pts/6       0:00 grep pmon
+oracledb 21409     1   0 03:38:16 ?           0:01 ora_pmon_kbldc
+oracledb 12774     1   0 05:01:07 ?           0:00 ora_pmon_SEEDB
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$
+oracledb@kbl-m8-drdb-01:/kbldb/arch1/kbldc$ cd
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$ ./stoplis
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:34
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1976)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1522)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1523)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1525)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1526)(queuesize=32)))
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1527)(queuesize=32)))
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1528)(queuesize=32)))
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1529)(queuesize=32)))
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1721)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1722)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1723)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.0.52)(PORT=1541)(queuesize=32)))
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.0.52)(PORT=1623)(queuesize=32)))
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1724)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:01:35
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1725)(queuesize=32)))
+TNS-12541: TNS:no listener
+ TNS-12560: TNS:protocol adapter error
+  TNS-00511: No listener
+   Solaris Error: 146: Connection refused
+oracledb@kbl-m8-drdb-01:~$ ps -ef|grep tns
+oracledb 13552  5585   0 05:01:39 pts/6       0:00 grep tns
+oracledb@kbl-m8-drdb-01:~$ ./run_imp_stats_bod.sh
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Thu Jun 6 05:01:45 2024
+Version 19.22.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.22.0.0.0
+
+SQL> SQL>
+TO_CHAR(SYSDATE,'DD-MM-YYYYHH24:MI:SS')
+---------------------------------------------------------------------------
+06-06-2024 05:01:45
+
+SQL> SQL>
+TO_CHAR(SYSDATE,'DD-MM-YYYYHH24:MI:SS')
+---------------------------------------------------------------------------
+06-06-2024 05:01:45
+
+SQL> SQL>
+PL/SQL procedure successfully completed.
+
+SQL> SQL>
+PL/SQL procedure successfully completed.
+
+SQL> SQL>
+PL/SQL procedure successfully completed.
+
+SQL> SQL>
+PL/SQL procedure successfully completed.
+
+SQL> SQL> SQL> SQL> SQL> SQL>
+TO_CHAR(SYSDATE,'DD-MM-YYYYHH24:MI:SS')
+---------------------------------------------------------------------------
+06-06-2024 05:01:48
+
+SQL> SQL> Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.22.0.0.0
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$ export ORACLE_SID=kbldc
+oracledb@kbl-m8-drdb-01:~$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Thu Jun 6 05:01:56 2024
+Version 19.22.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.22.0.0.0
+
+SQL> select name,open_mode,log_mode from v$database;
+
+NAME      OPEN_MODE            LOG_MODE
+--------- -------------------- ------------
+KBLDC     READ WRITE           ARCHIVELOG
+
+SQL> select count(*) from tbaadm.dtd where tran_date='05-06-2024';
+
+  COUNT(*)
+----------
+  14339192
+
+SQL> select count(*) from tbaadm.htd where tran_date='05-06-2024';
+
+  COUNT(*)
+----------
+         0
+
+SQL> alter session set current_schema=tbaadm;
+
+Session altered.
+
+SQL> @pd_DTD_TO_HTD.sql
+Enter value for 1: 05-06-2024
+old  50:                and tran_date <= to_date('&1','DD-MM-YYYY')
+new  50:                and tran_date <= to_date('05-06-2024','DD-MM-YYYY')
+Enter value for 3: 01
+old  51:                and bank_id= '&3'
+new  51:                and bank_id= '01'
+Enter value for 3: 01
+old  58:                                                BANK_ID='&3' )) or del_flg = 'Y') and del_flg != 'Y')) )  ;
+new  58:                                                BANK_ID='01' )) or del_flg = 'Y') and del_flg != 'Y')) )  ;
+Enter value for 3: 01
+old 153:                FROM DAILY_TRAN_DETAIL_TABLE WHERE TRAN_DATE = dth_tran_date AND TRAN_ID = dth_tran_id AND BANK_ID = '&3';
+new 153:                FROM DAILY_TRAN_DETAIL_TABLE WHERE TRAN_DATE = dth_tran_date AND TRAN_ID = dth_tran_id AND BANK_ID = '01';
+
+Procedure created.
+
+Elapsed: 00:00:00.17
+Enter value for 2: 100
+old  17:   parallel_level => '&2' );
+new  17:   parallel_level => '100' );
+
+Procedure created.
+
+Elapsed: 00:00:00.03
+05:04:26 SQL>
+05:04:39 SQL> @exec_DTD_TO_HTD.sql
+BEGIN
+*
+ERROR at line 1:
+ORA-29498: task not found
+ORA-06512: at "SYS.DBMS_PARALLEL_EXECUTE_INTERNAL", line 226
+ORA-06512: at "SYS.DBMS_PARALLEL_EXECUTE_INTERNAL", line 340
+ORA-06512: at "SYS.DBMS_PARALLEL_EXECUTE", line 98
+ORA-06512: at line 3
+
+
+Elapsed: 00:00:00.01
+'Executing procedure PD_DTD_TO_HTD for table DTH, Task Name: TK_PD_DTD_TO_HTD'
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:13:44.20
+05:18:25 SQL>
+05:19:19 SQL>
+05:19:19 SQL> select count(*) from tbaadm.dtd where tran_date='05-06-2024';
+
+  COUNT(*)
+----------
+         0
+
+Elapsed: 00:00:00.90
+05:19:25 SQL> select count(*) from tbaadm.htd where tran_date='05-06-2024';
+
+  COUNT(*)
+----------
+  14339192
+
+Elapsed: 00:00:04.30
+05:19:34 SQL>
+05:19:35 SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.22.0.0.0
+oracledb@kbl-m8-drdb-01:~$ cd
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$ ./stlis
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:54
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1976)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1976)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:54
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1976)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:54
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1522)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1522)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener1
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:54
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1522)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:54
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Log messages written to /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/log/listener2.log
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1523)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1523)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener2
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:54
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listener Log File         /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/log/listener2.log
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1523)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:54
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1525)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1525)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener3
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:54
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1525)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:55
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1526)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1526)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener4
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:55
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1526)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:55
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1527)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1527)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener5
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:55
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1527)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:55
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1528)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1528)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener6
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:55
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1528)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:55
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1529)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1529)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener7
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:55
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1529)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:55
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1721)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1721)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener8
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:55
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1721)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:55
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1722)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1722)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener9
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:55
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1722)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:56
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1723)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1723)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER10
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:56
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1723)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:56
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.20.0.52)(PORT=1541)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.0.52)(PORT=1541)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER11
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:56
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.20.0.52)(PORT=1541)))
+Services Summary...
+Service "WASDC" has 1 instance(s).
+  Instance "WASDC", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:56
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.20.0.52)(PORT=1623)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=172.20.0.52)(PORT=1623)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener12
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:56
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.20.0.52)(PORT=1623)))
+Services Summary...
+Service "SEEDB" has 1 instance(s).
+  Instance "SEEDB", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:56
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1724)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1724)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener13
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:56
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1724)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:56
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1725)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1725)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener14
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:56
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1725)))
+Services Summary...
+Service "kbldc" has 1 instance(s).
+  Instance "kbldc", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:57
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1925)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=1925)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener15
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:57
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=1925)))
+Services Summary...
+Service "LogMine" has 1 instance(s).
+  Instance "LogMine", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+
+LSNRCTL for Solaris: Version 19.0.0.0.0 - Production on 06-JUN-2024 05:19:57
+
+Copyright (c) 1991, 2023, Oracle.  All rights reserved.
+
+Starting /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr: please wait...
+
+TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+System parameter file is /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=2976)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=kbl-m8-drdb-01)(PORT=2976)(queuesize=32)))
+STATUS of the LISTENER
+------------------------
+Alias                     listener16
+Version                   TNSLSNR for Solaris: Version 19.0.0.0.0 - Production
+Start Date                06-JUN-2024 05:19:57
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=kbl-m8-drdb-01)(PORT=2976)))
+Services Summary...
+Service "MIS" has 1 instance(s).
+  Instance "MIS", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$ ps -ef|grep pmon
+oracledb 11124     1   0 03:26:30 ?           0:01 ora_pmon_WASDC
+oracledb 21409     1   0 03:38:16 ?           0:01 ora_pmon_kbldc
+oracledb 12774     1   0 05:01:07 ?           0:00 ora_pmon_SEEDB
+oracledb 23630  5585   0 05:20:02 pts/6       0:00 grep pmon
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$ ps -ef|grep tns
+oracledb 23471     1   0 05:19:57 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener16 -inherit
+oracledb 23442     1   0 05:19:56 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener9 -inherit
+oracledb 23413     1   0 05:19:55 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener2 -inherit
+oracledb 23430     1   0 05:19:55 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener6 -inherit
+oracledb 23447     1   0 05:19:56 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr LISTENER10 -inherit
+oracledb 23463     1   0 05:19:57 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener14 -inherit
+oracledb 23417     1   0 05:19:55 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener3 -inherit
+oracledb 23426     1   0 05:19:55 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener5 -inherit
+oracledb 23639  5585   0 05:20:06 pts/6       0:00 grep tns
+oracledb 23421     1   0 05:19:55 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener4 -inherit
+oracledb 23405     1   0 05:19:54 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener -inherit
+oracledb 23409     1   0 05:19:55 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener1 -inherit
+oracledb 23467     1   0 05:19:57 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener15 -inherit
+oracledb 23451     1   0 05:19:56 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr LISTENER11 -inherit
+oracledb 23459     1   0 05:19:57 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener13 -inherit
+oracledb 23455     1   0 05:19:57 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener12 -inherit
+oracledb 23434     1   0 05:19:56 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener7 -inherit
+oracledb 23438     1   0 05:19:56 ?           0:00 /kbldb/Oracle_Sfw/oracle19c/app/product/dbhome_1/bin/tnslsnr listener8 -inherit
+oracledb@kbl-m8-drdb-01:~$
+oracledb@kbl-m8-drdb-01:~$
+===============================================================================================================================
+
+172.20.0.30 - finadm encryption
+===================================
+
+KBLDC>/users/finadm> export CLASSPATH=arjutils.jar:finjinfra.jar:/users/oracleap/app/product/12.1.0/client_1/jdbc/lib/ojdbc6.jar
+KBLDC>/users/finadm>
+KBLDC>/users/finadm> cd /etc/b2k/KBLDC/FCS/seed
+KBLDC>/etc/b2k/KBLDC/FCS/seed>
+KBLDC>/etc/b2k/KBLDC/FCS/seed> java -cp $CLASSPATH -DFINACLE_INSTALL_ID=$FINACLE_INSTALL_ID -DB2K_SECURE_DIR=/etc/b2k/KBLDC/FCS/seed -DDBUG_ON=Y com.infy.finacle.seedmnt.SeedMaintainApplication
+
+Seed Maintenance Application
+1. Change Seed and Password
+2. Reset Password
+3. Change Key
+4. Exit
+Enter Choice: 2
+
+Reset Password Menu
+Enter Application Name: FCS
+Enter the user name [ Should Have DBA Privilege ]: system
+Enter the user password :
+SUCCESS!!
+
+
+Press Enter key to go back to Main Screen...
+
+Seed Maintenance Application
+1. Change Seed and Password
+2. Reset Password
+3. Change Key
+4. Exit
+Enter Choice: 4
+KBLDC>/etc/b2k/KBLDC/FCS/seed> bauu9093
+
+ TBA INSTALLATION PROCEDURE STARTED .....
+
+Enter the user name [ Should Have DBA Privilege ]:system
+
+Password :
+Procedure Completed
+KBLDC>/etc/b2k/KBLDC/FCS/seed>

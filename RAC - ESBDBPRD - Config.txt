@@ -1,0 +1,640 @@
+
+run
+{
+set newname for datafile 1 to '+DATA';
+set newname for datafile 2 to '+DATA';
+set newname for datafile 3 to '+DATA';
+set newname for datafile 4 to '+DATA';
+set newname for datafile 5 to '+DATA';
+set newname for datafile 6 to '+DATA';
+set newname for datafile 7 to '+DATA';
+set newname for datafile 8 to '+DATA';
+set newname for datafile 9 to '+DATA';
+set newname for datafile 10 to '+DATA';
+set newname for datafile 11 to '+DATA';
+set newname for datafile 12 to '+DATA';
+set newname for datafile 13 to '+DATA';
+set newname for datafile 14 to '+DATA';
+set newname for datafile 15 to '+DATA';
+set newname for datafile 16 to '+DATA';
+set newname for datafile 17 to '+DATA';
+set newname for datafile 18 to '+DATA';
+set newname for datafile 19 to '+DATA';
+set newname for datafile 20 to '+DATA';
+set newname for datafile 21 to '+DATA';
+set newname for datafile 22 to '+DATA';
+set newname for datafile 23 to '+DATA';
+set newname for datafile 24 to '+DATA';
+set newname for datafile 25 to '+DATA';
+set newname for datafile 26 to '+DATA';
+set newname for datafile 27 to '+DATA';
+set newname for datafile 28 to '+DATA';
+set newname for datafile 29 to '+DATA';
+set newname for datafile 30 to '+DATA';
+set newname for datafile 31 to '+DATA';
+set newname for datafile 32 to '+DATA';
+set newname for datafile 33 to '+DATA';
+set newname for datafile 34 to '+DATA';
+set newname for datafile 35 to '+DATA';
+set newname for datafile 36 to '+DATA';
+set newname for datafile 37 to '+DATA';
+set newname for datafile 38 to '+DATA';
+set newname for datafile 39 to '+DATA';
+set newname for datafile 40 to '+DATA';
+set newname for datafile 41 to '+DATA';
+set newname for datafile 42 to '+DATA';
+set newname for datafile 43 to '+DATA';
+set newname for datafile 44 to '+DATA';
+set newname for datafile 45 to '+DATA';
+set newname for datafile 46 to '+DATA';
+set newname for datafile 47 to '+DATA';
+set newname for datafile 48 to '+DATA';
+set newname for datafile 49 to '+DATA';
+set newname for datafile 50 to '+DATA';
+set newname for datafile 51 to '+DATA';
+set newname for datafile 52 to '+DATA';
+set newname for datafile 53 to '+DATA';
+set newname for datafile 54 to '+DATA';
+set newname for datafile 55 to '+DATA';
+set newname for datafile 56 to '+DATA';
+set newname for datafile 57 to '+DATA';
+set newname for datafile 58 to '+DATA';
+set newname for datafile 59 to '+DATA';
+set newname for datafile 60 to '+DATA';
+set newname for datafile 61 to '+DATA';
+set newname for datafile 62 to '+DATA';
+set newname for datafile 63 to '+DATA';
+set newname for datafile 64 to '+DATA';
+set newname for datafile 65 to '+DATA';
+set newname for datafile 66 to '+DATA';
+set newname for datafile 67 to '+DATA';
+set newname for datafile 68 to '+DATA';
+set newname for datafile 69 to '+DATA';
+set newname for datafile 70 to '+DATA';
+set newname for datafile 71 to '+DATA';
+set newname for datafile 72 to '+DATA';
+set newname for datafile 73 to '+DATA';
+set newname for datafile 74 to '+DATA';
+set newname for datafile 75 to '+DATA';
+set newname for datafile 76 to '+DATA';
+set newname for datafile 77 to '+DATA';
+set newname for datafile 78 to '+DATA';
+set newname for datafile 79 to '+DATA';
+set newname for datafile 80 to '+DATA';
+set newname for datafile 81 to '+DATA';
+set newname for datafile 82 to '+DATA';
+set newname for datafile 83 to '+DATA';
+set newname for datafile 84 to '+DATA';
+set newname for datafile 85 to '+DATA';
+set newname for datafile 86 to '+DATA';
+set newname for datafile 87 to '+DATA';
+set newname for datafile 88 to '+DATA';
+set newname for datafile 89 to '+DATA';
+set newname for datafile 90 to '+DATA';
+set newname for datafile 91 to '+DATA';
+set newname for datafile 92 to '+DATA';
+set newname for datafile 93 to '+DATA';
+set newname for datafile 94 to '+DATA';
+set newname for datafile 95 to '+DATA';
+set newname for datafile 96 to '+DATA';
+set newname for datafile 97 to '+DATA';
+set newname for datafile 98 to '+DATA';
+set newname for datafile 99 to '+DATA';
+set newname for datafile 100 to '+DATA';
+set newname for datafile 101 to '+DATA';
+set newname for datafile 102 to '+DATA';
+set newname for datafile 103 to '+DATA';
+set newname for datafile 104 to '+DATA';
+set newname for datafile 105 to '+DATA';
+set newname for datafile 106 to '+DATA';
+set newname for datafile 107 to '+DATA';
+set newname for datafile 108 to '+DATA';
+set newname for datafile 109 to '+DATA';
+set newname for datafile 110 to '+DATA';
+set newname for datafile 111 to '+DATA';
+set newname for datafile 112 to '+DATA';
+set newname for datafile 113 to '+DATA';
+set newname for datafile 114 to '+DATA';
+set newname for datafile 115 to '+DATA';
+set newname for datafile 116 to '+DATA';
+set newname for datafile 117 to '+DATA';
+set newname for datafile 118 to '+DATA';
+set newname for datafile 119 to '+DATA';
+set newname for datafile 120 to '+DATA';
+set newname for datafile 121 to '+DATA';
+set newname for datafile 122 to '+DATA';
+set newname for datafile 123 to '+DATA';
+set newname for datafile 124 to '+DATA';
+set newname for datafile 125 to '+DATA';
+set newname for datafile 126 to '+DATA';
+set newname for datafile 127 to '+DATA';
+set newname for datafile 128 to '+DATA';
+set newname for datafile 129 to '+DATA';
+set newname for datafile 130 to '+DATA';
+set newname for datafile 131 to '+DATA';
+set newname for datafile 132 to '+DATA';
+set newname for datafile 133 to '+DATA';
+set newname for datafile 134 to '+DATA';
+set newname for datafile 135 to '+DATA';
+set newname for datafile 136 to '+DATA';
+set newname for datafile 137 to '+DATA';
+set newname for datafile 138 to '+DATA';
+set newname for datafile 139 to '+DATA';
+set newname for datafile 140 to '+DATA';
+set newname for datafile 141 to '+DATA';
+set newname for datafile 142 to '+DATA';
+set newname for datafile 143 to '+DATA';
+set newname for datafile 144 to '+DATA';
+set newname for datafile 145 to '+DATA';
+set newname for datafile 146 to '+DATA';
+set newname for datafile 147 to '+DATA';
+set newname for datafile 148 to '+DATA';
+set newname for datafile 149 to '+DATA';
+set newname for datafile 150 to '+DATA';
+set newname for datafile 151 to '+DATA';
+set newname for datafile 152 to '+DATA';
+set newname for datafile 153 to '+DATA';
+set newname for datafile 154 to '+DATA';
+set newname for datafile 155 to '+DATA';
+set newname for datafile 156 to '+DATA';
+set newname for datafile 157 to '+DATA';
+set newname for datafile 158 to '+DATA';
+set newname for datafile 159 to '+DATA';
+set newname for datafile 160 to '+DATA';
+set newname for datafile 161 to '+DATA';
+set newname for datafile 162 to '+DATA';
+set newname for datafile 163 to '+DATA';
+set newname for datafile 164 to '+DATA';
+set newname for datafile 165 to '+DATA';
+set newname for datafile 166 to '+DATA';
+set newname for datafile 167 to '+DATA';
+set newname for datafile 168 to '+DATA';
+set newname for datafile 169 to '+DATA';
+set newname for datafile 170 to '+DATA';
+set newname for datafile 171 to '+DATA';
+set newname for datafile 172 to '+DATA';
+set newname for datafile 173 to '+DATA';
+set newname for datafile 174 to '+DATA';
+set newname for datafile 175 to '+DATA';
+set newname for datafile 176 to '+DATA';
+set newname for datafile 177 to '+DATA';
+set newname for datafile 178 to '+DATA';
+set newname for datafile 179 to '+DATA';
+set newname for datafile 180 to '+DATA';
+set newname for datafile 181 to '+DATA';
+set newname for datafile 182 to '+DATA';
+set newname for datafile 183 to '+DATA';
+set newname for datafile 184 to '+DATA';
+set newname for datafile 185 to '+DATA';
+set newname for datafile 186 to '+DATA';
+set newname for datafile 187 to '+DATA';
+set newname for datafile 188 to '+DATA';
+set newname for datafile 189 to '+DATA';
+set newname for datafile 190 to '+DATA';
+set newname for datafile 191 to '+DATA';
+set newname for datafile 192 to '+DATA';
+set newname for datafile 193 to '+DATA';
+set newname for datafile 194 to '+DATA';
+set newname for datafile 195 to '+DATA';
+set newname for datafile 196 to '+DATA';
+set newname for datafile 197 to '+DATA';
+set newname for datafile 198 to '+DATA';
+set newname for datafile 199 to '+DATA';
+set newname for datafile 200 to '+DATA';
+set newname for datafile 201 to '+DATA';
+set newname for datafile 202 to '+DATA';
+set newname for datafile 203 to '+DATA';
+set newname for datafile 204 to '+DATA';
+set newname for datafile 205 to '+DATA';
+set newname for datafile 206 to '+DATA';
+set newname for datafile 207 to '+DATA';
+set newname for datafile 208 to '+DATA';
+set newname for datafile 209 to '+DATA';
+set newname for datafile 210 to '+DATA';
+set newname for datafile 211 to '+DATA';
+set newname for datafile 212 to '+DATA';
+set newname for datafile 213 to '+DATA';
+set newname for datafile 214 to '+DATA';
+set newname for datafile 215 to '+DATA';
+set newname for datafile 216 to '+DATA';
+set newname for datafile 217 to '+DATA';
+set newname for datafile 218 to '+DATA';
+set newname for datafile 219 to '+DATA';
+set newname for datafile 220 to '+DATA';
+set newname for datafile 221 to '+DATA';
+set newname for datafile 222 to '+DATA';
+set newname for datafile 223 to '+DATA';
+set newname for datafile 224 to '+DATA';
+set newname for datafile 225 to '+DATA';
+set newname for datafile 226 to '+DATA';
+set newname for datafile 227 to '+DATA';
+set newname for datafile 228 to '+DATA';
+set newname for datafile 229 to '+DATA';
+set newname for datafile 230 to '+DATA';
+set newname for datafile 231 to '+DATA';
+set newname for datafile 232 to '+DATA';
+set newname for datafile 233 to '+DATA';
+set newname for datafile 234 to '+DATA';
+set newname for datafile 235 to '+DATA';
+set newname for datafile 236 to '+DATA';
+set newname for datafile 237 to '+DATA';
+set newname for datafile 238 to '+DATA';
+set newname for datafile 239 to '+DATA';
+set newname for datafile 240 to '+DATA';
+set newname for datafile 241 to '+DATA';
+set newname for datafile 242 to '+DATA';
+set newname for datafile 243 to '+DATA';
+set newname for datafile 244 to '+DATA';
+set newname for datafile 245 to '+DATA';
+set newname for datafile 246 to '+DATA';
+set newname for datafile 247 to '+DATA';
+set newname for datafile 248 to '+DATA';
+set newname for datafile 249 to '+DATA';
+set newname for datafile 250 to '+DATA';
+set newname for datafile 251 to '+DATA';
+set newname for datafile 252 to '+DATA';
+set newname for datafile 253 to '+DATA';
+set newname for datafile 254 to '+DATA';
+set newname for datafile 255 to '+DATA';
+set newname for datafile 256 to '+DATA';
+switch datafile all;
+}
+
+
+
+DCESBDBPRD_ODG =
+  (DESCRIPTION = (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.209.216)(PORT=5556)))
+        (CONNECT_DATA =(SERVER = DEDICATED) (SID = ESBDBPRD))
+  )
+
+
+
+LISTENER_DCESB_ODG=
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.209.216)(PORT =5556)(queuesize=32))
+  )
+
+STARTUP_WAIT_TIME_LISTENER_DCESB_ODG = 0
+CONNECT_TIMEOUT_LISTENER_DCSB_ODG = 0
+TRACE_LEVEL_LISTENER_DCESB_ODG =OFF
+LOGGING_LISTENER_DCESB_ODG =ON
+SID_LIST_LISTENER_DCESB_ODG =
+  (SID_LIST =
+    (SID_DESC =
+      (ORACLE_HOME =  /u02/app/oracle/product/19c/dbhome_1)
+      (SID_NAME = ESBDBPRD)
+        (ENVS='EPC_DISABLED=TRUE')
+    )
+  )
+
+output file name=+DATA/DCESBDBPRD/CONTROLFILE/current.354.1250067243
+output file name=+REDO1/DCESBDBPRD/CONTROLFILE/current.258.1250067243
+
+
+*.control_files='+DATA/DCESBDBPRD/CONTROLFILE/current.354.1250067243','+REDO1/DCESBDBPRD/CONTROLFILE/current.258.1250067243'
+
+
+
+switch datafile 1 to copy;
+switch datafile 2 to copy;
+switch datafile 3 to copy;
+switch datafile 4 to copy;
+switch datafile 5 to copy;
+switch datafile 6 to copy;
+switch datafile 7 to copy;
+switch datafile 8 to copy;
+switch datafile 9 to copy;
+switch datafile 10 to copy;
+switch datafile 11 to copy;
+switch datafile 12 to copy;
+switch datafile 13 to copy;
+switch datafile 14 to copy;
+switch datafile 15 to copy;
+switch datafile 16 to copy;
+switch datafile 17 to copy;
+switch datafile 18 to copy;
+switch datafile 19 to copy;
+switch datafile 20 to copy;
+switch datafile 21 to copy;
+switch datafile 22 to copy;
+switch datafile 23 to copy;
+switch datafile 24 to copy;
+switch datafile 25 to copy;
+switch datafile 26 to copy;
+switch datafile 27 to copy;
+switch datafile 28 to copy;
+switch datafile 29 to copy;
+switch datafile 30 to copy;
+switch datafile 31 to copy;
+switch datafile 32 to copy;
+switch datafile 33 to copy;
+switch datafile 34 to copy;
+switch datafile 35 to copy;
+switch datafile 36 to copy;
+switch datafile 37 to copy;
+switch datafile 38 to copy;
+switch datafile 39 to copy;
+switch datafile 40 to copy;
+switch datafile 41 to copy;
+switch datafile 42 to copy;
+switch datafile 43 to copy;
+switch datafile 44 to copy;
+switch datafile 45 to copy;
+switch datafile 46 to copy;
+switch datafile 47 to copy;
+switch datafile 48 to copy;
+switch datafile 49 to copy;
+switch datafile 50 to copy;
+switch datafile 51 to copy;
+switch datafile 52 to copy;
+switch datafile 53 to copy;
+switch datafile 54 to copy;
+switch datafile 55 to copy;
+switch datafile 56 to copy;
+switch datafile 57 to copy;
+switch datafile 58 to copy;
+switch datafile 59 to copy;
+switch datafile 60 to copy;
+switch datafile 61 to copy;
+switch datafile 62 to copy;
+switch datafile 63 to copy;
+switch datafile 64 to copy;
+switch datafile 65 to copy;
+switch datafile 66 to copy;
+switch datafile 67 to copy;
+switch datafile 68 to copy;
+switch datafile 69 to copy;
+switch datafile 70 to copy;
+switch datafile 71 to copy;
+switch datafile 72 to copy;
+switch datafile 73 to copy;
+switch datafile 74 to copy;
+switch datafile 75 to copy;
+switch datafile 76 to copy;
+switch datafile 77 to copy;
+switch datafile 78 to copy;
+switch datafile 79 to copy;
+switch datafile 80 to copy;
+switch datafile 81 to copy;
+switch datafile 82 to copy;
+switch datafile 83 to copy;
+switch datafile 84 to copy;
+switch datafile 85 to copy;
+switch datafile 86 to copy;
+switch datafile 87 to copy;
+switch datafile 88 to copy;
+switch datafile 89 to copy;
+switch datafile 90 to copy;
+switch datafile 91 to copy;
+switch datafile 92 to copy;
+switch datafile 93 to copy;
+switch datafile 94 to copy;
+switch datafile 95 to copy;
+switch datafile 96 to copy;
+switch datafile 97 to copy;
+switch datafile 98 to copy;
+switch datafile 99 to copy;
+switch datafile 100 to copy;
+switch datafile 101 to copy;
+switch datafile 102 to copy;
+switch datafile 103 to copy;
+switch datafile 104 to copy;
+switch datafile 105 to copy;
+switch datafile 106 to copy;
+switch datafile 107 to copy;
+switch datafile 108 to copy;
+switch datafile 109 to copy;
+switch datafile 110 to copy;
+switch datafile 111 to copy;
+switch datafile 112 to copy;
+switch datafile 113 to copy;
+switch datafile 114 to copy;
+switch datafile 115 to copy;
+switch datafile 116 to copy;
+switch datafile 117 to copy;
+switch datafile 118 to copy;
+switch datafile 119 to copy;
+switch datafile 120 to copy;
+switch datafile 121 to copy;
+switch datafile 122 to copy;
+switch datafile 123 to copy;
+switch datafile 124 to copy;
+switch datafile 125 to copy;
+switch datafile 126 to copy;
+switch datafile 127 to copy;
+switch datafile 128 to copy;
+switch datafile 129 to copy;
+switch datafile 130 to copy;
+switch datafile 131 to copy;
+switch datafile 132 to copy;
+switch datafile 133 to copy;
+switch datafile 134 to copy;
+switch datafile 135 to copy;
+switch datafile 136 to copy;
+switch datafile 137 to copy;
+switch datafile 138 to copy;
+switch datafile 139 to copy;
+switch datafile 140 to copy;
+switch datafile 141 to copy;
+switch datafile 142 to copy;
+switch datafile 143 to copy;
+switch datafile 144 to copy;
+switch datafile 145 to copy;
+switch datafile 146 to copy;
+switch datafile 147 to copy;
+switch datafile 148 to copy;
+switch datafile 149 to copy;
+switch datafile 150 to copy;
+switch datafile 151 to copy;
+switch datafile 152 to copy;
+switch datafile 153 to copy;
+switch datafile 154 to copy;
+switch datafile 155 to copy;
+switch datafile 156 to copy;
+switch datafile 157 to copy;
+switch datafile 158 to copy;
+switch datafile 159 to copy;
+switch datafile 160 to copy;
+switch datafile 161 to copy;
+switch datafile 162 to copy;
+switch datafile 163 to copy;
+switch datafile 164 to copy;
+switch datafile 165 to copy;
+switch datafile 166 to copy;
+switch datafile 167 to copy;
+switch datafile 168 to copy;
+switch datafile 169 to copy;
+switch datafile 170 to copy;
+switch datafile 171 to copy;
+switch datafile 172 to copy;
+switch datafile 173 to copy;
+switch datafile 174 to copy;
+switch datafile 175 to copy;
+switch datafile 176 to copy;
+switch datafile 177 to copy;
+switch datafile 178 to copy;
+switch datafile 179 to copy;
+switch datafile 180 to copy;
+switch datafile 181 to copy;
+switch datafile 182 to copy;
+switch datafile 183 to copy;
+switch datafile 184 to copy;
+switch datafile 185 to copy;
+switch datafile 186 to copy;
+switch datafile 187 to copy;
+switch datafile 188 to copy;
+switch datafile 189 to copy;
+switch datafile 190 to copy;
+switch datafile 191 to copy;
+switch datafile 192 to copy;
+switch datafile 193 to copy;
+switch datafile 194 to copy;
+switch datafile 195 to copy;
+switch datafile 196 to copy;
+switch datafile 197 to copy;
+switch datafile 198 to copy;
+switch datafile 199 to copy;
+switch datafile 200 to copy;
+switch datafile 201 to copy;
+switch datafile 202 to copy;
+switch datafile 203 to copy;
+switch datafile 204 to copy;
+switch datafile 205 to copy;
+switch datafile 206 to copy;
+switch datafile 207 to copy;
+switch datafile 208 to copy;
+switch datafile 209 to copy;
+switch datafile 210 to copy;
+switch datafile 211 to copy;
+switch datafile 212 to copy;
+switch datafile 213 to copy;
+switch datafile 214 to copy;
+switch datafile 215 to copy;
+switch datafile 216 to copy;
+switch datafile 217 to copy;
+switch datafile 218 to copy;
+switch datafile 219 to copy;
+switch datafile 220 to copy;
+switch datafile 221 to copy;
+switch datafile 222 to copy;
+switch datafile 223 to copy;
+switch datafile 224 to copy;
+switch datafile 225 to copy;
+switch datafile 226 to copy;
+switch datafile 227 to copy;
+switch datafile 228 to copy;
+switch datafile 229 to copy;
+switch datafile 230 to copy;
+switch datafile 231 to copy;
+switch datafile 232 to copy;
+switch datafile 233 to copy;
+switch datafile 234 to copy;
+switch datafile 235 to copy;
+switch datafile 236 to copy;
+switch datafile 237 to copy;
+switch datafile 238 to copy;
+switch datafile 239 to copy;
+switch datafile 240 to copy;
+switch datafile 241 to copy;
+switch datafile 242 to copy;
+switch datafile 243 to copy;
+switch datafile 244 to copy;
+switch datafile 245 to copy;
+switch datafile 246 to copy;
+switch datafile 247 to copy;
+switch datafile 248 to copy;
+switch datafile 249 to copy;
+switch datafile 250 to copy;
+switch datafile 251 to copy;
+switch datafile 252 to copy;
+switch datafile 253 to copy;
+switch datafile 254 to copy;
+switch datafile 255 to copy;
+switch datafile 256 to copy;
+
+
+
+Standby:
+========
+alter system set log_archive_dest_2='service=ESBDBPRD_ODG LGWR ASYNC valid_for=(all_logfiles,all_roles) db_unique_name=ESBDBPRD' scope=both;
+
+
+alter system set fal_client=DCESBDBPRD_ODG scope=both;
+alter system set fal_server=ESBDBPRD_ODG scope=both;
+
+Primary:
+===========
+
+alter system set log_archive_config='dg_config=(ESBDBPRD,DCESBDBPRD,ESBDBPRDDR)' scope=both;
+
+alter system set log_archive_dest_4='SERVICE=DCESBDBPRD_ODG ASYNC NOREGISTER VALID_FOR=(ALL_LOGFILES,ALL_ROLES) DB_UNIQUE_NAME=DCESBDBPRD' scope=both;
+
+alter system set fal_client=ESBDBPRD_ODG scope=both;
+alter system set fal_server=DCESBDBPRD_ODG scope=both;
+
+
+
+ALTER SYSTEM SET DB_FILE_NAME_CONVERT=
+'/data2/ORADATA/ESBDBPRD/datafiles/','+DATA/',
+'/data1/ORADATA/ESBDBPRD/datafiles/','+DATA/',
+'/data3/ORADATA/ESBDBPRD/datafiles/','+DATA/',
+'/data4/ORADATA/ESBDBPRD/datafiles/','+DATA/',
+'/data5/ORADATA/ESBDBPRD/datafiles/','+DATA/',
+'/data6/ORADATA/ESBDBPRD/datafiles/','+DATA/',
+'/data7/ORADATA/ESBDBPRD/datafiles/','+DATA/' scope=spfile;
+
+ALTER SYSTEM SET LOG_FILE_NAME_CONVERT='/log1/ESBDBPRD/redologs/','+REDO1/','/log2/ESBDBPRD/redologs/','+REDO2/' SCOPE=spfile;
+
+
+
+ALTER DATABASE ADD LOGFILE THREAD 1 GROUP 11 ('+REDO1/','+REDO2/') SIZE 1073741824;
+ALTER DATABASE ADD LOGFILE THREAD 1 GROUP 12 ('+REDO1/','+REDO2/') SIZE 1073741824;
+ALTER DATABASE ADD LOGFILE THREAD 1 GROUP 13 ('+REDO1/','+REDO2/') SIZE 1073741824;
+
+
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 51 ('+REDO1/','+REDO2/') SIZE 1073741824;
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 52 ('+REDO1/','+REDO2/') SIZE 1073741824;
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 53 ('+REDO1/','+REDO2/') SIZE 1073741824;
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 54 ('+REDO1/','+REDO2/') SIZE 1073741824;
+
+
+
+
+spfile='+DATA/DCESBDBPRD/PARAMETERFILE/spfile.353.1250071687'
+
+
+alter system set standby_file_management=manual scope=both;
+
+alter system set standby_file_management=auto scope=both;
+
+alter database recover managed standby database disconnect from session;
+
+
+alter database recover managed standby database cancel;
+
+alter database drop logfile group 21;
+
+
+
+srvctl config database -d DCESBDBPRD
+
+srvctl add database -db DCESBDBPRD -oraclehome /u02/app/oracle/product/19c/dbhome_1 -spfile +DATA/DCESBDBPRD/PARAMETERFILE/spfile.353.1250071687 -policy AUTOMATIC
+
+pwcopy --dbuniquename DCESBDBPRD /u02/app/oracle/product/19c/dbhome_1/dbs/orapwESBDBPRD +DATA -f
+
+srvctl modify database -d DCESBDBPRD -pwfile +DATA/DCESBDBPRD/PASSWORD/pwddcesbdbprd.352.1250072015
+
+srvctl modify database -db DCESBDBPRD -role PHYSICAL_STANDBY
+
+srvctl modify database -d DCESBDBPRD -dbname ESBDBPRD 
+
+srvctl modify database -d DCESBDBPRD -diskgroup "DATA,RECO,REDO1,REDO2"
+
+
+/u02/app/oracle/diag/rdbms/dcesbdbprd/DCESBDBPRD/trace
+
+
+srvctl modify database -d DCESBDBPRD -spfile +DATA/DCESBDBPRD/PARAMETERFILE/spfile.351.1250074093
+
+
+srvctl add database -db DCESBDBPRD -oraclehome /u02/app/oracle/product/19c/dbhome_1 -spfile +DATA/DCESBDBPRD/PARAMETERFILE/spfile.351.1250074093 -pwfile +DATA/DCESBDBPRD/PASSWORD/pwddcesbdbprd.352.1250072015 -role PHYSICAL_STANDBY  -startoption MOUNT -dbname ESBDBPRD -instance ESBDBPRD -policy AUTOMATIC -diskgroup "DATA,RECO,REDO1,REDO2" -verbose

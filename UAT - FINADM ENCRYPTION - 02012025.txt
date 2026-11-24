@@ -1,0 +1,44 @@
+mail: Cannot stat mailfile
+You have mail.
+KBLDC>/users/finadm> export CLASSPATH=arjutils.jar:finjinfra.jar:/users/oracle/ora12c/product/12.2.0/dbhome_1/jdbc/lib/ojdbc6.jar
+KBLDC>/users/finadm> cd /etc/b2k/UAT/FCS/seed
+KBLDC>/etc/b2k/UAT/FCS/seed> java -cp $CLASSPATH -DFINACLE_INSTALL_ID=$FINACLE_INSTALL_ID -DB2K_SECURE_DIR=/etc/b2k/KBLDC/FCS/seed -DDBUG_ON=Y  com.infy.finacle.seedmnt.SeedMaintainApplication
+
+Seed Maintenance Application
+1. Change Seed and Password
+2. Reset Password
+3. Change Key
+4. Exit
+Enter Choice: 2
+
+Reset Password Menu
+Enter Application Name: FCS
+Enter the user name [ Should Have DBA Privilege ]: system
+Enter the user password :
+SUCCESS!!
+
+
+Press Enter key to go back to Main Screen...
+
+Seed Maintenance Application
+1. Change Seed and Password
+2. Reset Password
+3. Change Key
+4. Exit
+Enter Choice: 4
+KBLDC>/etc/b2k/UAT/FCS/seed> bauu9093
+
+ TBA INSTALLATION PROCEDURE STARTED .....
+
+Enter the user name [ Should Have DBA Privilege ]:system
+
+Password :
+Procedure Completed
+KBLDC>/etc/b2k/UAT/FCS/seed>
+
+
+
+
+
+
+

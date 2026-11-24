@@ -1,0 +1,38 @@
+SQL> set pages 999 lines 199
+SQL> lect DISK_NUMBER,MOUNT_STATUS,MODE_STATUS,state,HEADER_STATUS,PATH from v$asm_disk;
+SP2-0734: unknown command beginning "lect DISK_..." - rest of line ignored.
+SQL> select DISK_NUMBER,MOUNT_STATUS,MODE_STATUS,state,HEADER_STATUS,PATH from v$asm_disk;
+
+DISK_NUMBER MOUNT_S MODE_ST STATE    HEADER_STATU
+----------- ------- ------- -------- ------------
+PATH
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+          0 CLOSED  ONLINE  NORMAL   PROVISIONED
+ORCL:RECO
+
+          0 CACHED  ONLINE  NORMAL   MEMBER
+ORCL:DATA
+
+
+SQL> col path for a30
+SQL> /
+
+DISK_NUMBER MOUNT_S MODE_ST STATE    HEADER_STATU PATH
+----------- ------- ------- -------- ------------ ------------------------------
+          0 CLOSED  ONLINE  NORMAL   PROVISIONED  ORCL:RECO
+          0 CACHED  ONLINE  NORMAL   MEMBER       ORCL:DATA
+
+SQL>
+SQL>
+SQL> CREATE DISKGROUP RECO EXTERNAL REDUNDANCY DISK 'ORCL:RECO';
+
+Diskgroup created.
+
+SQL> select DISK_NUMBER,MOUNT_STATUS,MODE_STATUS,state,HEADER_STATUS,PATH from v$asm_disk;
+
+DISK_NUMBER MOUNT_S MODE_ST STATE    HEADER_STATU PATH
+----------- ------- ------- -------- ------------ ------------------------------
+          0 CACHED  ONLINE  NORMAL   MEMBER       ORCL:DATA
+          0 CACHED  ONLINE  NORMAL   MEMBER       ORCL:RECO
+
+SQL>

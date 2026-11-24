@@ -1,0 +1,61 @@
+Deployment Pre-requisites and Necessary Documentation
+
+1. Software and Tools Required
+- Python Version: Ensure Python 3.8 or later is installed.
+- Excel Software: Microsoft Excel or equivalent to view generated `.xlsx` files.
+- Email Server: An SMTP server with valid credentials is needed for sending emails.
+
+2. Configuration Files
+- `config.json`: This file must be present in the same directory as the script with the following keys:
+
+3. Input Files
+- HTML File: The HTML file containing the tables to be processed (e.g., `updated_freespace_.html`).
+  - Tables must include `INSTANCE_NAME` and `% USED` columns for correct processing.
+
+4. Output Files
+- Excel File: `updated_output.xlsx` – Contains all processed tables with color coding.
+- Red Rows File: `updated_red_rows.xlsx` – Contains rows with `% USED` greater than `used_red_limit`.
+
+5. Deployment Instructions
+      5.1. Set Up Environment:
+        - Install Python v3.9 & above.
+        - Install required Python libraries using pip:
+          ```bash/cmd
+          pip install pandas beautifulsoup4 openpyxl lxml fastapi uvicorn python-multipart
+
+          ```
+      5.2. Place Files:
+        - Place the `config.json`, input HTML file, and script in the same directory.
+      5.3. Run the Script:
+        - Execute the script using the command:
+          ```bash
+          python script_name.py
+          ```
+6. Verify Outputs:
+   - Check the generated Excel files in the output directory.
+   - Ensure emails are sent successfully by verifying the recipient’s inbox.
+
+7. Testing and Validation
+- Unit Tests:
+  - Test the script with sample HTML files containing various table formats.
+  - Validate outputs for different `% USED` values.
+- Email Delivery:
+  - Test email functionality using a test SMTP server or sandbox environment.
+
+8. Troubleshooting
+- Missing Tables: Ensure the input HTML file contains valid `<table>` elements.
+- Email Issues: Verify SMTP server configuration and credentials in `config.json`.
+- Dependencies: Reinstall Python packages if errors occur.
+
+9. Production Deployment Checklist
+- Ensure all input files are up-to-date and correctly formatted.
+- Test the script end-to-end in a staging environment.
+- Update `config.json` with production credentials and limits.
+- Schedule the script using a task scheduler (e.g., cron job, Task Scheduler) if needed.
+
+10. Documentation for Future Maintenance
+- Code Comments: Include inline comments for clarity.
+- Email Body: Changing Subject & Body of mail using `config.json`.
+
+
+

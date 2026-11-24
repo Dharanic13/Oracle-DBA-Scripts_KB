@@ -1,0 +1,102 @@
+
+172.16.209.64
+
+---oracle
+
+srvctl status database -d drimpsxml -v
+srvctl config database -db drimpsxml
+
+===root
+
+/u01/app/19.0.0/crs/install/roothas.sh -prepatch
+
+==grid
+
+export PATH=$PATH:$ORACLE_HOME/OPatch
+
+$ORACLE_HOME/OPatch/opatch nrollback -id 38830085,38373967 -silent
+
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/39467003/39526364 -silent
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/39467003/39503034 -silent
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/39467003/39472050 -silent
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/39467003/39107855 -silent
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/39467003/39107825 -silent
+
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/jdk/39329591 -silent
+
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/38723830 -silent
+/u01/app/19.0.0/OPatch/opatch apply -oh /u01/app/19.0.0 -local /u01/app/patch_grid/34697081 -silent
+
+===root
+
+/u01/app/19.0.0/crs/install/roothas.sh -postpatch
+
+===oracle
+
+--------------modify the parameter using below command
+
+Change the .bash_profile to dbhome_2 and take new session
+
+cp .bash_profile_dbhome_2 .bash_profile
+
+--> Take new session and verify ORACLE_HOME should "/u02/app/oracle/product/19c/db_2"
+
+srvctl config database -db drimpsxml
+
+srvctl modify database -db drimpsxml -oraclehome /u02/app/oracle/product/19c/db_2
+
+srvctl start database -d drimpsxml
+
+-----------
+
+
+[oracle@dcimpsdbprd1 ~]$ ps -ef|grep pmon
+grid        8204       1  0 Aug28 ?        00:00:54 asm_pmon_+ASM
+oracle     37875       1  0 Aug28 ?        00:01:55 ora_pmon_impsxml
+oracle   3332004 2928600  0 00:10 pts/0    00:00:00 grep --color=auto pmon
+[oracle@dcimpsdbprd1 ~]$
+[oracle@dcimpsdbprd1 ~]$ ps -ef|grep tns
+root           6       2  0 Aug28 ?        00:00:00 [netns]
+grid        6057       1  0 Aug28 ?        00:00:26 /u01/app/19.0.0/bin/tnslsnr LISTENER -no_crs_notify -inherit
+oracle     40525       1  0 Aug28 ?        00:00:36 /u02/app/oracle/product/19c/db_1/bin/tnslsnr LISTENER6 -inherit
+oracle     40705       1  0 Aug28 ?        00:00:01 /u02/app/oracle/product/19c/db_1/bin/tnslsnr LISTENER5 -inherit
+oracle     40793       1  0 Aug28 ?        00:00:01 /u02/app/oracle/product/19c/db_1/bin/tnslsnr LISTENER2 -inherit
+oracle     40851       1  0 Aug28 ?        03:04:20 /u02/app/oracle/product/19c/db_1/bin/tnslsnr LISTENER1 -inherit
+oracle     40858       1  0 Aug28 ?        00:00:02 /u02/app/oracle/product/19c/db_1/bin/tnslsnr LISTENER4 -inherit
+oracle     42363       1  0 Aug28 ?        00:00:07 /u02/app/oracle/product/19c/db_1/bin/tnslsnr LISTENER8_DGMGRL -inherit
+root     3332617 2016936  1 00:10 ?        00:00:00 sudo -i -u oracle /u02/app/oracle/product/19c/db_1/bin/tnsping impsxmlndr
+oracle   3332631 3332617  1 00:10 ?        00:00:00 /u02/app/oracle/product/19c/db_1/bin/tnsping impsxmlndr
+oracle   3332911 2928600  0 00:10 pts/0    00:00:00 grep --color=auto tns
+oracle   3605925       1  0 Aug28 ?        00:00:14 /u02/app/oracle/product/19c/db_1/bin/tnslsnr LISTENER3_DGMGRL -inherit
+[oracle@dcimpsdbprd1 ~]$
+
+[oracle@dcimpsdbprd1 ~]$ srvctl config database -d drimpsxml
+Database unique name: drimpsxml
+Database name: impsxml
+Oracle home: /u02/app/oracle/product/19c/db_1
+Oracle user: oracle
+Spfile: +DATA/DRIMPSXML/PARAMETERFILE/spfile.471.1241862191
+Password file: +DATA/DRIMPSXML/PASSWORD/pwddrimpsxml.472.1241863849
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Disk Groups: DATA,RECO,REDO1,REDO2
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: impsxml
+[oracle@dcimpsdbprd1 ~]$ srvctl status database -d drimpsxml -v
+Database drimpsxml is running. Instance status: Open.
+[oracle@dcimpsdbprd1 ~]$
+
+
+
+lsnrctl stop LISTENER6
+lsnrctl stop LISTENER5
+lsnrctl stop LISTENER2
+lsnrctl stop LISTENER1
+lsnrctl stop LISTENER4
+lsnrctl stop LISTENER8_DGMGRL
+lsnrctl stop LISTENER3_DGMGRL

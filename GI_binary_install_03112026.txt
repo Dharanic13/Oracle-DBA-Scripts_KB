@@ -1,0 +1,146 @@
+create new oracle_home directory and copy the GI zip to that home and use below script in silent mode
+
+cp db_home_2026-11-03_01-46-32PM.zip <NEW_ORACLE_HOME>
+
+
+-------
+
+AITDBA]$ cat db_GI_install.sh
+
+#!/bin/bash
+
+#########################################################################################
+# Oracle 19c Gold Image Extraction and Silent Installation
+#########################################################################################
+
+export TMP=/u01/app/tmp
+export TMPDIR=/u01/app/tmp
+
+SCRIPTS_BASE=/home/oracle/AITDBA
+
+export ORACLE_HOME=/u01/app/oracle/product/EE/19c/dbhome_2
+export PATH=${ORACLE_HOME}/bin:$PATH
+export CV_ASSUME_DISTID=OEL7.8
+
+GOLD_IMAGE="/dbpatch/OCT2026_PATCH/1933_Goldimage/db_home_2026-11-03_01-46-32PM.zip"
+
+echo "=========================================================="
+echo "Oracle Home Installation Started"
+echo "=========================================================="
+
+#########################################################################################
+# Check ORACLE_HOME Exists
+#########################################################################################
+
+if [ ! -d "${ORACLE_HOME}" ]; then
+    echo "ERROR : ORACLE_HOME does not exist: ${ORACLE_HOME}"
+    exit 1
+fi
+
+#########################################################################################
+# Check Available Space
+#########################################################################################
+
+FREE_SPACE=$(df -BG "${ORACLE_HOME}" | awk 'NR==2 {gsub("G","",$4); print $4}')
+
+if [ "${FREE_SPACE}" -lt 40 ]; then
+    echo "ERROR : Not enough free space in ${ORACLE_HOME}"
+    echo "Available : ${FREE_SPACE}G"
+    echo "Required  : 40G"
+    exit 1
+fi
+
+#########################################################################################
+# Verify Gold Image
+#########################################################################################
+
+if [ ! -f "${GOLD_IMAGE}" ]; then
+    echo "ERROR : Gold Image not found"
+    echo "Expected location:"
+    echo "${GOLD_IMAGE}"
+    exit 1
+fi
+
+echo "Gold Image Found:"
+echo "${GOLD_IMAGE}"
+
+#########################################################################################
+# Cleanup Oracle Home
+#########################################################################################
+
+cd "${ORACLE_HOME}" || {
+    echo "Unable to switch to ${ORACLE_HOME}"
+    exit 1
+}
+
+#echo "Cleaning Oracle Home..."
+
+#find "${ORACLE_HOME}" -mindepth 1 -maxdepth 1 -exec rm -rf {} \;
+
+#########################################################################################
+# Extract Gold Image
+#########################################################################################
+
+echo "Extracting Gold Image..."
+
+unzip -oq "${GOLD_IMAGE}" -d "${ORACLE_HOME}"
+
+if [ $? -ne 0 ]; then
+    echo "ERROR : Gold Image extraction failed."
+    exit 1
+fi
+
+echo "Gold Image extracted successfully."
+
+#########################################################################################
+# Silent Installation
+#########################################################################################
+
+echo "Starting Oracle Home Software Installation..."
+
+cd "${ORACLE_HOME}" || exit 1
+
+./runInstaller -silent -ignorePrereq -ignoreInternalDriverError -waitforcompletion oracle.install.option=INSTALL_DB_SWONLY UNIX_GROUP_NAME=oinstall INVENTORY_LOCATION=/u01/app/oraInventory ORACLE_HOME=${ORACLE_HOME} ORACLE_BASE=/u01/app/oracle oracle.install.db.InstallEdition=EE oracle.install.db.OSDBA_GROUP=oinstall oracle.install.db.OSOPER_GROUP=oinstall oracle.install.db.OSBACKUPDBA_GROUP=oinstall oracle.install.db.OSDGDBA_GROUP=oinstall oracle.install.db.OSKMDBA_GROUP=oinstall oracle.install.db.OSRACDBA_GROUP=oinstall DECLINE_SECURITY_UPDATE=true > ${SCRIPTS_BASE}/logs/GI_OHinstall.log 2>&1
+
+RC=$?
+
+#########################################################################################
+# Installation Status
+#########################################################################################
+
+if [ ${RC} -ne 0 ]; then
+
+    echo ""
+    echo "ERROR : Oracle Home installation failed."
+    echo "Check log:"
+    echo "${SCRIPTS_BASE}/logs/GI_OHinstall.log"
+    exit 1
+
+else
+
+    echo ""
+    echo "Oracle Home installation completed successfully."
+    echo ""
+
+    echo "Run the following as root:"
+    echo "${ORACLE_HOME}/root.sh"
+    echo ""
+
+    echo "Installed patches:"
+    export PATH=${ORACLE_HOME}/OPatch:${ORACLE_HOME}/bin:$PATH
+    opatch lspatches
+
+fi
+
+echo ""
+echo "=========================================================="
+echo "Oracle Home Installation Completed"
+echo "=========================================================="
+
+==========
+[oracle@drmplusdbprd AITDBA]$ nohup sh db_GI_install.sh &
+[1] 3892697
+[oracle@drmplusdbprd AITDBA]$ nohup: ignoring input and appending output to 'nohup.out'
+
+[oracle@drmplusdbprd AITDBA]$
+[oracle@drmplusdbprd AITDBA]$

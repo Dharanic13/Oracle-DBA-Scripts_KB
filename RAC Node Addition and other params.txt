@@ -1,0 +1,22 @@
+srvctl config database -d DCESBDBPRD
+
+srvctl add database -db DCESBDBPRD -oraclehome /u02/app/oracle/product/19c/dbhome_1 -spfile +DATA/DCESBDBPRD/PARAMETERFILE/spfile.353.1250071687 -policy AUTOMATIC
+
+pwcopy --dbuniquename DCESBDBPRD /u02/app/oracle/product/19c/dbhome_1/dbs/orapwESBDBPRD +DATA -f
+
+srvctl modify database -d DCESBDBPRD -pwfile +DATA/DCESBDBPRD/PASSWORD/pwddcesbdbprd.352.1250072015
+
+srvctl modify database -db DCESBDBPRD -role PHYSICAL_STANDBY
+
+srvctl modify database -d DCESBDBPRD -dbname ESBDBPRD 
+
+srvctl modify database -d DCESBDBPRD -diskgroup "DATA,RECO,REDO1,REDO2"
+
+
+/u02/app/oracle/diag/rdbms/dcesbdbprd/DCESBDBPRD/trace
+
+
+srvctl modify database -d DCESBDBPRD -spfile +DATA/DCESBDBPRD/PARAMETERFILE/spfile.351.1250074093
+
+
+srvctl add database -db DCESBDBPRD -oraclehome /u02/app/oracle/product/19c/dbhome_1 -spfile +DATA/DCESBDBPRD/PARAMETERFILE/spfile.351.1250074093 -pwfile +DATA/DCESBDBPRD/PASSWORD/pwddcesbdbprd.352.1250072015 -role PHYSICAL_STANDBY  -startoption MOUNT -dbname ESBDBPRD -instance ESBDBPRD -policy AUTOMATIC -diskgroup "DATA,RECO,REDO1,REDO2" -verbose

@@ -1,0 +1,62 @@
+[oracle@dcexaprdcbs01 RTT]$ cat /home/oracle/DBA/RTT/RTT_insert.sql
+set echo on
+set feedback on
+set time on
+set timing on
+set pages 5000
+set linesize 150
+
+select 'RTT_table_partition_AUG2026_insert_'||to_char(sysdate, 'DDMMYYYY') spoolname from dual;
+spool /home/oracle/DBA/RTT/&spoolname
+select to_char(sysdate, 'DD-MM-YYYY HH24:MI:SS') from dual;
+
+alter session set nls_date_format='DD-MON-YYYY HH24:MI:SS';
+select sysdate from dual;
+select name from v$database;
+select * from v$version;
+select instance_name,host_name,VERSION from gv$instance;
+select CURRENT_SCN from gv$database;
+archive log list;
+select trunc(COMPLETION_TIME,'DD') Day, thread#, round(sum(BLOCKS*BLOCK_SIZE)/1048576) MB,count(*) Archives_Generated from gv$archived_log group by trunc(COMPLETION_TIME,'DD'),thread# order by 1;
+alter session set sort_area_size = 1000000000;
+alter session enable resumable;
+alter session set resumable_timeout = 540000;
+alter session set db_file_multiblock_read_count = 256;
+alter session set cell_offload_processing=false;
+alter session set current_schema = TBAADM;
+alter session enable parallel DML;
+alter session force parallel DDL parallel 4;
+alter session force parallel QUERY parallel 4;
+alter session force parallel DML parallel 4;
+
+col table_owner for a18
+col table_name for a24
+col partition_name for a24
+col tablespace_name for a20
+select table_owner,table_name,partition_name,tablespace_name,PCT_FREE,INI_TRANS,NUM_ROWS,SAMPLE_SIZE,LAST_ANALYZED from dba_tab_partitions where table_name='REF_TRN_TBL_NEW';
+
+show parameter undo_retention
+
+alter system set undo_retention=43545 scope=spfile;
+alter system set undo_retention=43545 scope=both;
+
+---INSERT /*+ APPEND NO_GATHER_OPTIMIZER_STATISTICS */ into TBAADM.REF_TRN_TBL_NEW select /*+ parallel(ref_trn_tbl,4) */ * from tbaadm.ref_trn_tbl where tran_date >= date '2026-08-01' and tran_date <  date '2026-08-16';
+---commit;
+
+INSERT /*+ APPEND NO_GATHER_OPTIMIZER_STATISTICS */ into TBAADM.REF_TRN_TBL_NEW select /*+ parallel(ref_trn_tbl,4) */ * from tbaadm.ref_trn_tbl where tran_date >= date '2026-08-16' and tran_date <  date '2026-09-01';
+commit;
+
+---INSERT /*+ APPEND NO_GATHER_OPTIMIZER_STATISTICS */ into TBAADM.REF_TRN_TBL_NEW select /*+ parallel(ref_trn_tbl,4) */ * from tbaadm.ref_trn_tbl where tran_date >= date '2026-09-01' and tran_date <  date '2026-09-16';
+---commit;
+
+---INSERT /*+ APPEND NO_GATHER_OPTIMIZER_STATISTICS */ into TBAADM.REF_TRN_TBL_NEW select /*+ parallel(ref_trn_tbl,4) */ * from tbaadm.ref_trn_tbl where tran_date >= date '2026-09-16' and tran_date <  date '2026-10-01';
+---commit;
+
+---INSERT /*+ APPEND NO_GATHER_OPTIMIZER_STATISTICS */ into TBAADM.REF_TRN_TBL_NEW select /*+ parallel(ref_trn_tbl,4) */ * from tbaadm.ref_trn_tbl where tran_date >= date '2026-10-01' and tran_date <  date '2026-11-16';
+---commit;
+
+alter system set undo_retention=1800 scope=spfile;
+alter system set undo_retention=1800 scope=both;
+
+spool off;
+

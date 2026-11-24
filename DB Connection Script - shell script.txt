@@ -1,0 +1,58 @@
+#!/bin/bash
+ 
+# Ensure we are using Bash 4.0 or later
+if [[ ${BASH_VERSINFO[0]} -lt 4 ]]; then
+    echo "Error: This script requires Bash 4.0 or later."
+    exit 1
+fi
+ 
+# Configuration: List of Oracle servers with connection details
+declare -A ORACLE_SERVERS=(
+    ["PMSTEST"]="C##level1/Kbl#123@PMSTEST"
+	##Add as many server you need
+)
+ 
+# Function to execute the script on a remote server
+execute_on_server() {
+    local server_alias=$1
+    local conn_details=${ORACLE_SERVERS[$server_alias]}
+    local script=$2
+ 
+    echo "Executing script on $server_alias..."
+##    ssh "$server_alias"
+##    cd /home/oracle/
+    sqlplus -s $conn_details < $script >/home/oracle/output.txt
+    if [[ $? -eq 0 ]]; then
+        echo "Execution successful on $server_alias"
+    else
+        echo "Execution failed on $server_alias"
+    fi
+}
+ 
+# Main script logic
+echo "Available servers:"
+for server in "${!ORACLE_SERVERS[@]}"; do
+    echo " - $server"
+done
+ 
+read -p "Enter server name (or 'all' to run on all servers): " server_name
+read -p "Enter the path to the SQL script: " script_path
+ 
+# Validate script path
+if [[ ! -f "$script_path" ]]; then
+    echo "Error: SQL script file not found at '$script_path'"
+    exit 1
+fi
+ 
+if [[ $server_name == "all" ]]; then
+    echo "Executing script on all servers..."
+    for server in "${!ORACLE_SERVERS[@]}"; do
+        execute_on_server "$server" "$script_path"
+    done
+else
+    if [[ -z "${ORACLE_SERVERS[$server_name]}" ]]; then
+        echo "Error: Server $server_name not found in configuration."
+        exit 1
+    fi
+    execute_on_server "$server_name" "$script_path"
+fi

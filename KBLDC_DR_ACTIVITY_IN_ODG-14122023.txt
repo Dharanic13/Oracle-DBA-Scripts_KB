@@ -1,0 +1,605 @@
+oracledb@KBL-DC-CBSDB-DG:~/DBA$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Thu Dec 14 04:35:38 2023
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+
+SQL> select name,open_mode,log_mode from v$database;
+
+NAME      OPEN_MODE            LOG_MODE
+--------- -------------------- ------------
+KBLDC     READ WRITE           ARCHIVELOG
+
+SQL>
+SQL>
+SQL> select count(*) from tbaadm.dtd where tran_date='13-12-2023';
+
+  COUNT(*)
+----------
+  11547367
+
+SQL> select count(*) from tbaadm.htd where tran_date='13-12-2023';
+
+  COUNT(*)
+----------
+         0
+
+SQL> set time on
+04:51:00 SQL> set timing on
+04:51:05 SQL>
+04:51:05 SQL>
+04:51:06 SQL> alter session set current_schema=tbaadm;
+
+Session altered.
+
+Elapsed: 00:00:00.00
+04:51:15 SQL>
+04:51:16 SQL> @pd_DTD_TO_HTD.sql
+04:51:28 SQL> ALTER SESSION SET CURRENT_SCHEMA=TBAADM;
+
+Session altered.
+
+Elapsed: 00:00:00.00
+04:51:28 SQL> create or replace procedure PD_DTD_TO_HTD(start_rowid rowid, end_rowid rowid) as
+04:51:28   2
+04:51:28   3  DTH_counter                     number := 0;
+04:51:28   4  DTD_counter                     number := 0;
+04:51:28   5  my_code NUMBER;
+04:51:28   6  my_errm VARCHAR2(3000);
+04:51:28   7  vtrandate date;
+04:51:28   8  vbankid varchar2(8);
+04:51:28   9  err_loc number := 0;
+04:51:28  10  commit_flg CHAR;
+04:51:28  11
+04:51:28  12  dth_tran_date date;
+04:51:28  13  dth_tran_id varchar2(30);
+04:51:28  14
+04:51:28  15
+04:51:28  16  CURSOR DTHcursor IS
+04:51:28  17  SELECT    TRAN_DATE,
+04:51:28  18                  TRAN_ID,
+04:51:28  19                  DEL_FLG,
+04:51:28  20                  TRAN_TYPE,
+04:51:28  21                  TRAN_SUB_TYPE,
+04:51:28  22                  NUM_CR_TRAN_ENTRY,
+04:51:28  23                  NUM_DR_TRAN_ENTRY,
+04:51:28  24                  NUM_CR_TRAN_PSTD,
+04:51:28  25                  NUM_DR_TRAN_PSTD,
+04:51:28  26                  NUM_TRAN_VFD,
+04:51:28  27                  NUM_TRAN_DELETED,
+04:51:28  28                  TRAN_CRE_MODE,
+04:51:28  29                  RESTRICT_MODIFY_IND,
+04:51:28  30                  REMARKS,
+04:51:28  31                  LCHG_USER_ID,
+04:51:28  32                  LCHG_TIME,
+04:51:28  33                  RCRE_USER_ID,
+04:51:28  34                  RCRE_TIME,
+04:51:28  35                  PST_FLG,
+04:51:28  36                  DELIVERY_CHANNEL_ID,
+04:51:28  37                  INIT_SOL_ID,
+04:51:28  38                  IGNORE_XCPN_FLG,
+04:51:28  39                  NUM_TRAN_PURGED,
+04:51:28  40                  B2K_EVENT_TYPE,
+04:51:28  41                  TS_CNT,
+04:51:28  42                  REFERRAL_EVENT_TYPE,
+04:51:28  43                  SYS_ENTERED_USER_MOD_FLG,
+04:51:28  44                  SYS_TRAN_CODE,
+04:51:28  45                  USER_TRAN_CODE,
+04:51:28  46                  BANK_ID,
+04:51:28  47                  ROWID
+04:51:28  48                  FROM DAILY_TRAN_HEADER_TABLE DTH WHERE  rowid between
+04:51:28  49                  start_rowid and end_rowid
+04:51:28  50                  and tran_date <= to_date(SYSDATE-1,'DD-MM-YYYY')
+04:51:28  51                  and bank_id= '01'
+04:51:28  52                  and  not exists (SELECT  1
+04:51:28  53                                  from DAILY_TRAN_DETAIL_TABLE dtd
+04:51:28  54                                  where dtd.tran_date=dth.tran_date and dtd.tran_id=dth.tran_id and dtd.bank_id=dth.bank_id
+04:51:28  55                                  and  (((eabfab_upd_flg <> 'Y' OR  GST_UPD_FLG not in('Y','T') OR (iso_flg='N' AND
+04:51:28  56                                          'Y' != (Select custoptn_value
+04:51:28  57                                          from COMT where CUSTOPTN_ID='SKIP_ISO_RECON' and
+04:51:28  58                                                  BANK_ID='01' )) or del_flg = 'Y') and del_flg != 'Y')) )  ;
+04:51:28  59
+04:51:28  60                  CURSOR DTDcursor IS
+04:51:28  61                  SELECT TRAN_DATE,
+04:51:28  62                  TRAN_ID,
+04:51:28  63                  PART_TRAN_SRL_NUM ,
+04:51:28  64                  DEL_FLG,
+04:51:28  65                  TRAN_TYPE,
+04:51:28  66                  TRAN_SUB_TYPE,
+04:51:28  67                  PART_TRAN_TYPE,
+04:51:28  68                  GL_SUB_HEAD_CODE,
+04:51:28  69                  ACID,
+04:51:28  70                  VALUE_DATE,
+04:51:28  71                  TRAN_AMT,
+04:51:28  72                  TRAN_PARTICULAR,
+04:51:28  73                  ENTRY_USER_ID,
+04:51:28  74                  PSTD_USER_ID,
+04:51:28  75                  VFD_USER_ID,
+04:51:28  76                  ENTRY_DATE,
+04:51:28  77                  PSTD_DATE,
+04:51:28  78                  VFD_DATE,
+04:51:28  79                  RPT_CODE,
+04:51:28  80                  REF_NUM ,
+04:51:28  81                  INSTRMNT_TYPE,
+04:51:28  82                  INSTRMNT_DATE,
+04:51:28  83                  INSTRMNT_NUM,
+04:51:28  84                  INSTRMNT_ALPHA,
+04:51:28  85                  TRAN_RMKS,
+04:51:28  86                  PSTD_FLG,
+04:51:28  87                  PRNT_ADVC_IND,
+04:51:28  88                  AMT_RESERVATION_IND,
+04:51:28  89                  RESERVATION_AMT,
+04:51:28  90                  RESTRICT_MODIFY_IND,
+04:51:28  91                  LCHG_USER_ID,
+04:51:28  92                  LCHG_TIME,
+04:51:28  93                  RCRE_USER_ID,
+04:51:28  94                  RCRE_TIME,
+04:51:28  95                  CUST_ID,
+04:51:28  96                  VOUCHER_PRINT_FLG,
+04:51:28  97                  MODULE_ID,
+04:51:28  98                  BR_CODE,
+04:51:28  99                  FX_TRAN_AMT,
+04:51:28 100                  RATE_CODE,
+04:51:28 101                  RATE,
+04:51:28 102                  CRNCY_CODE,
+04:51:28 103                  NAVIGATION_FLG,
+04:51:28 104                  TRAN_CRNCY_CODE,
+04:51:28 105                  REF_CRNCY_CODE,
+04:51:28 106                  REF_AMT,
+04:51:28 107                  SOL_ID,
+04:51:28 108                  BANK_CODE,
+04:51:28 109                  TREA_REF_NUM,
+04:51:28 110                  TREA_RATE,
+04:51:28 111                  TS_CNT,
+04:51:28 112                  gst_upd_flg,
+04:51:28 113                  iso_flg,
+04:51:28 114                  eabfab_upd_flg,
+04:51:28 115                  lift_lien_flg,
+04:51:28 116                  proxy_post_ind,
+04:51:28 117                  si_srl_num,
+04:51:28 118                  si_org_exec_date,
+04:51:28 119                  pr_srl_num,
+04:51:28 120                  serial_num,
+04:51:28 121                  del_memo_pad,
+04:51:28 122                  uad_module_id,
+04:51:28 123                  uad_module_key,
+04:51:28 124                  reversal_date,
+04:51:28 125                  reversal_value_date,
+04:51:28 126                  pttm_event_type,
+04:51:28 127                  proxy_acid,
+04:51:28 128                  tod_entity_type,
+04:51:28 129                  tod_entity_id,
+04:51:28 130                  dth_init_sol_id,
+04:51:28 131                  regularization_amt,
+04:51:28 132                  principal_portion_amt,
+04:51:28 133                  tf_entity_sol_id,
+04:51:28 134                  tran_particular_2,
+04:51:28 135                  tran_particular_code,
+04:51:28 136                  tr_status,
+04:51:28 137                  svs_tran_id,
+04:51:28 138                  crncy_hol_chk_done_flg,
+04:51:28 139                  referral_id,
+04:51:28 140                  party_code,
+04:51:28 141                  gl_date,
+04:51:28 142                  bkdt_tran_flg,
+04:51:28 143                  impl_cash_part_tran_flg,
+04:51:28 144                  ptran_chrg_exists_flg,
+04:51:28 145                  mud_pool_bal_build_flg,
+04:51:28 146                  gl_segment_string,
+04:51:28 147                  SYS_PART_TRAN_CODE,
+04:51:28 148                  USER_PART_TRAN_CODE,
+04:51:28 149                  TRAN_FREE_CODE1,
+04:51:28 150                  TRAN_FREE_CODE2,
+04:51:28 151                  BANK_ID,
+04:51:28 152                  ROWID
+04:51:28 153                  FROM DAILY_TRAN_DETAIL_TABLE WHERE TRAN_DATE = dth_tran_date AND TRAN_ID = dth_tran_id AND BANK_ID = '01';
+04:51:28 154
+04:51:28 155                  BEGIN
+04:51:28 156              commit_flg := 'N';
+04:51:28 157                  FOR i IN DTHcursor
+04:51:28 158                  LOOP --{
+04:51:28 159
+04:51:28 160                          BEGIN
+04:51:28 161
+04:51:28 162                                  DTH_counter := DTH_counter + 1;
+04:51:28 163
+04:51:28 164  dth_tran_id := i.tran_id;
+04:51:28 165  dth_tran_date := i.tran_date;
+04:51:28 166
+04:51:28 167                             FOR j IN DTDcursor
+04:51:28 168                                     LOOP --{
+04:51:28 169
+04:51:28 170  DTD_counter := DTD_counter + 1;
+04:51:28 171
+04:51:28 172  err_loc:=1;
+04:51:28 173                  INSERT INTO HIST_TRAN_DTL_TABLE HTD
+04:51:28 174                          (tran_date,
+04:51:28 175                           tran_id,
+04:51:28 176                           part_tran_srl_num,
+04:51:28 177                           del_flg,
+04:51:28 178                           tran_type,
+04:51:28 179                           tran_sub_type,
+04:51:28 180                           part_tran_type,
+04:51:28 181                           gl_sub_head_code,
+04:51:28 182                           acid,
+04:51:28 183                           value_date,
+04:51:28 184                           tran_amt,
+04:51:28 185                           tran_particular,
+04:51:28 186                           entry_user_id,
+04:51:28 187                           pstd_user_id,
+04:51:28 188                           vfd_user_id,
+04:51:28 189                           entry_date,
+04:51:28 190                           pstd_date,
+04:51:28 191                           vfd_date,
+04:51:28 192                           rpt_code,
+04:51:28 193                           ref_num,
+04:51:28 194                           instrmnt_type,
+04:51:28 195                           instrmnt_date,
+04:51:28 196                           instrmnt_num,
+04:51:28 197                           instrmnt_alpha,
+04:51:28 198                           tran_rmks,
+04:51:28 199                           pstd_flg,
+04:51:28 200                           prnt_advc_ind,
+04:51:28 201                           amt_reservation_ind,
+04:51:28 202                           reservation_amt,
+04:51:28 203                           restrict_modify_ind,
+04:51:28 204                           lchg_user_id,
+04:51:28 205                           lchg_time,
+04:51:28 206                           rcre_user_id,
+04:51:28 207                           rcre_time,
+04:51:28 208                           cust_id,
+04:51:28 209                           voucher_print_flg,
+04:51:28 210                           module_id,
+04:51:28 211                           br_code,
+04:51:28 212                           fx_tran_amt,
+04:51:28 213                           rate_code,
+04:51:28 214                           rate,
+04:51:28 215                           crncy_code,
+04:51:28 216                           navigation_flg,
+04:51:28 217                           tran_crncy_code,
+04:51:28 218                           ref_crncy_code,
+04:51:28 219                           ref_amt,
+04:51:28 220                           sol_id,
+04:51:28 221                           bank_code,
+04:51:28 222                           trea_ref_num,
+04:51:28 223                           trea_rate,
+04:51:28 224                           ts_cnt,
+04:51:28 225                           tran_particular_2,
+04:51:28 226                           tran_particular_code,
+04:51:28 227                           gst_upd_flg,
+04:51:28 228                           iso_flg,
+04:51:28 229                           eabfab_upd_flg,
+04:51:28 230                           lift_lien_flg,
+04:51:28 231                           proxy_post_ind,
+04:51:28 232                           si_srl_num,
+04:51:28 233                           si_org_exec_date,
+04:51:28 234                           pr_srl_num,
+04:51:28 235                           serial_num,
+04:51:28 236                           del_memo_pad,
+04:51:28 237                           uad_module_id,
+04:51:28 238                           uad_module_key,
+04:51:28 239                           reversal_date,
+04:51:28 240                           reversal_value_date,
+04:51:28 241                           pttm_event_type,
+04:51:28 242                           proxy_acid,
+04:51:28 243                           tod_entity_type,
+04:51:28 244                           tod_entity_id,
+04:51:28 245                           dth_init_sol_id,
+04:51:28 246                           regularization_amt,
+04:51:28 247                           principal_portion_amt,
+04:51:28 248                           tf_entity_sol_id,
+04:51:28 249                           tr_status,
+04:51:28 250                           svs_tran_id,
+04:51:28 251                           crncy_hol_chk_done_flg,
+04:51:28 252                           referral_id,
+04:51:28 253                           party_code,
+04:51:28 254                           gl_date,
+04:51:28 255                           bkdt_tran_flg,
+04:51:28 256                           bank_id,
+04:51:28 257                           impl_cash_part_tran_flg,
+04:51:28 258                           ptran_chrg_exists_flg,
+04:51:28 259                           mud_pool_bal_build_flg,
+04:51:28 260                           gl_segment_string,
+04:51:28 261                           sys_part_tran_code,
+04:51:28 262                           user_part_tran_code,
+04:51:28 263                           tran_free_code1,
+04:51:28 264                           tran_free_code2)
+04:51:28 265                                   VALUES(
+04:51:28 266                                                   j.tran_date,
+04:51:28 267                                                   j.tran_id,
+04:51:28 268                                                   j.part_tran_srl_num,
+04:51:28 269                                                   j.del_flg,
+04:51:28 270                                                   j.tran_type,
+04:51:28 271                                                   j.tran_sub_type,
+04:51:28 272                                                   j.part_tran_type,
+04:51:28 273                                                   j.gl_sub_head_code,
+04:51:28 274                                                   j.acid,
+04:51:28 275                                                   j.value_date,
+04:51:28 276                                                   j.tran_amt,
+04:51:28 277                                                   j.tran_particular,
+04:51:28 278                                                   j.entry_user_id,
+04:51:28 279                                                   j.pstd_user_id,
+04:51:28 280                                                   j.vfd_user_id,
+04:51:28 281                                                   j.entry_date,
+04:51:28 282                                                   j.pstd_date,
+04:51:28 283                                                   j.vfd_date,
+04:51:28 284                                                   j.rpt_code,
+04:51:28 285                                                   j.ref_num,
+04:51:28 286                                                   j.instrmnt_type,
+04:51:28 287                                                   j.instrmnt_date,
+04:51:28 288                                                   j.instrmnt_num,
+04:51:28 289                                                   j.instrmnt_alpha,
+04:51:28 290                                                   j.tran_rmks,
+04:51:28 291                                                   j.pstd_flg,
+04:51:28 292                                                   j.prnt_advc_ind,
+04:51:28 293                                                   j.amt_reservation_ind,
+04:51:28 294                                                   j.reservation_amt,
+04:51:28 295                                                   j.restrict_modify_ind,
+04:51:28 296                                                   j.lchg_user_id,
+04:51:28 297                                                   j.lchg_time,
+04:51:28 298                                                   j.rcre_user_id,
+04:51:28 299                                                   j.rcre_time,
+04:51:28 300                                                   j.cust_id,
+04:51:28 301                                                   j.voucher_print_flg,
+04:51:28 302                                                   j.module_id,
+04:51:28 303                                                   j.br_code,
+04:51:28 304                                                   j.fx_tran_amt,
+04:51:28 305                                                   j.rate_code,
+04:51:28 306                                                   j.rate,
+04:51:28 307                                                   j.crncy_code,
+04:51:28 308                                                   j.navigation_flg,
+04:51:28 309                                                   j.tran_crncy_code,
+04:51:28 310                                                   j.ref_crncy_code,
+04:51:28 311                                                   j.ref_amt,
+04:51:28 312                                                   j.sol_id,
+04:51:28 313                                                   j.bank_code,
+04:51:28 314                                                   j.trea_ref_num,
+04:51:28 315                                                   j.trea_rate,
+04:51:28 316                                                   j.ts_cnt,
+04:51:28 317                                                   j.tran_particular_2,
+04:51:28 318                                                   j.tran_particular_code,
+04:51:28 319                                                   j.gst_upd_flg,
+04:51:28 320                                                   j.iso_flg,
+04:51:28 321                                                   j.eabfab_upd_flg,
+04:51:28 322                                                   j.lift_lien_flg,
+04:51:28 323                                                   j.proxy_post_ind,
+04:51:28 324                                                   j.si_srl_num,
+04:51:28 325                                                   j.si_org_exec_date,
+04:51:28 326                                                   j.pr_srl_num,
+04:51:28 327                                                   j.serial_num,
+04:51:28 328                                                   j.del_memo_pad,
+04:51:28 329                                                   j.uad_module_id,
+04:51:28 330                                                   j.uad_module_key,
+04:51:28 331                                                   j.reversal_date,
+04:51:28 332                                                   j.reversal_value_date,
+04:51:28 333                                                   j.pttm_event_type,
+04:51:28 334                                                   j.proxy_acid,
+04:51:28 335                                                   j.tod_entity_type,
+04:51:28 336                                                   j.tod_entity_id,
+04:51:28 337                                                   j.dth_init_sol_id,
+04:51:28 338                                                   j.regularization_amt,
+04:51:28 339                                                   j.principal_portion_amt,
+04:51:28 340                                                   j.tf_entity_sol_id,
+04:51:28 341                                                   j.tr_status,
+04:51:28 342                                                   j.svs_tran_id,
+04:51:28 343                                                   j.crncy_hol_chk_done_flg,
+04:51:28 344                                                   j.referral_id,
+04:51:28 345                                                   j.party_code,
+04:51:28 346                                                   j.gl_date,
+04:51:28 347                                                   j.bkdt_tran_flg,
+04:51:28 348                                                   j.bank_id,
+04:51:28 349                                                   j.impl_cash_part_tran_flg,
+04:51:28 350                                                   j.ptran_chrg_exists_flg,
+04:51:28 351                                                   j.mud_pool_bal_build_flg,
+04:51:28 352                                                   j.gl_segment_string,
+04:51:28 353                                                   j.sys_part_tran_code,
+04:51:28 354                                   j.user_part_tran_code,
+04:51:28 355                                   j.tran_free_code1,
+04:51:28 356                                   j.tran_free_code2);
+04:51:28 357
+04:51:28 358  err_loc:=2;
+04:51:28 359
+04:51:28 360                  DELETE FROM DAILY_TRAN_DETAIL_TABLE
+04:51:28 361                          WHERE ROWID= j.rowid AND
+04:51:28 362                          TRAN_DATE = j.tran_date AND
+04:51:28 363                          TRAN_ID = j.tran_id AND
+04:51:28 364                          PART_TRAN_SRL_NUM = j.part_tran_srl_num;
+04:51:28 365
+04:51:28 366                  if DTD_counter = 500 then
+04:51:28 367                       commit_flg := 'Y';
+04:51:28 368                           end if;
+04:51:28 369
+04:51:28 370                           end loop;
+04:51:28 371                           --}
+04:51:28 372
+04:51:28 373  err_loc:=3;
+04:51:28 374
+04:51:28 375                  INSERT INTO HIST_TRAN_HEADER_TABLE HTH
+04:51:28 376                          (tran_date,
+04:51:28 377                           tran_id,
+04:51:28 378                           del_flg,
+04:51:28 379                           tran_type,
+04:51:28 380                           tran_sub_type,
+04:51:28 381                           num_cr_tran_entry,
+04:51:28 382                           num_dr_tran_entry,
+04:51:28 383                           num_cr_tran_pstd,
+04:51:28 384                           num_dr_tran_pstd,
+04:51:28 385                           num_tran_vfd,
+04:51:28 386                           num_tran_deleted,
+04:51:28 387                           tran_cre_mode,
+04:51:28 388                           restrict_modify_ind,
+04:51:28 389                           remarks,
+04:51:28 390                           lchg_user_id,
+04:51:28 391                           lchg_time,
+04:51:28 392                           rcre_user_id,
+04:51:28 393                           rcre_time,
+04:51:28 394                           pst_flg,
+04:51:28 395                           delivery_channel_id,
+04:51:28 396                           init_sol_id,
+04:51:28 397                           ignore_xcpn_flg,
+04:51:28 398                           num_tran_purged,
+04:51:28 399                           b2k_event_type,
+04:51:28 400                           ts_cnt,
+04:51:28 401                           sys_entered_user_mod_flg,
+04:51:28 402                           referral_event_type,
+04:51:28 403                           sys_tran_code,
+04:51:28 404                           user_tran_code,
+04:51:28 405                           bank_id)
+04:51:28 406                                   VALUES(
+04:51:28 407                                                   i.tran_date,
+04:51:28 408                                                   i.tran_id,
+04:51:28 409                                                   i.del_flg,
+04:51:28 410                                                   i.tran_type,
+04:51:28 411                                                   i.tran_sub_type,
+04:51:28 412                                                   i.num_cr_tran_entry,
+04:51:28 413                                                   i.num_dr_tran_entry,
+04:51:28 414                                                   i.num_cr_tran_pstd,
+04:51:28 415                                                   i.num_dr_tran_pstd,
+04:51:28 416                                                   i.num_tran_vfd,
+04:51:28 417                                                   i.num_tran_deleted,
+04:51:28 418                                                   i.tran_cre_mode,
+04:51:28 419                                                   i.restrict_modify_ind,
+04:51:28 420                                                   i.remarks,
+04:51:28 421                                                   i.lchg_user_id,
+04:51:28 422                                                   i.lchg_time,
+04:51:28 423                                                   i.rcre_user_id,
+04:51:28 424                                                   i.rcre_time,
+04:51:28 425                                                   i.pst_flg,
+04:51:28 426                                                   i.delivery_channel_id,
+04:51:28 427                                                   i.init_sol_id,
+04:51:28 428                                                   i.ignore_xcpn_flg,
+04:51:28 429                                                   i.num_tran_purged,
+04:51:28 430                                                   i.b2k_event_type,
+04:51:28 431                                                   i.ts_cnt,
+04:51:28 432                                                   i.sys_entered_user_mod_flg,
+04:51:28 433                                                   i.referral_event_type,
+04:51:28 434                                                   i.sys_tran_code,
+04:51:28 435                                                   i.user_tran_code,
+04:51:28 436                                                   i.bank_id);
+04:51:28 437
+04:51:28 438  err_loc:=4;
+04:51:28 439
+04:51:28 440                  DELETE FROM DAILY_TRAN_HEADER_TABLE
+04:51:28 441                          WHERE ROWID= i.rowid AND
+04:51:28 442                          TRAN_DATE = i.tran_date AND
+04:51:28 443                          TRAN_ID = i.tran_id;
+04:51:28 444
+04:51:28 445                  if DTH_counter = 500 then
+04:51:28 446                          commit;
+04:51:28 447  DTH_counter := 0;
+04:51:28 448                           end if;
+04:51:28 449                           if commit_flg = 'Y' then
+04:51:28 450                                   commit;
+04:51:28 451                                   DTD_counter := 0;
+04:51:28 452                               commit_flg := 'N';
+04:51:28 453                           end if;
+04:51:28 454
+04:51:28 455                           EXCEPTION
+04:51:28 456                                   WHEN OTHERS THEN
+04:51:28 457                                   my_code := SQLCODE;
+04:51:28 458  my_errm := SQLERRM;
+04:51:28 459
+04:51:28 460                   INSERT INTO MIG_ERR_LOG(FILE_NAME, ERR_NUMBER, ERR_MSG, ERR_TIME, ERR_ENTITY, ERR_REMARK)
+04:51:28 461                           VALUES('pd_DTD_TO_HTD.sql', my_code, my_errm,to_char (SYSDATE, 'MM-DD-YYYY HH:MI:SS'), i.tran_id, err_loc);
+04:51:28 462                   COMMIT;
+04:51:28 463                   RAISE;
+04:51:28 464                   END;
+04:51:28 465
+04:51:28 466                   end loop;
+04:51:28 467                   --}
+04:51:28 468                   commit;
+04:51:28 469
+04:51:28 470                   END;
+04:51:28 471                   /
+
+Procedure created.
+
+Elapsed: 00:00:02.28
+04:51:30 SQL>
+04:51:30 SQL>                  create or replace procedure GPD_DTD_TO_HTD( table_name nvarchar2,task_name nvarchar2,proc_name nvarchar2) as
+04:51:30   2                   v_count number (10);
+04:51:30   3                   BEGIN
+04:51:30   4                   dbms_parallel_execute.create_task(task_name);
+04:51:30   5
+04:51:30   6                   dbms_parallel_execute.create_chunks_by_rowid
+04:51:30   7                   ( task_name   => task_name,
+04:51:30   8                     table_owner => 'TBAADM',
+04:51:30   9                     table_name  => table_name,
+04:51:30  10                     by_row      => true,
+04:51:30  11                     chunk_size  => 5000 );
+04:51:30  12
+04:51:30  13  dbms_parallel_execute.run_task
+04:51:30  14  ( task_name        => task_name,
+04:51:30  15    sql_stmt       => 'begin '||proc_name ||'( :start_id, :end_id ); end;',
+04:51:30  16    language_flag  => DBMS_SQL.NATIVE,
+04:51:30  17    parallel_level => '50' );
+04:51:30  18
+04:51:30  19  END;
+04:51:30  20  /
+
+Procedure created.
+
+Elapsed: 00:00:00.62
+04:51:31 SQL>
+04:52:14 SQL>
+04:52:15 SQL> @exec_DTD_TO_HTD.sql
+04:56:35 SQL>
+04:56:35 SQL> spool exec_DTD_TO_HTD.log
+04:56:35 SQL>
+04:56:35 SQL> BEGIN
+04:56:35   2
+04:56:35   3  DBMS_PARALLEL_EXECUTE.drop_task('TK_PD_DTD_TO_HTD_22');
+04:56:35   4  END;
+04:56:35   5  /
+BEGIN
+*
+ERROR at line 1:
+ORA-29498: task not found
+ORA-06512: at "SYS.DBMS_PARALLEL_EXECUTE_INTERNAL", line 226
+ORA-06512: at "SYS.DBMS_PARALLEL_EXECUTE_INTERNAL", line 340
+ORA-06512: at "SYS.DBMS_PARALLEL_EXECUTE", line 98
+ORA-06512: at line 3
+
+
+Elapsed: 00:00:00.73
+04:56:36 SQL>
+04:56:36 SQL> prompt 'Executing procedure PD_DTD_TO_HTD for table DTH, Task Name: TK_PD_DTD_TO_HTD'
+'Executing procedure PD_DTD_TO_HTD for table DTH, Task Name: TK_PD_DTD_TO_HTD'
+04:56:36 SQL>
+04:56:36 SQL>
+04:56:36 SQL>
+04:56:36 SQL>
+04:56:36 SQL> exec GPD_DTD_TO_HTD('DAILY_TRAN_HEADER_TABLE','TK_PD_DTD_TO_HTD_2A','PD_DTD_TO_HTD');
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 01:17:39.62
+06:14:16 SQL>
+06:14:16 SQL> spool off;
+06:14:16 SQL>
+06:16:47 SQL> select count(*) from tbaadm.dtd where tran_date='13-12-2023';
+
+  COUNT(*)
+----------
+         0
+
+Elapsed: 00:00:00.89
+06:16:58 SQL>
+06:17:00 SQL>
+06:17:01 SQL> select count(*) from tbaadm.htd where tran_date='13-12-2023';
+
+  COUNT(*)
+----------
+  11547367
+
+Elapsed: 00:00:37.95
+06:17:47 SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+oracledb@KBL-DC-CBSDB-DG:~/DBA$

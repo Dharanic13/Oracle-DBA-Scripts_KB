@@ -1,0 +1,137 @@
+#!/bin/bash
+ 
+# List of Oracle servers
+declare -A SERVERS
+SERVERS=(
+  ["ACHPRD"]="LEVEL1/oracle123$@ACHPRDDR"
+  ["ASBADB"]="LEVEL1/oracle123$@ASBADBDR"
+  ["ORCL"]="LEVEL1/oracle123$@ORCLDR"
+  ["DPSPLUS"]="level1/oracle123$@DPSPLUSDR"
+  ["KBLAPY"]="level1/oracle123$@KBLAPYDR"
+  # Add more servers in the format ["name"]="connection_string"
+)
+ 
+# Temporary files
+OUTPUT_FILE="consolidated_report.csv"
+HTML_FILE="consolidated_report.html"
+ 
+# Clean up old files if they exist
+rm -f "$OUTPUT_FILE" "$HTML_FILE"
+ 
+# Prompt the user for input
+echo "Enter the server name (or type 'all' for all servers):"
+read -r SERVER_NAME
+ 
+# Validate user input
+if [[ "$SERVER_NAME" != "all" && -z "${SERVERS[$SERVER_NAME]}" ]]; then
+  echo "Invalid server name. Please choose from: ${!SERVERS[*]} or 'all'."
+  exit 1
+fi
+ 
+# SQL query to run
+SQL_QUERY="
+SET LINESIZE 185
+SET PAGESIZE 9999
+SET COLSEP ','
+SET FEEDBACK OFF
+SET HEADING ON
+COLUMN STDBY_LATEST_TIME FORMAT A36
+COLUMN TRAFFIC_LIGHT FORMAT A20
+ 
+SELECT
+    '${SERVER}' AS SERVER,
+    a.resetlogs_id,
+    DECODE(a.thread#, 1, 'node1', 2, 'node2') AS HOST,
+    b.last_seq AS PRMY_LAST_FILE,
+    a.applied_seq AS STDBY_LAST_FILE,
+    CASE 
+        WHEN b.last_seq - a.applied_seq > 50000 THEN '=>' 
+        ELSE TO_CHAR(b.last_seq - a.applied_seq) 
+    END AS ARCHIVE_DIFFERENCE,
+    TO_CHAR(a.latest_apply_time, 'dd/mm/yyyy hh24:mi:ss') AS STDBY_LATEST_TIME,
+    CASE
+        WHEN SYSDATE - a.latest_apply_time > 1/24 THEN 'RED' -- More than 1 hour
+        WHEN SYSDATE - a.latest_apply_time > 30/(24*60) THEN 'YELLOW' -- More than 30 minutes
+        ELSE 'GREEN' -- Less than 30 minutes
+    END AS TRAFFIC_LIGHT
+FROM
+    (SELECT 
+         resetlogs_id, 
+         thread#, 
+         MAX(sequence#) AS applied_seq, 
+         MAX(next_time) AS latest_apply_time
+     FROM 
+         v\$archived_log
+     WHERE 
+         applied = 'YES'
+     GROUP BY 
+         resetlogs_id, thread#) a,
+    (SELECT 
+         resetlogs_id, 
+         thread#, 
+         MAX(sequence#) AS last_seq
+     FROM 
+         v\$archived_log
+     GROUP BY 
+         resetlogs_id, thread#) b
+WHERE
+    a.thread# = b.thread#
+ORDER BY 
+    a.thread#;
+"
+ 
+# Function to execute SQL query and append results to CSV
+run_query() {
+  local connection=$1
+  sqlplus -s "$connection" <<EOF >> "$OUTPUT_FILE"
+$SQL_QUERY
+EOF
+}
+ 
+# Process the input and execute queries
+if [[ "$SERVER_NAME" == "all" ]]; then
+  for SERVER in "${!SERVERS[@]}"; do
+    echo "Processing server: $SERVER"
+    run_query "${SERVERS[$SERVER]}"
+  done
+else
+  echo "Processing server: $SERVER_NAME"
+  run_query "${SERVERS[$SERVER_NAME]}"
+fi
+ 
+# Generate HTML report
+{
+  echo "<html>"
+  echo "<head><title>Consolidated Oracle Sync Report</title></head>"
+  echo "<body>"
+  echo "<h1>Consolidated Oracle Sync Report</h1>"
+  echo "<table border='1'>"
+  echo "<tr><th>Server</th><th>ResetLogs ID</th><th>Host</th><th>Primary Last File</th><th>Standby Last File</th><th>Archive Difference</th><th>Standby Latest Time</th><th>Traffic Light</th></tr>"
+ 
+  # Convert CSV to HTML table rows
+  while IFS=',' read -r server resetlogs_id host prmy_last_file stdby_last_file archive_difference stdby_latest_time traffic_light; do
+    color=""
+    case "$traffic_light" in
+      "RED") color="style='background-color:red;color:white;'" ;;
+      "YELLOW") color="style='background-color:yellow;color:black;'" ;;
+      "GREEN") color="style='background-color:green;color:white;'" ;;
+    esac
+ 
+    echo "<tr>"
+    echo "<td>$server</td>"
+    echo "<td>$resetlogs_id</td>"
+    echo "<td>$host</td>"
+    echo "<td>$prmy_last_file</td>"
+    echo "<td>$stdby_last_file</td>"
+    echo "<td>$archive_difference</td>"
+    echo "<td>$stdby_latest_time</td>"
+    echo "<td $color>$traffic_light</td>"
+    echo "</tr>"
+  done < "$OUTPUT_FILE"
+ 
+  echo "</table>"
+  echo "</body>"
+  echo "</html>"
+} > "$HTML_FILE"
+ 
+echo "HTML report generated: $HTML_FILE"

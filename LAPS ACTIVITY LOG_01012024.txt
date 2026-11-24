@@ -1,0 +1,459 @@
+[oracle@drlapsdbp ~]$ ps -ef|grep pmon
+oracle   20586     1  0 00:51 ?        00:00:04 ora_pmon_RPTCDB
+oracle   25698     1  0 01:59 ?        00:00:08 ora_pmon_lapsdrcdb
+oracle   31701 31654  0 21:14 pts/0    00:00:00 grep --color=auto pmon
+[oracle@drlapsdbp ~]$
+[oracle@drlapsdbp ~]$
+[oracle@drlapsdbp ~]$ export ORACLE_SID=RPTCDB
+[oracle@drlapsdbp ~]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Jan 1 22:28:38 2024
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 KBLLAPS_RPT                    READ WRITE NO
+SQL> shut immediate;
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+[oracle@drlapsdbp ~]$ export ORACLE_SID=RPTCDB
+[oracle@drlapsdbp ~]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Jan 1 22:29:59 2024
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL> startup
+ORACLE instance started.
+
+Total System Global Area 2.9662E+10 bytes
+Fixed Size                 13899576 bytes
+Variable Size            4227858432 bytes
+Database Buffers         2.5367E+10 bytes
+Redo Buffers               53207040 bytes
+Database mounted.
+Database opened.
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 KBLLAPS_RPT                    MOUNTED
+SQL>
+SQL>
+SQL>
+SQL> alter pluggable database KBLLAPS_RPT open;
+
+Pluggable database altered.
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 KBLLAPS_RPT                    READ WRITE NO
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+[oracle@drlapsdbp ~]$
+[oracle@drlapsdbp ~]$
+[oracle@drlapsdbp ~]$ cd /home/oracle/scripts
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$ ls -lrth
+total 2.1M
+-rw-r--r--. 1 oracle oinstall  185 Jul 29  2021 test.sh
+-rwxrwxrwx. 1 oracle oinstall  572 Aug  1  2021 Post_clone_step.sh
+-rwxrwxrwx. 1 oracle oinstall  513 Aug  6  2021 Pre_clone_step.sh
+-rw-------. 1 oracle oinstall 3.3K Aug 19  2021 nohup.out_1
+-rw-------. 1 oracle oinstall 5.2K Aug 22  2021 nohup.out_bkp26
+-rw-------. 1 oracle oinstall 129K Dec  5  2021 nohup.out_061221
+-rw-------. 1 oracle oinstall  64K Jan 22  2022 nohup.out_safe_23jan22
+-rw-------. 1 oracle oinstall 3.2K Jan 23  2022 nohup.out_23jan22
+-rwxrwxrwx. 1 oracle oinstall  455 May 11  2022 create_cloneplu.sh~
+-rw-------. 1 oracle oinstall 1.3K May 12  2022 nohup.out_2
+-rw-------. 1 oracle oinstall 2.7K May 13  2022 nohup.out_safe_3
+-rw-------. 1 oracle oinstall  20K May 22  2022 nohup.out_safe_4
+-rw-------. 1 oracle oinstall 6.5K May 26  2022 nohup.out_5
+-rw-r--r--. 1 oracle oinstall    0 Jun  1  2022 startup
+-rw-r--r--. 1 oracle oinstall    0 Jun  1  2022 alter
+-rw-r--r--. 1 oracle oinstall    0 Jun  1  2022 conn
+-rw-r--r--. 1 oracle oinstall    0 Jun  1  2022 show
+-rw-r--r--. 1 oracle oinstall    0 Jun  1  2022 exit
+-rw-------. 1 oracle oinstall  22K Jun  1  2022 nohup.out_010622
+-rw-------. 1 oracle oinstall 2.8K Jun  2  2022 nohup.out_020622
+-rw-------. 1 oracle oinstall  92K Jul  6  2022 nohup.out_060722
+-rw-r--r--. 1 oracle oinstall  481 Dec 15  2022 usercreate.sql
+-rw-------. 1 oracle oinstall 556K Mar 30  2023 nohup.out_safe_29032023
+-rwxrwxrwx. 1 oracle oinstall  455 Mar 31  2023 create_cloneplu.sh
+drwxr-xr-x. 2 oracle oinstall 4.0K Jul 20 23:03 logs
+-rw-------. 1 oracle oinstall 875K Sep 12 00:04 nohup.out_safe
+-rw-------. 1 oracle oinstall 1.3K Sep 12 23:47 nohup.out_130923
+-rw-------. 1 oracle oinstall  13K Sep 18 23:15 nohup.out_19092023
+-rw-r--r--. 1 oracle oinstall    0 Oct  1 01:36 ORA-01109:
+-rw-r--r--. 1 oracle oinstall    0 Oct  1 01:36 Database
+-rw-r--r--. 1 oracle oinstall    0 Oct  1 01:36 ORACLE
+-rw-r--r--. 1 oracle oinstall    0 Oct  1 01:36 ARCH
+-rw-r--r--. 1 oracle oinstall    0 Oct  1 01:36 2
+-rw-r--r--. 1 oracle oinstall    0 Oct  1 01:36 SQL
+-rw-r--r--. 1 oracle oinstall    0 Oct  1 01:36 Disconnected
+-rw-------. 1 oracle oinstall 181K Jan  1 01:58 nohup.out
+-rw-r--r--. 1 oracle oinstall  146 Jan  1 02:00 user_finaudit.log
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$ ./Pre_clone_step.sh
+lapsdrcdb
+./Pre_clone_step.sh: line 17: warning: here-document at line 4 delimited by end-of-file (wanted `EOF')
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Jan 1 22:31:50 2024
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+
+SQL> SQL>
+CURRENT_TIMESTAMP
+---------------------------------------------------------------------------
+01-JAN-24 10.31.50.240112 PM +05:30
+
+SQL>
+OPEN_MODE            NAME      DATABASE_ROLE
+-------------------- --------- ----------------
+MOUNTED              LAPSCDB   PHYSICAL STANDBY
+
+SQL>
+Database altered.
+
+SQL>
+CURRENT_TIMESTAMP
+---------------------------------------------------------------------------
+01-JAN-24 10.31.52.302531 PM +05:30
+
+SQL> ORA-01109: database not open
+
+
+Database dismounted.
+ORACLE instance shut down.
+SQL> ORACLE instance started.
+
+Total System Global Area 6.8719E+10 bytes
+Fixed Size                 13909992 bytes
+Variable Size            8455716864 bytes
+Database Buffers         6.0130E+10 bytes
+Redo Buffers              120307712 bytes
+Database mounted.
+SQL>
+Database altered.
+
+SQL>
+Pluggable database altered.
+
+SQL>
+OPEN_MODE            NAME      DATABASE_ROLE
+-------------------- --------- ----------------
+READ ONLY            LAPSCDB   PHYSICAL STANDBY
+
+SQL>
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 KBLLAPS                        READ ONLY  NO
+SQL> SQL> Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$ nohup sh create_cloneplu.sh &
+[1] 7238
+[oracle@drlapsdbp scripts]$ nohup: ignoring input and appending output to ‘nohup.out’
+
+[oracle@drlapsdbp scripts]$ jobs
+[1]+  Running                 nohup sh create_cloneplu.sh &
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G  276G  664G  30% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G  147G  793G  16% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G   43G  896G   5% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G   43G  896G   5% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G   43G  896G   5% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G   44G  895G   5% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G   45G  895G   5% /oratst
+[oracle@drlapsdbp scripts]$ jobs
+[1]+  Running                 nohup sh create_cloneplu.sh &
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G   46G  893G   5% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G   56G  883G   6% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G  246G  693G  27% /oratst
+[oracle@drlapsdbp scripts]$ jobs
+[1]+  Running                 nohup sh create_cloneplu.sh &
+[oracle@drlapsdbp scripts]$ jobs
+[1]+  Running                 nohup sh create_cloneplu.sh &
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G  405G  535G  44% /oratst
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G  568G  371G  61% /oratst
+[oracle@drlapsdbp scripts]$ jobs
+[1]+  Running                 nohup sh create_cloneplu.sh &
+[oracle@drlapsdbp scripts]$ jobs
+[1]+  Done                    nohup sh create_cloneplu.sh
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$ df -h /oratst/
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/ORATST_VG-ORATST_LV  984G  634G  305G  68% /oratst
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$ ./Post_clone_step.sh
+lapsdrcdb
+./Post_clone_step.sh: line 17: warning: here-document at line 4 delimited by end-of-file (wanted `EOF')
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Jan 1 23:14:47 2024
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+
+SQL> SQL>
+CURRENT_TIMESTAMP
+---------------------------------------------------------------------------
+01-JAN-24 11.14.47.398436 PM +05:30
+
+SQL>
+OPEN_MODE            NAME      DATABASE_ROLE
+-------------------- --------- ----------------
+READ ONLY            LAPSCDB   PHYSICAL STANDBY
+
+SQL> Database closed.
+Database dismounted.
+ORACLE instance shut down.
+SQL> ORACLE instance started.
+
+Total System Global Area 6.8719E+10 bytes
+Fixed Size                 13909992 bytes
+Variable Size            8455716864 bytes
+Database Buffers         6.0130E+10 bytes
+Redo Buffers              120307712 bytes
+Database mounted.
+SQL>
+Database altered.
+
+SQL>
+CURRENT_TIMESTAMP
+---------------------------------------------------------------------------
+01-JAN-24 11.15.39.585394 PM +05:30
+
+SQL>
+OPEN_MODE            NAME      DATABASE_ROLE
+-------------------- --------- ----------------
+MOUNTED              LAPSCDB   PHYSICAL STANDBY
+
+SQL> SQL> ARCH    29328                    ARCH     CONNECTED    N/A                                               0          0
+         0
+
+DGRD      29330                    N/A      ALLOCATED    N/A                                               0          0
+         0
+
+DGRD      29332                    N/A      ALLOCATED    N/A                                               0          0
+         0
+
+ARCH      29334                    ARCH     CONNECTED    N/A                                               0          0
+         0
+
+ARCH      29336                    ARCH     CONNECTED    N/A                                               0          0
+         0
+
+ARCH      29338                    ARCH     CONNECTED    N/A                                               0          0
+         0
+
+RFS       29376                    Archival IDLE         N/A                                               0          0
+         0
+
+RFS       29374                    LGWR     IDLE         1                                             40846      72708
+         1
+
+MRP0      29342                    N/A      APPLYING_LOG N/A                                           40846      63197
+    409600
+
+
+9 rows selected.
+
+SQL>     2 PDB$SEED                       MOUNTED
+         4 KBLLAPS                        MOUNTED
+SQL> SQL> Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$ export ORACLE_SID=RPTCDB
+[oracle@drlapsdbp scripts]$ sqlplus "/as sysdba"
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Jan 1 23:15:51 2024
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+
+SQL> @/home/oracle/scripts/usercreate.sql
+
+Session altered.
+
+
+User created.
+
+
+User altered.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+SQL> select username from dba_users where username='FINAUDIT';
+
+USERNAME
+--------------------------------------------------------------------------------
+FINAUDIT
+
+SQL> select grantee,TABLE_NAME,privilege,owner from dba_tab_privs where grantee='FINAUDIT';
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+OWNER
+--------------------------------------------------------------------------------
+FINAUDIT
+NPA_PROV_ACC_DATA_OLD
+SELECT
+KBL_LIVE
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+OWNER
+--------------------------------------------------------------------------------
+FINAUDIT
+NPA_PROV_EXEC_STATUS
+SELECT
+KBL_LIVE
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+OWNER
+--------------------------------------------------------------------------------
+FINAUDIT
+APPLICATIONS
+SELECT
+KBL_LIVE
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+OWNER
+--------------------------------------------------------------------------------
+FINAUDIT
+NPA_PROV_ACC_DATA
+SELECT
+KBL_LIVE
+
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+OWNER
+--------------------------------------------------------------------------------
+FINAUDIT
+FACILITIES
+SELECT
+KBL_LIVE
+
+
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$
+[oracle@drlapsdbp scripts]$ ps -ef|grep pmon
+oracle    5136     1  0 22:30 ?        00:00:00 ora_pmon_RPTCDB
+oracle   29166     1  0 23:15 ?        00:00:00 ora_pmon_lapsdrcdb
+oracle   29675 31654  0 23:16 pts/0    00:00:00 grep --color=auto pmon
+[oracle@drlapsdbp scripts]$ ps -ef|grep tns
+root        52     2  0  2023 ?        00:00:00 [netns]
+oracle   20227     1  0  2023 ?        00:01:48 /u01/app/oracle/product/19c/dbhome_1/bin/tnslsnr LISTENER_1 -inherit
+oracle   26534     1  0  2023 ?        00:00:31 /u01/app/oracle/product/19c/dbhome_1/bin/tnslsnr LISTENER_RPT -inherit
+oracle   29694 31654  0 23:16 pts/0    00:00:00 grep --color=auto tns
+[oracle@drlapsdbp scripts]$

@@ -1,0 +1,84 @@
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$ ps -ef|grep pmon
+oracledb 22511     1   0 01:17:34 ?           0:59 ora_pmon_kbldc
+oracledb 23158     1   0 01:18:13 ?           0:07 ora_pmon_WASDC
+oracledb 25923  4667   0 22:15:35 pts/23      0:00 grep pmon
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$ export ORACLE_SID=kbldc
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$
+oracledb@kbl-dc-m81-db:…ldb/Oracle_Sfw/scripts_10Jul20$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Sun Oct 22 22:15:51 2023
+Version 19.20.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQL>
+SQL> select name,log_mode,open_mode from v$database;
+
+NAME      LOG_MODE     OPEN_MODE
+--------- ------------ --------------------
+KBLDC     ARCHIVELOG   READ WRITE
+
+SQL> select count(1) from ALTADM.SMSREPT_HIST;
+
+  COUNT(1)
+----------
+ 168752592
+
+SQL> select count(1) from ALTADM.SMSREPT;
+
+  COUNT(1)
+----------
+   1159708
+
+SQL> select count(1) from ALTADM.SMSREPT where to_date(R_CRE_TIME,'dd-mm-yyyy')<='21-10-2023';
+
+  COUNT(1)
+----------
+   1121355
+
+SQL> select count(1) from ALTADM.SMSREPT where to_date(R_CRE_TIME,'dd-mm-yyyy')>='21-10-2023';
+
+  COUNT(1)
+----------
+    215774
+
+SQL> INSERT INTO  ALTADM.SMSREPT_HIST SELECT * FROM ALTADM.SMSREPT where to_date(R_CRE_TIME,'dd-mm-yyyy')<='21-10-2023';
+
+1121355 rows created.
+
+SQL> select count(1) from ALTADM.SMSREPT_HIST;
+
+  COUNT(1)
+----------
+ 169873947
+
+SQL> delete from ALTADM.SMSREPT where to_date(R_CRE_TIME,'dd-mm-yyyy')<='21-10-2023';
+
+1121355 rows deleted.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select count(1) from ALTADM.SMSREPT;
+
+  COUNT(1)
+----------
+     38353
+
+SQL> select count(1) from ALTADM.SMSREPT where to_date(R_CRE_TIME,'dd-mm-yyyy')<='21-10-2023';
+
+  COUNT(1)
+----------
+         0
+
+SQL>

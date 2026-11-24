@@ -1,0 +1,192 @@
+Checking for required files and bootstrapping ...
+Please wait ...
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+Location of logs C:\Program Files\Oracle\Inventory\logs\
+
+############ ORACLE DECONFIG TOOL START ############
+
+
+######################### DECONFIG CHECK OPERATION START #########################
+## [START] Install check configuration ##
+
+
+Checking for existence of the Oracle home location C:\app\sfms\product\12.2.0\dbhome_1
+Oracle Home type selected for deinstall is: Oracle Single Instance Database
+Oracle Base selected for deinstall is: C:\app\sfms
+Checking for existence of central inventory location C:\Program Files\Oracle\Inventory
+
+## [END] Install check configuration ##
+
+## [START] Checking Windows and .NET products configuration ##
+
+
+The following Windows and .NET products will be deconfigured from the Oracle home : ode.net,oramts,asp.net,odp.net
+
+## [END] Checking Windows and .NET products configuration ##
+
+
+Network Configuration check config START
+
+Network de-configuration trace file location: C:\Program Files\Oracle\Inventory\logs\netdc_check2025-05-29_01-54-59-PM.log
+
+Specify all Single Instance listeners that are to be de-configured. Enter .(dot) to deselect all. [LISTENER]:.
+
+At least one listener from the discovered listener list [LISTENER] is missing in the specified listener list []. The Oracle home will be cleaned up, so all the listeners will not be available after deinstall. If you want to remove a specific listener, please use Oracle Net Configuration Assistant instead. Do you want to continue? (y|n) [n]: y
+
+Network Configuration check config END
+
+Database Check Configuration START
+
+Database de-configuration trace file location: C:\Program Files\Oracle\Inventory\logs\databasedc_check2025-05-29_01-55-29-PM.log
+
+Use comma as separator when specifying list of values as input
+
+Specify the list of database names that are configured in this Oracle home []:
+Database Check Configuration END
+Oracle Configuration Manager check START
+OCM check log file location : C:\Program Files\Oracle\Inventory\logs\\ocm_check3465.log
+Oracle Configuration Manager check END
+
+######################### DECONFIG CHECK OPERATION END #########################
+
+
+####################### DECONFIG CHECK OPERATION SUMMARY #######################
+Oracle Home selected for deinstall is: C:\app\sfms\product\12.2.0\dbhome_1
+Inventory Location where the Oracle home registered is: C:\Program Files\Oracle\Inventory
+The following Windows and .NET products will be deconfigured from the Oracle home : ode.net,oramts,asp.net,odp.net
+Checking the config status for CCR
+Oracle Home exists with CCR directory, but CCR is not configured
+CCR check is finished
+Do you want to continue (y - yes, n - no)? [n]: y
+A log of this session will be written to: 'C:\Program Files\Oracle\Inventory\logs\deinstall_deconfig2025-05-29_01-54-57-PM.out'
+Any error messages from this session will be written to: 'C:\Program Files\Oracle\Inventory\logs\deinstall_deconfig2025-05-29_01-54-57-PM.err'
+
+######################## DECONFIG CLEAN OPERATION START ########################
+Database de-configuration trace file location: C:\Program Files\Oracle\Inventory\logs\databasedc_clean2025-05-29_01-55-59-PM.log
+
+Network Configuration clean config START
+
+Network de-configuration trace file location: C:\Program Files\Oracle\Inventory\logs\netdc_clean2025-05-29_01-55-59-PM.log
+
+De-configuring Listener configuration file...
+Listener configuration file de-configured successfully.
+
+De-configuring Naming Methods configuration file...
+Naming Methods configuration file de-configured successfully.
+
+De-configuring Local Net Service Names configuration file...
+Local Net Service Names configuration file de-configured successfully.
+
+De-configuring backup files...
+Backup files de-configured successfully.
+
+The network configuration has been cleaned up successfully.
+
+Network Configuration clean config END
+
+Oracle Configuration Manager clean START
+OCM clean log file location : C:\Program Files\Oracle\Inventory\logs\\ocm_clean3465.log
+Oracle Configuration Manager clean END
+## [START] Removing Windows and .NET products configuration ##
+
+
+## [END] Removing Windows and .NET products configuration ##
+## [START] Removing Oracle Home User configuration ##
+
+Removing home specific groups.
+Removing group ORA_OraDB12Home1_OPER
+Removing group ORA_OraDB12Home1_DBA
+Removing group ORA_OraDB12Home1_SYSBACKUP
+Removing group ORA_OraDB12Home1_SYSDG
+Removing group ORA_OraDB12Home1_SYSKM
+Removing group ORA_OraDB12Home1_SVCSIDS
+Removing group ORA_OraDB12Home1_SVCACCTS
+
+## [END] Removing Oracle Home User configuration ##
+
+######################### DECONFIG CLEAN OPERATION END #########################
+
+
+####################### DECONFIG CLEAN OPERATION SUMMARY #######################
+Cleaning the config for CCR
+As CCR is not configured, so skipping the cleaning of CCR configuration
+CCR clean is finished
+Removed ode.net configuration
+Removed oramts configuration
+Removed asp.net configuration
+Removed odp.net configuration
+#######################################################################
+
+
+############# ORACLE DECONFIG TOOL END #############
+
+Using properties file C:\Users\Administrator\AppData\Local\Temp\2\deinstall2025-05-29_01-53-39PM\response\deinstall_2025-05-29_01-54-57-PM.rsp
+Location of logs C:\Program Files\Oracle\Inventory\logs\
+
+############ ORACLE DEINSTALL TOOL START ############
+
+
+
+
+
+####################### DEINSTALL CHECK OPERATION SUMMARY #######################
+A log of this session will be written to: 'C:\Program Files\Oracle\Inventory\logs\deinstall_deconfig2025-05-29_01-54-57-PM.out'
+Any error messages from this session will be written to: 'C:\Program Files\Oracle\Inventory\logs\deinstall_deconfig2025-05-29_01-54-57-PM.err'
+
+######################## DEINSTALL CLEAN OPERATION START ########################
+## [START] Preparing for Deinstall ##
+Setting LOCAL_NODE to DCRTGDBPRD
+Setting CRS_HOME to false
+Setting oracle.installer.local to false
+
+## [END] Preparing for Deinstall ##
+
+Setting the force flag to false
+Setting the force flag to cleanup the Oracle Base
+Oracle Universal Installer clean START
+
+Removing service 'OracleOraDB12Home1TNSListener' on the local node : Failed <<<<
+
+Detach Oracle home 'C:\app\sfms\product\12.2.0\dbhome_1' from the central inventory on the local node : Done
+
+Delete directory 'C:\app\sfms\product\12.2.0\dbhome_1' on the local node : Done
+
+Delete directory 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Oracle - OraDB12Home1' on the local node : Done
+
+Removing oracle home 'C:\app\sfms\product\12.2.0\dbhome_1' from PATH variable on the local node : Failed <<<<
+
+The Oracle Base directory 'C:\app\sfms' will not be removed on local node. The directory is in use by Oracle Home 'C:\app\sfms\product\12.2.0\dbhome_1'.
+
+Oracle Universal Installer cleanup completed with errors.
+
+Oracle Universal Installer clean END
+
+
+## [START] Oracle install clean ##
+
+
+## [END] Oracle install clean ##
+
+
+######################### DEINSTALL CLEAN OPERATION END #########################
+
+
+####################### DEINSTALL CLEAN OPERATION SUMMARY #######################
+Failed to remove service 'OracleOraDB12Home1TNSListener' on the local node.
+Successfully detached Oracle home 'C:\app\sfms\product\12.2.0\dbhome_1' from the central inventory on the local node.
+Successfully deleted directory 'C:\app\sfms\product\12.2.0\dbhome_1' on the local node.
+Successfully deleted directory 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Oracle - OraDB12Home1' on the local node.
+Failed to remove oracle home 'C:\app\sfms\product\12.2.0\dbhome_1' from PATH variable on the local node.
+Oracle Universal Installer cleanup completed with errors.
+
+Review the permissions and contents of 'C:\app\sfms' on nodes(s) 'DCRTGDBPRD'.
+If there are no Oracle home(s) associated with 'C:\app\sfms', manually delete 'C:\app\sfms' and its contents.
+Oracle deinstall tool successfully cleaned up temporary directories.
+#######################################################################
+
+
+############# ORACLE DEINSTALL TOOL END #############
+
