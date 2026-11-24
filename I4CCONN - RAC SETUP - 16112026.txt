@@ -121,8 +121,13 @@ I4CCONN2.instance_number=2
 
 
 
-srvctl add database -db I4CCONN -oraclehome /u02/app/oracle/product/19c/db_2 -dbtype RAC -spfile +DATA/I4CCONN/PARAMETERFILE/spfile.284.1249486113
-  
+
+
+
+
+ srvctl add database -db I4CCONN -oraclehome /u02/app/oracle/product/19c/db_2 -dbtype RAC -spfile +DATA/I4CCONN/PARAMETERFILE/spfile.284.1249486113
+ 
+ 
 srvctl add instance -d I4CCONN -instance I4CCONN1 -n dcractestdb01.ktkbank.com
 
 srvctl add instance -d I4CCONN -instance I4CCONN2 -n dcractestdb02.ktkbank.com
@@ -146,9 +151,6 @@ srvctl modify database -d I4CCONN -pwfile +DATA/I4CCONN/PASSWORD/pwdi4cconn.291.
 
 
 CREATE UNDO TABLESPACE UNDOTBS2 DATAFILE '+DATA' SIZE 2G;
-
-cat /etc/hosts
-===============
 
 172.16.221.106    dcractestdb-scan     dcractestdb-scan.ktkbank.com
 172.16.221.107    dcractestdb-scan     dcractestdb-scan.ktkbank.com

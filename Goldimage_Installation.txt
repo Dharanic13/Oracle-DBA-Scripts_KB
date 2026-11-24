@@ -1,0 +1,59 @@
+#!/bin/sh
+#### Author: Ahana IT DBA
+#### Pre-requisite:
+#### Create ORACLE_HOME directory
+#### Stage April PSU, OPatch and the DB software under the stage area
+#########################################################################################
+#### Steps the script performs:                                                         ##
+#########################################################################################
+#### 1. Checks if the oracle home directory is present                                  ##
+#### 2. After the check is cleared, sets the DISTID environment variable                ##
+#### 3. Extracts the OH                                                                 ##
+#### 4. Extracts the patches                                                            ##
+#### 5. Installs the patches and install the OH                                         ##
+#### 6. prompts to run root.sh                                                          ##
+#########################################################################################
+export TMP=/u01/app/tmp
+export TMPDIR=/u01/app/tmp
+SCRIPTS_BASE=${HOME}/AITDBA
+SCRIPTS_HOME=${SCRIPTS_BASE}/scripts
+STAGE_HOME=${SCRIPTS_BASE}/stage
+if ! [ -d ${STAGE_HOME} ]; then
+        echo "Stage is missing, exiting the db binary install"
+        exit;
+fi
+export ORACLE_HOME=/u01/app/oracle/product/19c/dbhome_2
+if ! [ -d ${ORACLE_HOME} ]; then
+       echo "Create directory and extract the gold image files in db home"
+        exit;
+fi
+if [ `df -h ${ORACLE_HOME} | awk 'NR==2 {print $4}' | sed 's/[^0-9]*//g'` -lt 40 ] ; then
+        echo "Not enough storage, hence exiting the installation"
+        exit;
+fi
+export CV_ASSUME_DISTID=OL8
+cd $ORACLE_HOME
+if [ $? -ne 0 ]; then
+echo "Something Wrong, unable to switch directory to ORACLE_HOME. Hence existing.."
+exit;
+else
+echo "Cleanup Home"
+rm -rf *
+fi
+unzip -o -d ${ORACLE_HOME} ${STAGE_HOME}/db_home_2026-11-03_01-46-32PM.zip
+if [ $? -ne 0 ]; then
+        echo "DB Gold Image Binary extraction failed, exiting the installation"
+        exit;
+fi
+echo "Proceeding to install Gold Image OH along with the patches"
+./runInstaller -silent -force oracle.install.option=INSTALL_DB_SWONLY UNIX_GROUP_NAME=oinstall INVENTORY_LOCATION=/u01/app/oraInventory ORACLE_HOME=${ORACLE_HOME} ORACLE_BASE=/u01/app/oracle oracle.install.db.InstallEdition=EE oracle.install.db.OSDBA_GROUP=oinstall oracle.install.db.OSOPER_GROUP=oinstall oracle.install.db.OSBACKUPDBA_GROUP=oinstall oracle.install.db.OSDGDBA_GROUP=oinstall oracle.install.db.OSKMDBA_GROUP=oinstall oracle.install.db.OSRACDBA_GROUP=oinstall DECLINE_SECURITY_UPDATE=TRUE > ${SCRIPTS_BASE}/logs/OHinstall.log 2>&1
+if [ $? -ne 0 ]; then
+        echo "Review the errors in the installation.."
+        exit;
+else
+        echo "Please verify the log under ${SCRIPTS_HOME}/logs/"
+        echo "About to show the OPatch details in the home: ${ORACLE_HOME}"
+        export PATH=${ORACLE_HOME}/OPatch:${ORACLE_HOME}/bin:$PATH
+        opatch lspatches
+fi
+

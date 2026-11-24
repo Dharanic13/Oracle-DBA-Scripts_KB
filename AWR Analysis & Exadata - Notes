@@ -1,0 +1,350 @@
+MAIN STEPS TO ANALYZE AWR REPORT:
+=================================
+
+1. Database Details
+2. Host Configuratino
+3. Snapshot details
+4. Load Profile
+5. Instance Efficiency Percentage
+6. Top 5 Timed foreground events
+7. Time model statistics
+8. OS Statistics - Details
+9. SQL Ordered by Elapsed time
+10. SQL ordered by CPU time
+11. IORM
+
+
+
+Load Profile:
+=============
+
+redo size is more and block changes are also more means lot of DML operations are happening
+
+physical read/writes fetches from disk so it will be a huge operation, if it's more means performance issue
+
+Logical reads are good than physical reads
+
+Instance Efficiency percentage: - As per the thumbrule, Instance efficiency percentage should be above 90%
+===============================
+
+Buffer Nowait means -  data buffers were accessed directly without any wait time
+
+Execute to Parse - show how often parsed SQL statements are reused without reparsing
+
+Parse CPU to Parse Elapsed - Gives the ratio of CPU time spent to parse SQL statements
+
+Non-Parse CPU:
+==============
+
+Used for execution but here we are using oither than execution which is good
+
+Latch Hit:
+===========
+
+Latches are acquired without having to wait
+
+Redo NoWait:
+==============
+
+show whether the redo log buffer has sufficient size
+
+
+
+Top 10 Foreground Events by Total wait time:
+=============================================
+
+DB FIle sequential read - it's using block by block read of index and then table - Either go with a index range scan by creating more index on table
+DB file scattered read - which means the execution plan goes with a full table scan. To avoid, try building indexes/ collecting stats upto date
+logfile sync - Due to insufficient of redologs
+enq TX- row lock contention - 
+Buffer busy wait - buffer gets full frequently (DB Buffer or Log buffer - by increasing the buffer size / tuning DBWR/LGWR parameter)
+direct path read temp or direct path write temp -when query uses temp for sorting operation on high level, to avoid re-write the query to predicate pushdown filters
+Concurrency, wait class 
+
+First of all check for wait class if wait class is User I/O, System I/O, others etc this could be fine. If wait class has the value "Concurrency" then there could be some serious problem
+
+> Waits and Waits Avg(ms) are high, then there is a issue
+
+db file sequential read 
+db file scattered read 
+read by other session
+enq- row lock contention
+enq index contention
+enq ITL contention
+cell single block read request from RDMA
+sqlnet message from client
+sqlnet message to client
+sqlnet message from dblink
+
+latch cache buffer chains - latch: cache buffers chains wait event in Oracle Database occurs when multiple sessions contend to acquire a child latch that protects a specific hash chain in the buffer cache.
+
+cursor: pin S, wait on X - The cursor: pin S wait on X wait event in Oracle happens when a session wants to pin a cursor in Shared (S) mode (usually to execute a SQL statement), but another session currently holds an Exclusive (X) mode pin on that same cursor (usually because it is actively hard parsing or building the execution plan)
+
+GC cr wait events - GC (Global Cache) CR (Consistent Read) wait events occur when a session waits to receive a read-consistent version of a data block from another node in the cluster via Cache Fusion
+
+gc current grant 2 way - The gc current grant 2-way wait event in Oracle Real Application Clusters (RAC) occurs when an instance requests a data block in current mode (for DML/updates or inserts), and the block is not cached in memory on any node in the cluster (including the resource master)
+
+What Happens During the Event
+
+1. The Request: Instance A requests a current mode data block from the block's resource master.
+2. The Check: The resource master checks the Global Cache and finds that the block is not present or cached anywhere in the cluster.
+3. The Grant: Instead of transferring a block via Cache Fusion, the master sends a message directly to Instance A granting an exclusive lock.
+4. The Wait: Instance A enters the gc current grant 2-way wait state while it goes out to read the block from disk (performing physical I/O).
+
+
+
+Wait Event Statistics ----> (Time Model Statistics):
+====================================================
+
+select * from table (DBMS_XPLAN.DISPLAY_CURSOR(FORMAT=>'ALLSTATS ALL'));
+
+
+================
+Exadata Notes:
+================
+
+cat /etc/os-relase ----> os details
+
+Check exadata software version:
+=================================
+imageinfo ------> exadata version
+Interpretation: ---> tells whcih exadata software bundle is running (same as patch level)
+> 23.1.16.0.0 ----> 2023 major release, Jan PSU 16
+
+check storage cell version:
+============================
+cellcli -e "list cell detail"
+
+check flash cache & samrt scan usage:
+=======================================
+cellcli -e "list flashcache detail"
+
+or
+
+cellcli -e "list matriccurrent where objecttype='FLASHCACHE'"
+
+CHECK EXADATA DISK STATUS:
+===========================
+cellcli -e "list celldisk"
+cellcli -e "list physicaldisk"
+cellcli -e "list griddisk"
+
+or
+
+cellcli -e "list griddisk attributes name, asmmodestatus,size"
+
+check Hardware inventory:
+===========================
+
+ipmitool fru
+
+check exadata component summary:
+==================================
+
+imageinfo
+imagehistory
+
+Run Exachk for complete health & version summary:
+===================================================
+
+./exachk -a
+
+ExaWatcher:
+============
+
+exawatcher is similar to AWR, where as AWR contains the database related info but exawatcher report contains the OS level/ASM/Strage cells, clusterware, and others
+
+Got to below directory to run the exawatcher report
+
+cd $ORACLE_HOME/bin
+
+Generate report using below query
+
+./exawatcher.pl -o /tmp/exawatcher_report -t 60
+
+-o ouput directory
+-t duration in mins (data collection time)
+
+-d for debug
+-r for real-time report
+
+
+LIBCELL ---> is used to convert the request and share to cells to get the output
+
+dbmcli
+dbmcli> list dbserver
+dbmcli> list dbserver detail
+
+
+
+SMART SCAN PRE-REQUISITES
+==========================
+
+To improve the query performance to get/process the data in storage server enable below command:
+==================================================================================================
+
+Direct Read set to ALWAYS
+
+_serial_direct_read = ALWAYS
+
+> Cell offload processing set to TRUE
+
+cell_offload_processing = TRUE
+
+CELL OFFLOAD:
+	- offload resource intensive workloads to storage servers
+	
+SMART SCAN:
+	- Capability to offload SQL processing to storage servers
+	- Predicate filtering
+	- column projection
+	- join filtering
+
+
+
+Storage Indexes:
+====================
+
+storage index is like database index that exist in storage server.
+
+storage index will identify the records with values and return to database.
+
+Storage index can be created manually as per our design.
+
+storage index are static and stored in storage server.
+
+Above scenarios are not a correct one...
+
+> Feature of storage server to eliminate disk I/O
+> Identify the locations where the records are not exist
+> For every 1MB disk storage unit, the min, max and Null values are recorded in storage index
+> During scan, the storage region which doesn't contain values are skipped
+> Data is stored only on memory.i.e., stateless( once cell is restarted, again the staorage index will be created automatically)
+> Storage index created upto 24 columns on a table.
+
+Storage index mechanism:
+=========================
+
+The data chunks into a 1 MB and stored as a min, max & Null values on a indexed column.
+
+
+Storage index on Emp_id
+=========================
+idx	|	min	|	max     | Null       |
+--------|---------------|---------------|------------|
+1	|	101	|	110	|	N    |
+2	|	150	|	120	|	N    |
+3	|	201	|	220	|	N    |
+------------------------------
+
+Criterion to usage of Storage Indexes
+=======================================
+1. Exadata smart scan -------> Statements that do smart scans, optimizer should use full scan (which means, shouldn't use any db indexes)
+2. Predicate - WHERE clause with atleast one predicate
+3. Simple Operations - OPerators with (=,<,>,>=,<=,IN, IS NULL, IS NOT NULL)
+
+Inclusive & Exclusive
+=======================
+> Hybrid Columnar Compression(HCC)
+> Multi-Column Predicates
+> Encryption
+> Partitions
+> Parallel Query
+> Bind Variables
+> Joins
+> Sub-Queries
+
+Limitations:
+=============
+
+Doesn't support CLOB (Large Objects)
+Doesn't support != operator
+Doesn't support wildcard operator (like, %)
+Doesn't support  more than 8 columns of the table.
+Doesn't support Rebuild after every cellsrv restarted
+Doesn't support False Positives (<11.2)
+
+
+Statistics of storage Index:
+============================
+
+"Cell physical IO bytes saved by Storage Index" in v$sesstat and v$sysstat
+
+Enable trace through "_CELL_STORAGE_INDEX_DIAG_MODE" set to 2----> to enable trace and get the indepth details of storage data access and saved cost using this storage index
+.
+
+09:42:38 SQL> select name, value from v$mystat s, v$statname n where s.statistic# = n.statistic# and name like '%storage index%';
+
+NAME                                                                  VALUE
+---------------------------------------------------------------- ----------
+cell physical IO bytes saved by storage index                             0
+cell XT granule IO bytes saved by storage index                           0
+
+2 rows selected.
+
+
+SELECT name, value
+FROM v$mystat ms, v$statname sn
+WHERE ms.statistic# = sn.statistic#
+AND name = 'cell physical IO bytes saved by storage index';
+
+Enabling storage indexes:
+==========================
+CellCLI> ALTER CELL storageIndexPersMode=enabled;
+
+
+Disabling storage indexes:
+===========================
+
+ALTER SESSION SET "_kcfis_storageidx_disabled"=TRUE;
+-- or for the entire system
+ALTER SYSTEM SET "_kcfis_storageidx_disabled"=TRUE SCOPE=BOTH SID='*';
+
+
+RAC 19c:
+==========
+
+TAF, TAC & FAN:
+===============
+
+TRANSPARENT APPLICATION FAILOVER (TAF): It's a client side feature that allows application to automatically reconnect to different node in the cluster if the current node fails (select queries onlyfailover if current node fails)
+
+TRANSPARENT APPLICTION CONTINUITY (TAC): It's a more advanced server-side feature that enables seamless failover of application sessions including transaction state, even during ongoing (DML Operations failover if current node fails) parameter is "Commit Outcome:"
+
+FIRST APPLICATION NOTIFICATION (FAN): It's a mechanism that quickly alerts applications about database outages, allowing them to react immediately and potentially failover to a different node. TAF handles basic failover at the coonection level and TAC manages complex session satte during failover and FAN provides the notifications of the outage to the application.
+
+
+Command:
+========
+
+srvctl add service -d db_name -service service_name -preferred node1,node2 -failover_type TRANSACTION -commit_outcome TRUE \
+-replay_init_time 600 -retention 86400 -notification TRUE -rlbgoal SERVICE_TIME -clbgoal SHORT
+
+failover_type TRANSACTION : Enables application continuity (AC)
+commit_outcome TRUE : Ensures commit consistency
+replay_init_time 600: Specifies the time in seconds for replay initiation
+retention 86400: Specified retention time for transaction guard
+-rlbgoal SERVICE_TIME: Enables Runtime load balancing 
+-clbgoal SHORT : Configures Client Load Balancing 
+
+Modify the connection URL to user TAC:
+=========================================
+
+sqlplus user/password@"(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=172.16.200.200)(PORT=1521)))(CONNECT_DATA=(SERVICE_NAME=TAC_SERVICE)))"
+
+Validate TAC Configuration:
+=============================
+select name, failover_type, failover_method
+from dba_services
+where name='TAC_SERVICE(SERVICE_NAME)";
+
+Enable FAN (FAST APPLICATION NOTIFICATION) FOR BETTER FAILOVER:
+================================================================
+FAN helps in notifying application about failovers, reducing delays
+
+srvctl modify service -d
+ db_name -s TAC_SERVICE(SERVICE_NAME) -notification TRUE
+
+
+
+

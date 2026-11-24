@@ -1,0 +1,245 @@
+Bash_Profile:
+===============
+PATH=/u01/app/odaorahome/oracle/product/19.0.0.0/dbhome_1/bin:/u01/app/odaorahome/oracle/product/19.0.0.0/dbhome_1/OPatch:$PATH; export PATH
+ORACLE_UNQNAME=UPITEST; export ORACLE_UNQNAME
+ORACLE_SID=UPITEST2; export ORACLE_SID
+ORACLE_HOSTNAME=dcodanode2.ktkbank.com; export ORACLE_HOSTNAME
+LD_LIBRARY_PATH=/u01/app/odaorahome/oracle/product/19.0.0.0/dbhome_1/lib; export LD_LIBRARY_PATH
+#ORACLE_BASE=/u02/app/oracle; export ORACLE_BASE
+OH=/u01/app/odaorahome/oracle/product/19.0.0.0/dbhome_1; export OH
+ORACLE_HOME=/u01/app/odaorahome/oracle/product/19.0.0.0/dbhome_1; export ORACLE_HOME
+TNS_ADMIN=/u01/app/odaorahome/oracle/product/19.0.0.0/dbhome_1/network/admin; export TNS_ADMIN
+
+
+PFILE:
+======
+
+*._assm_segment_repair_bg=FALSE
+*._parallel_adaptive_max_users=2
+*.audit_sys_operations=TRUE
+*.audit_trail='XML'
+#*.cluster_database=true
+*.compatible='19.0.0'
+*.control_files='+DATA/UPI_TEST/CONTROLFILE/current.1306.1215181825'
+*.control_management_pack_access='DIAGNOSTIC+TUNING'
+*.db_block_checking='FALSE'
+*.db_block_checksum='TYPICAL'
+*.db_block_size=8192
+*.db_create_file_dest='+DATA'
+*.db_create_online_log_dest_1='+RECO'
+*.db_domain='ktkbank.com'
+#*.db_file_name_convert='/data1/KBLUPI/UPI/datafiles/','+DATA','/data1/UPI/datafiles/UPI/','+DATA','/data10/UPI/datafiles/UPI/','+DATA','/data11/UPI/datafiles/','+DATA','/data11/UPI/d#atafiles/UPI/','+DATA','/data12/UPI/datafiles/UPI/','+DATA','/data13/UPI/datafiles/UPI/','+DATA','/data14/UPI/datafiles/UPI/','+DATA','/data2/KBLUPI/UPI/datafiles/','+DATA','/data2/U#PI/datafiles/UPI/','+DATA','/data3/KBLUPI/UPI/datafiles/','+DATA','/data3/UPI/datafiles/UPI/','+DATA','/data4/UPI/datafiles/UPI/','+DATA','/data5/KBLUPI/UPI/datafiles/','+DATA','/dat#a5/UPI/datafiles/UPI/','+DATA','/data6/UPI/datafiles/UPI/','+DATA','/data7/UPI/datafiles/UPI/','+DATA','/data8/KBLUPI/UPI/datafiles/','+DATA','/data8/UPI/datafiles/UPI/','+DATA','/da#ta9/UPI/datafiles/','+DATA','/data9/UPI/datafiles/UPI/','+DATA'
+*.db_files=10000
+*.db_flashback_retention_target=1440
+*.db_lost_write_protect='AUTO'
+*.db_name='UPITEST'
+*.db_recovery_file_dest='+RECO'
+*.db_recovery_file_dest_size=500G
+*.db_unique_name='UPI_TEST'
+*.diagnostic_dest='/u01/app/odaorabase/oracle'
+*.distributed_lock_timeout=60
+*.enable_ddl_logging=FALSE
+*.encrypt_new_tablespaces='CLOUD_ONLY'
+*.fast_start_mttr_target=0
+*.filesystemio_options='setall'
+*.global_names=TRUE
+*.inmemory_force='DEFAULT'
+family:dw_helper.instance_mode='read-only'
+*.instance_number=2
+#UPITEST2.instance_number=2
+#*.local_listener='-oraagent-dummy-'
+*.log_archive_dest_1='LOCATION=USE_DB_RECOVERY_FILE_DEST VALID_FOR=(ALL_LOGFILES,ALL_ROLES) MAX_FAILURE=1 REOPEN=5 DB_UNIQUE_NAME=UPI_TEST ALTERNATE=LOG_ARCHIVE_DEST_10'
+*.log_archive_format='%t_%s_%r.dbf'
+*.log_buffer=227688K
+*.log_file_name_convert='/log1/UPI/onlinelog/','+RECO','/log2/UPI/onlinelog/','+RECO'
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=3000
+*.os_authent_prefix='ops$'
+*.parallel_execution_message_size=16384
+*.parallel_threads_per_cpu=1
+*.pga_aggregate_target=15G
+*.processes=6000
+*.recyclebin='on'
+#*.remote_listener='drexasitcbs:2521'
+*.remote_login_passwordfile='exclusive'
+*.sec_protocol_error_further_action='(DROP,3)'
+*.sga_target=120G
+*.sql92_security=TRUE
+#*.tde_configuration='keystore_configuration=FILE'
+UPITEST1.instance_number=1
+UPITEST2.instance_number=2
+#UPITEST2.thread=2
+#UPITEST1.thread=1
+#UPITEST2.undo_tablespace='UNDOTBS2'
+UPITEST1.undo_tablespace='UNDOTBS1'
+*.use_large_pages='TRUE'
+#*.wallet_root='/var/opt/oracle/dbaas_acfs/kbldc/wallet_root/tde'
+
+
+=======================================================================================================================================================================================
+RAC NODE ADDTION PARAMETERS AND CONFIGURATION
+=======================================================================================================================================================================================
+
+*.instance_name=UPITEST1
+*.db_name=UPITEST
+*.db_unique_name=UPI_TEST
+*.cluster_database=true
+UPITEST1.instance_number=1
+UPITEST2.instance_number=2
+*.instance_name=UPITEST1
+*.instance_name=UPITEST2
+*.UPITEST2.thread=2
+*.UPITEST1.thread=1
+
+If thread 2 logfile groups are not available, create the new one like below (If it's not mounting the node2)
+************************************************************************************************************
+alter database add logfile thread 2 group 40 ('+RECO/UPI_TEST/ONLINE_LOG/redo40a.log','+RECO/UPI_TEST/ONLINE_LOG/redo40b.log')  SIZE 3G BLOCKSIZE 512; 
+alter database add logfile thread 2 group 33 ('+RECO/UPI_TEST/ONLINE_LOG/redo33a.log','+RECO/UPI_TEST/ONLINE_LOG/redo33b.log')  SIZE 3G BLOCKSIZE 512; 
+alter database add logfile thread 2 group 34 ('+RECO/UPI_TEST/ONLINE_LOG/redo34a.log','+RECO/UPI_TEST/ONLINE_LOG/redo34b.log')  SIZE 3G BLOCKSIZE 512; 
+alter database add logfile thread 2 group 35 ('+RECO/UPI_TEST/ONLINE_LOG/redo35a.log','+RECO/UPI_TEST/ONLINE_LOG/redo35b.log')  SIZE 3G BLOCKSIZE 512; 
+alter database add logfile thread 2 group 36 ('+RECO/UPI_TEST/ONLINE_LOG/redo36a.log','+RECO/UPI_TEST/ONLINE_LOG/redo36b.log')  SIZE 3G BLOCKSIZE 512; 
+alter database add logfile thread 2 group 37 ('+RECO/UPI_TEST/ONLINE_LOG/redo37a.log','+RECO/UPI_TEST/ONLINE_LOG/redo37b.log')  SIZE 3G BLOCKSIZE 512; 
+alter database add logfile thread 2 group 38 ('+RECO/UPI_TEST/ONLINE_LOG/redo38a.log','+RECO/UPI_TEST/ONLINE_LOG/redo38b.log')  SIZE 3G BLOCKSIZE 512; 
+alter database add logfile thread 2 group 39 ('+RECO/UPI_TEST/ONLINE_LOG/redo39a.log','+RECO/UPI_TEST/ONLINE_LOG/redo39b.log')  SIZE 3G BLOCKSIZE 512; 
+
+Enable the thread2 on any node
+********************************
+alter database enable public thread 2;
+
+Below are the configuration for adding node2
+**********************************************
+srvctl add database -db UPI_TEST(db_unique_name) -oraclehome /u01/app/odaorahome/oracle/product/19.0.0.0/dbhome_1 -dbtype RAC -spfile +DATA/UPI_TEST/PARAMETERFILE/spfile.659.1215246983
+
+srvctl config database -d UPI_TEST
+
+srvctl modify database -d UPI_TEST -spfile +DATA/UPI_TEST/PARAMETERFILE/spfile.659.1215246983
+
+srvctl add service -db UPI_TEST -service upitest_srv -preferred UPITEST1(instance_name) -available UPITEST2(instance_name)
+
+srvctl modify service -db UPI_TEST -s upitest_srv -modifyconfig -preferred UPITEST1,UPITEST2
+
+SPFILE='+DATA/UPI_TEST/PARAMETERFILE/spfile.1307.1215255159'
+
+srvctl add instance -d UPI_TEST - instance UPITEST1 -n dcodanode1.ktkbank.com
+
+srvctl add instance -d UPI_TEST - instance UPITEST2 -n dcodanode2.ktkbank.com
+
+srvctl modify database -d UPI_TEST -spfile +DATA/UPI_TEST/PARAMETERFILE/spfile.1307.1215255159
+	
+srvctl modify scan_listener -p TCP:1525
+
+create spfile='+DATA/UPI_TEST/PARAMETERFILE/spfile.1307.1215254283' from pfile='initUPITEST2.ora';
+
+TNS Coniguration
+==================
+
+KBLUPI =
+     (DESCRIPTION=
+        (ADDRESS=(PROTOCOL= TCP) (HOST= 172.16.221.55) (PORT= 1525))
+        (ADDRESS=(PROTOCOL= TCP) (HOST= 172.16.221.56) (PORT= 1526))
+        (ADDRESS=(PROTOCOL= TCP) (HOST= 172.16.221.57) (PORT= 1527))
+        (CONNECT_DATA=
+           (SERVER= DEDICATED)
+           (SERVICE_NAME= upitest_srv.ktkbank.com)))
+
+		
+UNDO Tablespace creation for Node 2:
+***************************************
+create undo tablespace UNDOTBS4 datafile '+DATA' size 5G;
+
+
+SCAN IP's
+==========
+172.16.221.55  dcoda-scan.ktkbank.com  dcoda-scan
+172.16.221.56  dcoda-scan.ktkbank.com  dcoda-scan
+172.16.221.57  dcoda-scan.ktkbank.com  dcoda-scan
+
+
+SCAN IP Configuration:
+**********************
+
+srvctl config scan_listener
+
+cat /etc/hosts -------------------> added another 2 scan ip's & host name
+172.16.221.55  dcoda-scan.ktkbank.com  dcoda-scan
+172.16.221.56  dcoda-scan.ktkbank.com  dcoda-scan
+172.16.221.57  dcoda-scan.ktkbank.com  dcoda-scan
+
+
+[grid@dcodanode1 ~]$ srvctl config scan_listener
+SCAN Listeners for network 1:
+Registration invited nodes:
+Registration invited subnets:
+Endpoints: TCP:1525,1526,1527
+SCAN Listener LISTENER_SCAN1 exists
+SCAN Listener is enabled.
+SCAN Listener LISTENER_SCAN2 exists
+SCAN Listener is enabled.
+SCAN Listener LISTENER_SCAN3 exists
+SCAN Listener is enabled.
+
+
+[grid@dcodanode1 ~]$ srvctl config scan
+SCAN name: dcoda-scan, Network: 1
+Subnet IPv4: 172.16.221.0/255.255.255.0/pubnet, static
+Subnet IPv6:
+SCAN 1 IPv4 VIP: 172.16.221.55
+SCAN VIP is enabled.
+SCAN 2 IPv4 VIP: 172.16.221.56
+SCAN VIP is enabled.
+SCAN 3 IPv4 VIP: 172.16.221.57
+SCAN VIP is enabled.
+
+
+srvctl modify scan -scanname dcoda-scan
+srvctl config scan
+
+[grid@dcodanode1 ~]$ srvctl status scan
+SCAN VIP scan1 is enabled
+SCAN VIP scan1 is running on node dcodanode1
+SCAN VIP scan2 is enabled
+SCAN VIP scan2 is running on node dcodanode2
+SCAN VIP scan3 is enabled
+SCAN VIP scan3 is running on node dcodanode1
+[grid@dcodanode1 ~]$
+
+srvctl modify scan_listener -update
+
+srvctl status scan_listener
+srvctl start scan -scannumber 2
+srvctl status scan_listener
+srvctl start scan -scannumber 3
+srvctl status scan_listener
+
+Starting scan listener on instance 2
+*************************************
+srvctl start scan_listener -i 2
+srvctl status scan_listener
+
+Adding 3rd scan listener for node 1
+************************************
+srvctl start scan_listener -i 3 -n dcodanode1
+srvctl status scan_listener
+srvctl config scan
+srvctl config scan_listener
+
+Adding ports to all scan listeners
+***************************************
+srvctl modify scan_listener -endpoints TCP:1525,1526,1527
+srvctl config scan_listener
+
+
+Local Listener Configuration: (Take a VIP to configure, Local Listener)
+=========================================================================
+alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.55)(PORT = 1525)) (ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.56)(PORT = 1526))(ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.57)(PORT = 1527)))' scope=both sid='*';
+
+Remote Listener Configuration:
+=============================
+alter system set remote_listener="dcoda-scan:1525,dcoda-scan:1526,dcoda-scan:1527" scope=both sid='*';
+
+
+
+
+
+

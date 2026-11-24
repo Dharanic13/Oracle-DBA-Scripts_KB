@@ -1,0 +1,70 @@
+Hi,
+
+ 
+
+Please use below steps for purging.
+
+ 
+
+Steps 1. Enable the trace for monitor archiving unified record.
+
+ 
+
+alter session set events '10046 trace name context forever, level 8';
+
+ 
+
+Steps 2. chek the PARTITION_NAME and TIMESTAMP for UNIFIED Audit tabelspace
+
+ 
+
+col TABLE_OWNER for a20
+set line 300
+col TABLE_NAME for a20
+col PARTITION_NAME for a30
+col HIGH_VALUE for a80
+select TABLE_OWNER,TABLE_NAME,PARTITION_NAME,SUBPARTITION_COUNT,HIGH_VALUE from dba_tab_partitions where TABLE_NAME='&TABLE' and table_owner='&owner' and TABLESPACE_NAME='AUDOCT' order by PARTITION_POSITION;
+
+ 
+
+Steps 3.calculate the date range for archiving Unified tablesace record
+
+ 
+
+select systemtimestamp from dual;
+
+ 
+
+select systemtimestamp-116 from dual;
+
+ 
+
+Steps 4. Get the value from step no. 2 & 3 and set the timestamp in below procedure for archiving Unified records.
+
+ 
+
+exec dbms_audit_mgmt.set_last_archive_timestamp(audit_trail_type=>dbms_audit_mgmt.audit_trail_unified,last_archive_time=>SYSTIMESTAMP-116);
+
+ 
+
+Steps 5. Validate the records archived or not
+
+ 
+
+COLUMN audit_trail FORMAT A20
+COLUMN last_archive_ts FORMAT A40
+SELECT * FROM dba_audit_mgmt_last_arch_ts;
+
+ 
+
+Steps 6. call the clean procedure:
+
+ 
+
+exec dbms_audit_mgmt.clean_audit_trail(audit_trail_type=>dbms_audit_mgmt.audit_trail_unified,use_last_arch_timestamp=>TRUE);
+
+ 
+
+Regards
+
+Rupendra

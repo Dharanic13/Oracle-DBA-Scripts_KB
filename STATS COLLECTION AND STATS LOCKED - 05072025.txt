@@ -1,0 +1,58 @@
+Connected to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.27.0.0.0
+
+SQL> set time on
+18:10:55 SQL> set timing on
+18:10:58 SQL>
+18:10:58 SQL> execute dbms_stats.gather_table_stats( ownname => 'TBAADM', tabname => 'SOL_DATA_DISTRBTN_TABLE',estimate_percent => 100, cascade => TRUE, method_opt => 'FOR ALL COLUMNS SIZE 1', no_invalidate =>TRUE ,granularity=>'ALL' , DEGREE => 20);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:02.64
+18:11:03 SQL>
+18:11:09 SQL> execute dbms_stats.gather_table_stats( ownname => 'TBAADM', tabname => 'GAM_UPD_PROPGN_TABLE',estimate_percent => 100, cascade => TRUE, method_opt => 'FOR ALL COLUMNS SIZE 1', no_invalidate =>TRUE ,granularity=>'ALL' , DEGREE => 20);
+BEGIN dbms_stats.gather_table_stats( ownname => 'TBAADM', tabname => 'GAM_UPD_PROPGN_TABLE',estimate_percent => 100, cascade => TRUE, method_opt => 'FOR ALL COLUMNS SIZE 1', no_invalidate =>TRUE ,granularity=>'ALL' , DEGREE => 20); END;
+
+*
+ERROR at line 1:
+ORA-20005: object statistics are locked (stattype = ALL)
+ORA-06512: at "SYS.DBMS_STATS", line 40799
+ORA-06512: at "SYS.DBMS_STATS", line 40083
+ORA-06512: at "SYS.DBMS_STATS", line 9393
+ORA-06512: at "SYS.DBMS_STATS", line 10317
+ORA-06512: at "SYS.DBMS_STATS", line 39372
+ORA-06512: at "SYS.DBMS_STATS", line 40231
+ORA-06512: at "SYS.DBMS_STATS", line 40780
+ORA-06512: at line 1
+
+
+Elapsed: 00:00:00.00
+
+EXEC DBMS_STATS.UNLOCK_PARTITION_STATS('TBAADM', 'HIST_TRAN_DTL_TABLE', 'TAB_HTD_PART35');
+
+
+18:11:09 SQL>
+18:11:16 SQL> EXEC DBMS_STATS.UNLOCK_TABLE_STATS('TBAADM', 'GAM_UPD_PROPGN_TABLE');
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.01
+18:11:57 SQL> execute dbms_stats.gather_table_stats( ownname => 'TBAADM', tabname => 'GAM_UPD_PROPGN_TABLE',estimate_percent => 100, cascade => TRUE, method_opt => 'FOR ALL COLUMNS SIZE 1', no_invalidate =>TRUE ,granularity=>'ALL' , DEGREE => 20);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:10.18
+18:12:12 SQL> EXEC DBMS_STATS.LOCK_TABLE_STATS('TBAADM', 'GAM_UPD_PROPGN_TABLE');
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.01
+18:12:26 SQL>
+18:12:27 SQL> EXEC DBMS_STATS.LOCK_TABLE_STATS('TBAADM', 'SOL_DATA_DISTRBTN_TABLE');
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.01
+18:13:07 SQL>
+18:13:20 SQL>

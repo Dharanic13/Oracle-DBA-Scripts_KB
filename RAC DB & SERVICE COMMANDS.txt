@@ -1,0 +1,36 @@
+Node 1:
+==========
+
+srvctl status database -d kbldc
+
+srvctl status service -d kbldc
+
+srvctl relocate service -db kbldc -s kbldc_dtd2htd -oldinst kbldc1  -newinst kbldc2
+srvctl relocate service -db kbldc -s kbldc_dtd2htd -i kbldc1  -t kbldc2
+
+srvctl stop instance -d kbldc -i kbldc1 -f
+
+srvctl start instance -d kbldc -i kbldc1
+
+ps -ef|grep "LOCAL=NO" | grep kbldc1
+
+kill -9 `ps -ef | grep LOCAL=NO | grep kbldc1 | grep -v grid | awk '{print $2}'`
+
+
+Node 2:
+==========
+
+srvctl status database -d kbldc
+
+srvctl status service -d kbldc
+
+srvctl relocate service -db kbldc -s kbldc_dtd2htd -oldinst kbldc2  -newinst kbldc1
+srvctl relocate service -db kbldc -s kbldc_dtd2htd -i kbldc2  -t kbldc1
+
+srvctl stop instance -d kbldc -i kbldc2 -f
+
+srvctl start instance -d kbldc -i kbldc2
+
+ps -ef|grep "LOCAL=NO" | grep kbldc2
+
+kill -9 `ps -ef | grep LOCAL=NO | grep kbldc2 | grep -v grid | awk '{print $2}'`

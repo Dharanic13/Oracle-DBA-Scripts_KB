@@ -1,0 +1,67 @@
+3DC CONFIGURATION STEPS
+==========================
+
+
+notedown tnsentry and in all env and make sure all env all tns is pingable
+=========================
+DR:impsxmldr_ODG
+farsync:impsxmlndr
+primary:impsxml_ODG2
+ 
+ 
+prerequisite checks :
+=============================
+make backup of archive configuration before starting any configuration (all 3 env):
+remove archive_log_dest parameter from sqlplus for farsync and DR from primary and DR side (if any)
+remove all dgbroker setup / file from all env (it it eists with older configuration, 
+remove the configuration from dgmgrl , check for all primary, farsync, DR side). make broker_start= false wait for few minute and make it TRUE
+also add all 3 tnsentry to all 3 env 
+make sure local_listener is set for all env properly
+ 
+SETUP:
+================
+primary:
+ALTER SYSTEM SET LOG_ARCHIVE_CONFIG ='DG_CONFIG=(drimpsxml,impsxmlndr,impsmine,impsxml)' SCOPE=BOTH;
+ 
+DGMGRL> CREATE CONFIGURATION imps_3dcDG AS PRIMARY DATABASE IS drimpsxml CONNECT IDENTIFIER IS impsxml_ODG2;
+ 
+Add standby:
+ 
+DGMGRL> ADD DATABASE impsxml AS CONNECT IDENTIFIER IS impsxmldr_ODG MAINTAINED AS PHYSICAL;
+ 
+alter system set dg_broker_config_file1='+REDO1/IMPSXML/dr1impsxml.dat' scope=both;
+alter system set dg_broker_config_file2='+REDO2/IMPSXML/dr2impsxml.dat' scope=both;
+SQL> alter system set dg_broker_start=TRUE scope=both;
+ 
+ 
+Add farsync:
+ 
+DGMGRL> ADD FAR_SYNC impsxmlndr  AS CONNECT IDENTIFIER IS impsxmlndr;
+alter system set dg_broker_config_file1='+REDO1/IMPSXML/dr1impsxml.dat' scope=both;
+alter system set dg_broker_config_file2='+REDO2/IMPSXML/dr2impsxml.dat' scope=both;
+SQL> alter system set dg_broker_start=TRUE scope=both;
+ 
+DGMGRL> EDIT DATABASE 'drimpsxml' SET PROPERTY 'StaticConnectIdentifier' = 'impsxml_ODG2';
+DGMGRL> EDIT DATABASE 'impsxml' SET PROPERTY 'StaticConnectIdentifier' = 'impsxmldr_ODG';
+ 
+DGMGRL> EDIT DATABASE 'drimpsxml' SET PROPERTY RedoRoutes='(LOCAL:(impsxmlndr PRIORITY=1 ASYNC, impsxml PRIORITY=2 ASYNC))';
+DGMGRL> EDIT FAR_SYNC 'impsxmlndr' SET PROPERTY 'RedoRoutes' = '(drimpsxml : impsxml ASYNC)';
+ 
+ 
+DGMGRL> EDIT DATABASE 'drimpsxml' SET PROPERTY 'NetTimeout' = '5';
+DGMGRL> EDIT FAR_SYNC 'impsxmlndr' SET PROPERTY 'NetTimeout' = '5';
+DGMGRL> EDIT FAR_SYNC 'impsxmlndr' SET PROPERTY 'ReopenSecs' = '30';
+DGMGRL> EDIT FAR_SYNC 'impsxmlndr'  SET PROPERTY 'TransportDisconnectedThreshold' = '30';
+DGMGRL> EDIT DATABASE 'impsxml' SET PROPERTY 'NetTimeout' = '5';
+DGMGRL> EDIT DATABASE 'impsxml' SET PROPERTY 'ReopenSecs' = '30';
+DGMGRL> EDIT DATABASE 'impsxml' SET PROPERTY 'TransportDisconnectedThreshold' = '30';
+DGMGRL> EDIT DATABASE 'impsxml' SET PROPERTY 'TransportLagThreshold' = '60';
+DGMGRL> EDIT DATABASE 'impsxml'  SET PROPERTY 'ApplyLagThreshold' = '300';
+DGMGRL> EDIT CONFIGURATION SET PROTECTION MODE AS MAXPERFORMANCE;
+DGMGRL> ENABLE CONFIGURATION;
+ 
+DGMGRL> SHOW CONFIGURATION;
+DGMGRL> SHOW DATABASE VERBOSE primarydb;
+DGMGRL> SHOW FAR_SYNC farsyncdb;
+DGMGRL> SHOW DATABASE VERBOSE standbydb;
+DGMGRL> VALIDATE NETWORK CONFIGURATION FOR ALL;
