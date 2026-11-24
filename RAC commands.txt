@@ -1,0 +1,168 @@
+
+Shell script for File removal
+==============================
+
+cat audit.sh
+
+SRC_DIR="/u01/app/oracle/admin/prod/adump"
+DEST_BASE_DIR="/data"
+TODAY=$(date '+%Y-%m-%d')
+NEW_DIR_NAME="backup_$TODAY"
+NEW_DIR="$DEST_BASE_DIR/$NEW_DIR_NAME"
+mkdir -p "$NEW_DIR"
+echo "New directory created: $NEW_DIR"
+ARCHIVE_NAME="$NEW_DIR_NAME.tar.gz"
+move_files() {
+    echo "Creating new directory $NEW_DIR..."
+    mkdir -p "$NEW_DIR"
+
+    echo "Moving files from $SRC_DIR to $NEW_DIR..."
+    if mv "$SRC_DIR"/* "$NEW_DIR"/; then
+        echo "Files moved successfully."
+    else
+        echo "Error moving files."
+        exit 1
+    fi
+}
+
+# Function to create a tar archive of the new directory
+create_tar() {
+    echo "Creating tar archive $ARCHIVE_NAME..."
+    tar -czf "$DEST_BASE_DIR/$ARCHIVE_NAME" -C "$DEST_BASE_DIR" "$NEW_DIR_NAME"
+    if [ $? -eq 0 ]; then
+        echo "Tar archive created successfully: $DEST_BASE_DIR/$ARCHIVE_NAME"
+    else
+        echo "Error creating tar archive."
+        exit 1
+    fi
+}
+
+# Main script logic
+move_files
+create_tar
+
+rm -r "$NEW_DIR"
+
+
+------------------------------------
+
+Day -8
+=======
+
+1. By using below command we can check All Node's service(Listener, ASM, VIP, Scan Listener, Database) details from root user or gird user.
+
+]$ crsctl stat res -t
+
+2. Scan listener can be run from any Node. If one Node will down it will switch automatically to another Node.
+3. All the demons which are available in the Oracle RAC environment will end with .bin extention. There are multiple demons are there and every demon have a process. We can get to know by using below command what are the running process in Node's.
+
+]$ ps -ef|grep d.bin
+
+4. If you want to stop all services (Listener, ASM, VIP, Scan Listener, Database) on Node1/Node2 login to the related Node by using root or grid user and fire below command.
+
+]$ crsctl stop crs
+
+5. Once services down on Node1/Node2, All demons are won't show wherever we stopped the services.
+
+]$ ps -ef|grep d.bin
+
+6. To check Scan Listener status we can use below command.
+
+]$ ps -ef|grep tns
+
+7. To start all the services  (Listener, ASM, VIP, Scan Listener, Database)  on Node1/Node2 we can use below command.
+
+]$ crsctl start crs
+
+8. If you want to check what services are going to start after firing the 'crsctl start crs' command we can use below query.
+
+]$ crsctl stat res -t init
+
+--> when we use " -init " the real time things we can see.
+
+9. To check Cluster ware is running fine or not on signle Node.
+
+]$ crsctl check crs
+
+10. To check cluster ware status/stop/start on all Node's by using below command
+
+]$ crsctl check cluster -all
+
+]$ crsctl stop cluster -all
+
+]$ crsctl start cluster -all
+
+11. To check the database up and running in all nodes fire below command from oracle user.
+
+]$ srvctl status database -d <db_name>
+
+12. To stop/start particular instance from particular database fire below command from oracle user.
+
+]$ srvctl stop instance -i <instance_name> -d <db_name>
+
+]$ srvctl start instance -i <instance_name> -d <db_name>
+
+13. To stop/start entire database in RAC environment. It will stop all instances related to particular database in all Node's.
+
+]$ srvctl stop  database -d <db_name>
+
+]$ srvctl start  database -d <db_name>
+
+14. To check database configuration (Node's, Intances, location of spfile & password file, ORACLE_HOME etc) fire below command from oracle user.
+
+]$ srvctl config database -d <db_name>
+
+15. If you connect to sql and give shutdown immediate it will bring down the that particular instance only. ( If ORACLE_SID is database name given in bash profile then database (Instance will shutdown in all nodes )
+
+16. To check how many nodes are part of your cluster.
+
+]$ oslnodes
+
+]$ oslnodes -help
+
+17. How to check whether database running in RAC and we can get database instances also by below command.
+
+SQL> show parameter cluster_database
+
+
+Day -9
+=======
+
+1. SCAN - Single Client Access Name
+2. Node1 and Node2 will be communicating with each other by using private interconnect.
+3. Types of Parameter :
+	a. Dynamic parameter
+	b. Static Parameter
+
+a. Dynamic Parameter : Database bounce not requir after changing the database parameters.
+
+--> Under v$parameter 'ISSYS_MODIFIABLE' is true/immediate that is Dynamic parameter.
+
+b. Static Parameter : Database bounce required after changing the database parameter.
+
+--> Under v$parameter 'ISSYS_MODIFIABLE' is false that is Static parameter.
+
+4. Create New pdb under existing CDB using DBCA.
+5. Plug and unplug the PDB database  usign DBCA.
+6. 
+
+Day -10
+=======
+
+===> Listener :
+---------------
+Listener is mainly responsible to take the remote connections from the users.
+
+1. Whenever we are configuring the Oracle RAC environment, three scan listener's will be configured.
+2. Scan listener will be running from any node. SCAN1 listener having all the meta data baout SCAN2 and SCAN3 like how mnay users connected and what is the load etc (Which Node having less load).
+3. How listener will come to know what are the databases running here ?
+Ans. LREG ( Listener Registration Process )
+
+4. User connect is check by PMON process whether user and his credentials are correct or not.
+5. SCAN listenere called as remote listener.
+6. Node1 goes down local listener also will go down, but SCAN will goes to the surviving Node.
+
+select name,state, total_mb/1024/1024, free_mb/1024/1024 from v$asm_diskgroup order by name;
+
+select name,state, total_mb/1024/1024, free_mb/1024/1024 from v$asm_diskgroup_stat order by name;
+

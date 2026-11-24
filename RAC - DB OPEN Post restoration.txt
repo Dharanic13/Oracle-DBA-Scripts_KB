@@ -1,0 +1,1110 @@
+Recovery Manager complete.
+^C
+[oracle@drexasitcbs01 KBLDC_RESTORE]$
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Wed Nov 6 14:11:25 2024
+Version 19.23.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: KBLDC (DBID=2558257262, not open)
+
+RMAN> recover database;
+
+Starting recover at 06-NOV-24
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=2367 device type=DISK
+allocated channel: ORA_DISK_2
+channel ORA_DISK_2: SID=2343 device type=DISK
+allocated channel: ORA_DISK_3
+channel ORA_DISK_3: SID=36 device type=DISK
+allocated channel: ORA_DISK_4
+channel ORA_DISK_4: SID=2341 device type=DISK
+allocated channel: ORA_DISK_5
+channel ORA_DISK_5: SID=34 device type=DISK
+allocated channel: ORA_DISK_6
+channel ORA_DISK_6: SID=37 device type=DISK
+allocated channel: ORA_DISK_7
+channel ORA_DISK_7: SID=35 device type=DISK
+allocated channel: ORA_DISK_8
+channel ORA_DISK_8: SID=2358 device type=DISK
+allocated channel: ORA_DISK_9
+channel ORA_DISK_9: SID=2366 device type=DISK
+allocated channel: ORA_DISK_10
+channel ORA_DISK_10: SID=44 device type=DISK
+
+starting media recovery
+
+archived log for thread 2 with sequence 5 is already on disk as file +RECOC3/KBLDC_SIT3/ARCHIVELOG/2024_11_06/thread_2_seq_5.540.1184288957
+unable to find archived log
+archived log thread=1 sequence=6
+RMAN-00571: ===========================================================
+RMAN-00569: =============== ERROR MESSAGE STACK FOLLOWS ===============
+RMAN-00571: ===========================================================
+RMAN-03002: failure of recover command at 11/06/2024 14:13:52
+RMAN-06054: media recovery requesting unknown archived log for thread 1 with sequence 6 and starting SCN of 1815436728925
+
+RMAN> recover database using backup controlfile until cancel;
+
+RMAN-00571: ===========================================================
+RMAN-00569: =============== ERROR MESSAGE STACK FOLLOWS ===============
+RMAN-00571: ===========================================================
+RMAN-00558: error encountered while parsing input commands
+RMAN-01009: syntax error: found "backup": expecting one of: "backupset, compressed, double-quoted-string, single-quoted-string"
+RMAN-01007: at line 1 column 24 file: standard input
+
+RMAN> recover database using backup controlfile until cancel;
+
+RMAN-00571: ===========================================================
+RMAN-00569: =============== ERROR MESSAGE STACK FOLLOWS ===============
+RMAN-00571: ===========================================================
+RMAN-00558: error encountered while parsing input commands
+RMAN-01009: syntax error: found "backup": expecting one of: "backupset, compressed, double-quoted-string, single-quoted-string"
+RMAN-01007: at line 1 column 24 file: standard input
+
+RMAN> exit
+
+
+Recovery Manager complete.
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 6 14:18:50 2024
+Version 19.23.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+
+SQL> recover database using backup controlfile until cancel;
+ORA-00279: change 1815436728925 generated at 10/03/2024 00:19:17 needed for
+thread 1
+ORA-00289: suggestion : +RECOC3
+ORA-00280: change 1815436728925 for thread 1 is in sequence #6
+
+
+Specify log: {<RET>=suggested | filename | AUTO | CANCEL}
+/nfs_bkp/thread_1_seq_6.1506.1184291171
+ORA-00342: archived log does not have expected resetlogs SCN 1815421925440
+ORA-00334: archived log: '/nfs_bkp/thread_1_seq_6.1506.1184291171'
+
+
+SQL> recover database using backup controlfile until cancel;
+ORA-00279: change 1815436728925 generated at 10/03/2024 00:19:17 needed for
+thread 1
+ORA-00289: suggestion : +RECOC3
+ORA-00280: change 1815436728925 for thread 1 is in sequence #6
+
+
+Specify log: {<RET>=suggested | filename | AUTO | CANCEL}
+CANCEL
+Media recovery cancelled.
+SQL>
+SQL>
+SQL> select member from v$logfile;
+
+MEMBER
+--------------------------------------------------------------------------------
++RECOC2/KBLDC_ODG/ONLINELOG/group_111.271.1179628471
++RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473
++RECOC2/KBLDC_ODG/ONLINELOG/group_113.277.1179628477
++RECOC2/KBLDC_ODG/ONLINELOG/group_114.318.1179628481
++RECOC2/KBLDC_ODG/ONLINELOG/group_115.291.1179628483
++RECOC2/KBLDC_ODG/ONLINELOG/group_116.303.1179628487
++RECOC2/KBLDC_ODG/ONLINELOG/group_117.310.1179628491
++RECOC2/KBLDC_ODG/ONLINELOG/group_118.296.1179628493
++RECOC2/KBLDC_ODG/ONLINELOG/group_119.283.1179628497
++RECOC2/KBLDC_ODG/ONLINELOG/group_211.314.1179628499
++RECOC2/KBLDC_ODG/ONLINELOG/group_212.304.1179628503
+
+MEMBER
+--------------------------------------------------------------------------------
++RECOC2/KBLDC_ODG/ONLINELOG/group_213.300.1179628507
++RECOC2/KBLDC_ODG/ONLINELOG/group_214.293.1179628509
++RECOC2/KBLDC_ODG/ONLINELOG/group_215.321.1179628513
++RECOC2/KBLDC_ODG/ONLINELOG/group_216.305.1179628517
++RECOC2/KBLDC_ODG/ONLINELOG/group_217.292.1179628519
++RECOC2/KBLDC_ODG/ONLINELOG/group_218.313.1179628523
++RECOC2/KBLDC_ODG/ONLINELOG/group_219.319.1179628525
++DATAC2/KBLDC_ODG/ONLINELOG/group_11.411.1179628529
++DATAC2/KBLDC_ODG/ONLINELOG/group_12.501.1179628531
++DATAC2/KBLDC_ODG/ONLINELOG/group_13.397.1179628535
++DATAC2/KBLDC_ODG/ONLINELOG/group_14.409.1179628539
+
+MEMBER
+--------------------------------------------------------------------------------
++DATAC2/KBLDC_ODG/ONLINELOG/group_15.410.1179628541
++DATAC2/KBLDC_ODG/ONLINELOG/group_16.718.1179628545
++DATAC2/KBLDC_ODG/ONLINELOG/group_17.2925.1179628547
++DATAC2/KBLDC_ODG/ONLINELOG/group_18.2239.1179628551
++DATAC2/KBLDC_ODG/ONLINELOG/group_21.3235.1179628555
++DATAC2/KBLDC_ODG/ONLINELOG/group_22.278.1179628557
++DATAC2/KBLDC_ODG/ONLINELOG/group_23.2318.1179628561
++DATAC2/KBLDC_ODG/ONLINELOG/group_24.1419.1179628563
++DATAC2/KBLDC_ODG/ONLINELOG/group_25.3594.1179628567
++DATAC2/KBLDC_ODG/ONLINELOG/group_26.2112.1179628569
++DATAC2/KBLDC_ODG/ONLINELOG/group_27.3242.1179628573
+
+MEMBER
+--------------------------------------------------------------------------------
++DATAC2/KBLDC_ODG/ONLINELOG/group_28.4329.1179628577
+
+34 rows selected.
+
+SQL> set pages 999 lines 198
+SQL> /
+
+MEMBER
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++RECOC2/KBLDC_ODG/ONLINELOG/group_111.271.1179628471
++RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473
++RECOC2/KBLDC_ODG/ONLINELOG/group_113.277.1179628477
++RECOC2/KBLDC_ODG/ONLINELOG/group_114.318.1179628481
++RECOC2/KBLDC_ODG/ONLINELOG/group_115.291.1179628483
++RECOC2/KBLDC_ODG/ONLINELOG/group_116.303.1179628487
++RECOC2/KBLDC_ODG/ONLINELOG/group_117.310.1179628491
++RECOC2/KBLDC_ODG/ONLINELOG/group_118.296.1179628493
++RECOC2/KBLDC_ODG/ONLINELOG/group_119.283.1179628497
++RECOC2/KBLDC_ODG/ONLINELOG/group_211.314.1179628499
++RECOC2/KBLDC_ODG/ONLINELOG/group_212.304.1179628503
++RECOC2/KBLDC_ODG/ONLINELOG/group_213.300.1179628507
++RECOC2/KBLDC_ODG/ONLINELOG/group_214.293.1179628509
++RECOC2/KBLDC_ODG/ONLINELOG/group_215.321.1179628513
++RECOC2/KBLDC_ODG/ONLINELOG/group_216.305.1179628517
++RECOC2/KBLDC_ODG/ONLINELOG/group_217.292.1179628519
++RECOC2/KBLDC_ODG/ONLINELOG/group_218.313.1179628523
++RECOC2/KBLDC_ODG/ONLINELOG/group_219.319.1179628525
++DATAC2/KBLDC_ODG/ONLINELOG/group_11.411.1179628529
++DATAC2/KBLDC_ODG/ONLINELOG/group_12.501.1179628531
++DATAC2/KBLDC_ODG/ONLINELOG/group_13.397.1179628535
++DATAC2/KBLDC_ODG/ONLINELOG/group_14.409.1179628539
++DATAC2/KBLDC_ODG/ONLINELOG/group_15.410.1179628541
++DATAC2/KBLDC_ODG/ONLINELOG/group_16.718.1179628545
++DATAC2/KBLDC_ODG/ONLINELOG/group_17.2925.1179628547
++DATAC2/KBLDC_ODG/ONLINELOG/group_18.2239.1179628551
++DATAC2/KBLDC_ODG/ONLINELOG/group_21.3235.1179628555
++DATAC2/KBLDC_ODG/ONLINELOG/group_22.278.1179628557
++DATAC2/KBLDC_ODG/ONLINELOG/group_23.2318.1179628561
++DATAC2/KBLDC_ODG/ONLINELOG/group_24.1419.1179628563
++DATAC2/KBLDC_ODG/ONLINELOG/group_25.3594.1179628567
++DATAC2/KBLDC_ODG/ONLINELOG/group_26.2112.1179628569
++DATAC2/KBLDC_ODG/ONLINELOG/group_27.3242.1179628573
++DATAC2/KBLDC_ODG/ONLINELOG/group_28.4329.1179628577
+
+34 rows selected.
+
+SQL>
+SQL> alter session set nls_date_format='YYYY/MM/DD HH24:MI:SS';
+alter session set nls_timestamp_format='YYYY/MM/DD HH24:MI:SS';
+Session altered.
+
+SQL>
+
+Session altered.
+
+SQL>
+SQL>
+SQL> select distinct checkpoint_time from v$datafile_header;
+
+CHECKPOINT_TIME
+-------------------
+2024/10/03 00:19:17
+
+SQL>
+SQL>
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_111.271.1179628471' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_111.271';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262';
+alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262'
+*
+ERROR at line 1:
+ORA-01511: error in renaming log/data files
+ORA-00261: log 112 of thread 1 is being archived or modified
+ORA-00312: online log 112 thread 1: '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473'
+
+
+SQL> set lines 150 pages 999
+col HOST_NAME for a22
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIME from v$instance A, V$DATABASE B;SQL> SQL> SQL>
+
+INSTANCE_NAME    DB_NAME   HOST_NAME              OPEN_MODE            LOG_MODE     DATABASE_ROLE    VERSION           STARTUP_TIME
+---------------- --------- ---------------------- -------------------- ------------ ---------------- ----------------- -------------------------
+kbldc1           KBLDC     drexasitcbs01          MOUNTED              ARCHIVELOG   PRIMARY          19.0.0.0.0        05-nov-2024 10:59:42
+
+SQL> shut immediate;
+ORA-01109: database not open
+
+
+Database dismounted.
+ORACLE instance shut down.
+SQL> exit
+Disconnected from Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ . kbldc.env
+-bash: kbldc.env: No such file or directory
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 6 15:22:01 2024
+Version 19.23.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL>
+SQL>
+SQL> startup mount;
+ORA-01078: failure in processing system parameters
+LRM-00109: could not open parameter file '/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs/initkbldc1.ora'
+SQL> exit
+Disconnected
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ df -h
+Filesystem                                                Size  Used Avail Use% Mounted on
+devtmpfs                                                   49G     0   49G   0% /dev
+tmpfs                                                      98G  721M   98G   1% /dev/shm
+tmpfs                                                      49G  8.7M   49G   1% /run
+tmpfs                                                      49G     0   49G   0% /sys/fs/cgroup
+/dev/mapper/VGExaDb-LVDbSys1                               30G  9.2G   21G  31% /
+/dev/mapper/VGExaDb-LVDbKdump                              20G  175M   20G   1% /crashfiles
+/dev/sda1                                                 412M  161M  252M  39% /boot
+/dev/mapper/VGExaDb-LVDbTmp                               8.0G  252M  7.7G   4% /tmp
+/dev/mapper/VGExaDb-LVDbVar1                               10G  2.8G  7.2G  29% /var
+/dev/mapper/VGExaDbDisk.u01.20.img-LVDBDisk                50G  5.7G   45G  12% /u01
+/dev/mapper/VGExaDbDisk.grid19.0.0.0.240416.img-LVDBDisk   50G   12G   39G  24% /u01/app/19.0.0.0/grid
+/dev/mapper/VGExaDbDisk.u02_extra.img-LVDBDisk             96G   63G   29G  69% /u02
+/dev/mapper/VGExaDb-LVDbVarLog                             30G  3.5G   27G  12% /var/log
+/dev/mapper/VGExaDb-LVDbVarLogAudit                        10G  231M  9.7G   3% /var/log/audit
+/dev/mapper/VGExaDb-LVDbHome                               10G  1.9G  8.2G  19% /home
+vspstats                                                  5.0M   24K  5.0M   1% /vspstats
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/2008
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/985
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/2000
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/1001
+172.20.104.5:/acfs01                                      1.1T  305G  721G  30% /acfs_cbsprd
+172.20.114.175:/export/DR_EXACC_SYSLOGS                   250G   47G  204G  19% /os_log
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/2005
+/dev/asm/acfsvol01-397                                    100G   23G   78G  23% /acfs01
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/1000
+172.20.121.26:/export/NFS_FILESHARE                       7.0T  446G  6.6T   7% /nfs_bkp
+172.20.110.150:/export/DR_TMP_NFS                          15T   14T  1.4T  91% /nfs_tmp
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ ls -lrth
+total 695K
+-rwxrwxrwx  1 oracle oinstall  490 Nov  4 23:21 restoreRMAN_kbldc_restore.ksh
+-rw-r--r--+ 1 oracle oinstall  76K Nov  4 23:37 KBLDC_rman_restore.log_safe
+-rwxrwxrwx  1 oracle oinstall  12K Nov  5 00:14 RMAN_KBLDC_datafile_restore.cmd
+-rw-r--r--+ 1 oracle oinstall  76K Nov  5 00:59 KBLDC_rman_restore.log_bkp
+-rw-------+ 1 oracle oinstall 3.2K Nov  5 11:00 nohup.out
+-rw-r--r--+ 1 oracle oinstall 502K Nov  6 01:09 KBLDC_rman_restore.log
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ cd ..
+[oracle@drexasitcbs01 RMAN]$ ls -lrth
+total 105K
+-rwxrwxr-x  1 oracle oinstall 400 Oct  1 10:45 CBS_RMAN.sh
+-rwxrwxr-x  1 oracle oinstall 971 Oct  2 13:47 RMAN_CBS_level_0.rcv
+-rw-------+ 1 oracle oinstall 428 Oct  2 14:08 nohup.out
+drwxr-xr-x+ 2 oracle oinstall  75 Oct  3 00:19 DATAFILES
+drwxr-xr-x+ 2 oracle oinstall  30 Oct  3 00:19 ARCHIVELOGS
+drwxr-xr-x+ 2 oracle oinstall   4 Oct  3 11:43 LOGFILES
+drwxr-xr-x+ 6 oracle oinstall   9 Oct  4 21:06 CSIS
+drwxr-xr-x+ 2 oracle oinstall   5 Nov  4 22:45 CONTROLFILES
+drwxr-xr-x+ 2 oracle oinstall   8 Nov  5 16:49 KBLDC_RESTORE
+[oracle@drexasitcbs01 RMAN]$ cd KBLDC_RESTORE
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ ls -lrth
+total 695K
+-rwxrwxrwx  1 oracle oinstall  490 Nov  4 23:21 restoreRMAN_kbldc_restore.ksh
+-rw-r--r--+ 1 oracle oinstall  76K Nov  4 23:37 KBLDC_rman_restore.log_safe
+-rwxrwxrwx  1 oracle oinstall  12K Nov  5 00:14 RMAN_KBLDC_datafile_restore.cmd
+-rw-r--r--+ 1 oracle oinstall  76K Nov  5 00:59 KBLDC_rman_restore.log_bkp
+-rw-------+ 1 oracle oinstall 3.2K Nov  5 11:00 nohup.out
+-rw-r--r--+ 1 oracle oinstall 502K Nov  6 01:09 KBLDC_rman_restore.log
+[oracle@drexasitcbs01 KBLDC_RESTORE]$ cd ../..
+[oracle@drexasitcbs01 nfs_bkp]$ ls -lrth
+total 11G
+drwxr-xr-x+ 2 oracle oinstall    3 Oct  3 11:06 dbfilebkp
+drwxr-xr-x+ 6 oracle oinstall   10 Oct 28 20:43 RMAN_WASDC
+-rw-r--r--+ 1 oracle asmadmin 3.2K Oct 29 15:54 initwasdc.ora
+-r--r-----+ 1 grid   oinstall 1.2M Oct 29 18:08 thread_2_seq_420.2594.1183583369
+-r--r-----+ 1 grid   oinstall 181M Oct 29 18:09 thread_2_seq_421.2266.1183631515
+-r--r-----+ 1 grid   oinstall 1.1M Oct 29 18:09 thread_2_seq_422.2671.1183633523
+-r--r-----+ 1 grid   oinstall 6.7M Oct 29 18:09 thread_2_seq_423.2656.1183635403
+-r--r-----+ 1 grid   oinstall  78M Oct 29 18:23 thread_1_seq_1246.325.1183583369
+-r--r-----+ 1 grid   oinstall 3.3G Oct 29 18:25 thread_1_seq_1247.2577.1183629725
+-r--r-----+ 1 grid   oinstall 3.3G Oct 29 18:26 thread_1_seq_1248.2514.1183630783
+-r--r-----+ 1 grid   oinstall 3.3G Oct 29 18:27 thread_1_seq_1249.2685.1183631515
+drwxr-xr-x+ 2 oracle oinstall   53 Oct 30 13:00 Archbackup
+drwxr-xr-x+ 8 oracle root       11 Nov  4 23:18 RMAN
+[oracle@drexasitcbs01 nfs_bkp]$ cd ..
+[oracle@drexasitcbs01 restore]$ ls -lrth
+total 34K
+drwxrwxrwx  6 oracle oinstall   15 Oct 29 18:27 nfs_bkp
+-rw-r--r--+ 1 oracle oinstall 2.3K Nov  5 10:26 initkbldc.ora_bkp_05112024
+-rw-r--r--+ 1 oracle oinstall 2.3K Nov  5 10:36 initkbldc.ora
+[oracle@drexasitcbs01 restore]$ pwd
+/nfs_tmp/restore
+[oracle@drexasitcbs01 restore]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 6 15:22:56 2024
+Version 19.23.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+startConnected to an idle instance.
+
+
+SQL>
+SQL> startup nomount pfile='/nfs_tmp/restore/initkbldc.ora';
+ORACLE instance started.
+
+Total System Global Area 7953072552 bytes
+Fixed Size                  8958376 bytes
+Variable Size            1275068416 bytes
+Database Buffers         6392119296 bytes
+Redo Buffers              276926464 bytes
+SQL> alter database mount;
+
+Database altered.
+
+SQL>
+SQL> select member from v$logfile;
+
+MEMBER
+--------------------------------------------------------------------------------
++RECOC3/KBLDC_SIT3/ONLINELOG/group_111.271
++RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473
++RECOC2/KBLDC_ODG/ONLINELOG/group_113.277.1179628477
++RECOC2/KBLDC_ODG/ONLINELOG/group_114.318.1179628481
++RECOC2/KBLDC_ODG/ONLINELOG/group_115.291.1179628483
++RECOC2/KBLDC_ODG/ONLINELOG/group_116.303.1179628487
++RECOC2/KBLDC_ODG/ONLINELOG/group_117.310.1179628491
++RECOC2/KBLDC_ODG/ONLINELOG/group_118.296.1179628493
++RECOC2/KBLDC_ODG/ONLINELOG/group_119.283.1179628497
++RECOC2/KBLDC_ODG/ONLINELOG/group_211.314.1179628499
++RECOC2/KBLDC_ODG/ONLINELOG/group_212.304.1179628503
+
+MEMBER
+--------------------------------------------------------------------------------
++RECOC2/KBLDC_ODG/ONLINELOG/group_213.300.1179628507
++RECOC2/KBLDC_ODG/ONLINELOG/group_214.293.1179628509
++RECOC2/KBLDC_ODG/ONLINELOG/group_215.321.1179628513
++RECOC2/KBLDC_ODG/ONLINELOG/group_216.305.1179628517
++RECOC2/KBLDC_ODG/ONLINELOG/group_217.292.1179628519
++RECOC2/KBLDC_ODG/ONLINELOG/group_218.313.1179628523
++RECOC2/KBLDC_ODG/ONLINELOG/group_219.319.1179628525
++DATAC2/KBLDC_ODG/ONLINELOG/group_11.411.1179628529
++DATAC2/KBLDC_ODG/ONLINELOG/group_12.501.1179628531
++DATAC2/KBLDC_ODG/ONLINELOG/group_13.397.1179628535
++DATAC2/KBLDC_ODG/ONLINELOG/group_14.409.1179628539
+
+MEMBER
+--------------------------------------------------------------------------------
++DATAC2/KBLDC_ODG/ONLINELOG/group_15.410.1179628541
++DATAC2/KBLDC_ODG/ONLINELOG/group_16.718.1179628545
++DATAC2/KBLDC_ODG/ONLINELOG/group_17.2925.1179628547
++DATAC2/KBLDC_ODG/ONLINELOG/group_18.2239.1179628551
++DATAC2/KBLDC_ODG/ONLINELOG/group_21.3235.1179628555
++DATAC2/KBLDC_ODG/ONLINELOG/group_22.278.1179628557
++DATAC2/KBLDC_ODG/ONLINELOG/group_23.2318.1179628561
++DATAC2/KBLDC_ODG/ONLINELOG/group_24.1419.1179628563
++DATAC2/KBLDC_ODG/ONLINELOG/group_25.3594.1179628567
++DATAC2/KBLDC_ODG/ONLINELOG/group_26.2112.1179628569
++DATAC2/KBLDC_ODG/ONLINELOG/group_27.3242.1179628573
+
+MEMBER
+--------------------------------------------------------------------------------
++DATAC2/KBLDC_ODG/ONLINELOG/group_28.4329.1179628577
+
+34 rows selected.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262';
+alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262'
+*
+ERROR at line 1:
+ORA-01511: error in renaming log/data files
+ORA-00261: log 112 of thread 1 is being archived or modified
+ORA-00312: online log 112 thread 1:
+'+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473'
+
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_113.277.1179628477' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_113.277';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_114.318.1179628481' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_114.318';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_115.291.1179628483' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_115.291';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_116.303.1179628487' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_116.303';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_117.310.1179628491' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_117.310';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_118.296.1179628493' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_118.296';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_119.283.1179628497' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_119.283';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_211.314.1179628499' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_211.314';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_212.304.1179628503' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_212.304';
+alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_212.304.1179628503' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_212.304'
+*
+ERROR at line 1:
+ORA-01511: error in renaming log/data files
+ORA-00261: log 212 of thread 2 is being archived or modified
+ORA-00312: online log 212 thread 2:
+'+RECOC2/KBLDC_ODG/ONLINELOG/group_212.304.1179628503'
+
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_213.300.1179628507' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_213.300';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_214.293.1179628509' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_214.293';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_215.321.1179628513' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_215.321';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_216.305.1179628517' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_216.305';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_217.292.1179628519' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_217.292';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_218.313.1179628523' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_218.313';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_219.319.1179628525' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_219.319';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_11.411.1179628529' to  '+DATAC3/KBLDC_SIT3/ONLINELOG/group_11.411';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_12.501.1179628531' to  '+DATAC3/KBLDC_SIT3/ONLINELOG/group_12.501';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_13.397.1179628535' to  '+DATAC3/KBLDC_SIT3/ONLINELOG/group_13.397';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_14.409.1179628539' to  '+DATAC3/KBLDC_SIT3/ONLINELOG/group_14.409';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_15.410.1179628541' to  '+DATAC3/KBLDC_SIT3/ONLINELOG/group_15.410';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_16.718.1179628545' to  '+DATAC3/KBLDC_SIT3/ONLINELOG/group_16.718';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_17.2925.1179628547' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_17.2925';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_18.2239.1179628551' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_18.2239';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_21.3235.1179628555' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_21.3235';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_22.278.1179628557' to  '+DATAC3/KBLDC_SIT3/ONLINELOG/group_22.278';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_23.2318.1179628561' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_23.2318';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_24.1419.1179628563' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_24.1419';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_25.3594.1179628567' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_25.3594';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_26.2112.1179628569' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_26.2112';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_27.3242.1179628573' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_27.3242';
+
+Database altered.
+
+SQL> alter database rename file '+DATAC2/KBLDC_ODG/ONLINELOG/group_28.4329.1179628577' to '+DATAC3/KBLDC_SIT3/ONLINELOG/group_28.4329';
+
+Database altered.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262';
+alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262'
+*
+ERROR at line 1:
+ORA-01511: error in renaming log/data files
+ORA-00261: log 112 of thread 1 is being archived or modified
+ORA-00312: online log 112 thread 1:
+'+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473'
+
+
+SQL> select * from v$standy_log;
+select * from v$standy_log
+              *
+ERROR at line 1:
+ORA-01219: database or pluggable database not open: queries allowed on fixed
+tables or views only
+
+
+SQL> select * from v$standy_file;
+select * from v$standy_file
+              *
+ERROR at line 1:
+ORA-01219: database or pluggable database not open: queries allowed on fixed
+tables or views only
+
+
+SQL> select * from v$standy_log;
+select * from v$standy_log
+              *
+ERROR at line 1:
+ORA-01219: database or pluggable database not open: queries allowed on fixed
+tables or views only
+
+
+SQL> select * from v$standby_log;
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+       111 UNASSIGNED                                        1          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       112 UNASSIGNED                                        1       2356
+8589934592        512          0 YES ACTIVE        1.8166E+12 03-OCT-24
+                                  0                    0
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+
+       113 UNASSIGNED                                        1          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       114 UNASSIGNED                                        1          0
+8589934592        512          0 NO  UNASSIGNED
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+                                                       0
+
+       115 UNASSIGNED                                        1          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       116 UNASSIGNED                                        1          0
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       117 UNASSIGNED                                        1          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+       118 UNASSIGNED                                        1          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       119 UNASSIGNED                                        1          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+
+       211 UNASSIGNED                                        2          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       212 UNASSIGNED                                        2        919
+8589934592        512          0 YES ACTIVE        1.8166E+12 02-OCT-24
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+                                  0                    0
+
+       213 UNASSIGNED                                        2          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       214 UNASSIGNED                                        2          0
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       215 UNASSIGNED                                        2          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+       216 UNASSIGNED                                        2          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       217 UNASSIGNED                                        2          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+
+       218 UNASSIGNED                                        2          0
+8589934592        512          0 NO  UNASSIGNED
+                                                       0
+
+       219 UNASSIGNED                                        2          0
+8589934592        512          0 NO  UNASSIGNED
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#
+---------- ---------------------------------------- ---------- ----------
+     BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM
+---------- ---------- ---------- --- ---------- ------------- ---------
+NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME     CON_ID
+------------ --------- ------------ --------- ----------
+                                                       0
+
+
+18 rows selected.
+
+SQL> set pages 999 lines 198
+/SQL>
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#      BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME
+---------- ---------------------------------------- ---------- ---------- ---------- ---------- ---------- --- ---------- ------------- --------- ------------ --------- ------------ ---------
+    CON_ID
+----------
+       111 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       112 UNASSIGNED                                        1       2356 8589934592        512          0 YES ACTIVE        1.8166E+12 03-OCT-24                          0
+         0
+
+       113 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       114 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       115 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       116 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       117 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       118 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       119 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       211 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       212 UNASSIGNED                                        2        919 8589934592        512          0 YES ACTIVE        1.8166E+12 02-OCT-24                          0
+         0
+
+       213 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       214 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       215 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       216 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       217 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       218 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       219 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+
+18 rows selected.
+
+SQL> alter database clear logfile group 112;
+
+Database altered.
+
+SQL> select * from v$standby_log;
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#      BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME
+---------- ---------------------------------------- ---------- ---------- ---------- ---------- ---------- --- ---------- ------------- --------- ------------ --------- ------------ ---------
+    CON_ID
+----------
+       111 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       112 UNASSIGNED                                        1          0 8589934592        512          0 YES UNASSIGNED
+         0
+
+       113 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       114 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       115 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       116 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       117 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       118 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       119 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       211 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       212 UNASSIGNED                                        2        919 8589934592        512          0 YES ACTIVE        1.8166E+12 02-OCT-24                          0
+         0
+
+       213 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       214 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       215 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       216 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       217 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       218 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       219 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+
+18 rows selected.
+
+SQL> alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262';
+alter database rename file '+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473' to '+RECOC3/KBLDC_SIT3/ONLINELOG/group_112.262'
+*
+ERROR at line 1:
+ORA-01511: error in renaming log/data files
+ORA-01516: nonexistent log file, data file, or temporary file "+RECOC2/KBLDC_ODG/ONLINELOG/group_112.262.1179628473" in the current container
+
+
+SQL> alter database drop standby logfile group 112;
+
+Database altered.
+
+SQL>  select * from v$standby_log;
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#      BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME
+---------- ---------------------------------------- ---------- ---------- ---------- ---------- ---------- --- ---------- ------------- --------- ------------ --------- ------------ ---------
+    CON_ID
+----------
+       111 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       113 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       114 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       115 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       116 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       117 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       118 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       119 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       211 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       212 UNASSIGNED                                        2        919 8589934592        512          0 YES ACTIVE        1.8166E+12 02-OCT-24                          0
+         0
+
+       213 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       214 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       215 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       216 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       217 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       218 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       219 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+
+17 rows selected.
+
+SQL> alter database clear logfile group 212;
+
+Database altered.
+
+SQL> alter database drop standby logfile group 212;
+
+Database altered.
+
+SQL>
+SQL> select * from v$standby_log;
+
+    GROUP# DBID                                        THREAD#  SEQUENCE#      BYTES  BLOCKSIZE       USED ARC STATUS     FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME LAST_CHANGE# LAST_TIME
+---------- ---------------------------------------- ---------- ---------- ---------- ---------- ---------- --- ---------- ------------- --------- ------------ --------- ------------ ---------
+    CON_ID
+----------
+       111 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       113 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       114 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       115 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       116 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       117 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       118 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       119 UNASSIGNED                                        1          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       211 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       213 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       214 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       215 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       216 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       217 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       218 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+       219 UNASSIGNED                                        2          0 8589934592        512          0 NO  UNASSIGNED
+         0
+
+
+16 rows selected.
+
+SQL> select member from v$logfile;
+
+MEMBER
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++RECOC3/KBLDC_SIT3/ONLINELOG/group_111.271
++RECOC3/KBLDC_SIT3/ONLINELOG/group_113.277
++RECOC3/KBLDC_SIT3/ONLINELOG/group_114.318
++RECOC3/KBLDC_SIT3/ONLINELOG/group_115.291
++RECOC3/KBLDC_SIT3/ONLINELOG/group_116.303
++RECOC3/KBLDC_SIT3/ONLINELOG/group_117.310
++RECOC3/KBLDC_SIT3/ONLINELOG/group_118.296
++RECOC3/KBLDC_SIT3/ONLINELOG/group_119.283
++RECOC3/KBLDC_SIT3/ONLINELOG/group_211.314
++RECOC3/KBLDC_SIT3/ONLINELOG/group_213.300
++RECOC3/KBLDC_SIT3/ONLINELOG/group_214.293
++RECOC3/KBLDC_SIT3/ONLINELOG/group_215.321
++RECOC3/KBLDC_SIT3/ONLINELOG/group_216.305
++RECOC3/KBLDC_SIT3/ONLINELOG/group_217.292
++RECOC3/KBLDC_SIT3/ONLINELOG/group_218.313
++RECOC3/KBLDC_SIT3/ONLINELOG/group_219.319
++DATAC3/KBLDC_SIT3/ONLINELOG/group_11.411
++DATAC3/KBLDC_SIT3/ONLINELOG/group_12.501
++DATAC3/KBLDC_SIT3/ONLINELOG/group_13.397
++DATAC3/KBLDC_SIT3/ONLINELOG/group_14.409
++DATAC3/KBLDC_SIT3/ONLINELOG/group_15.410
++DATAC3/KBLDC_SIT3/ONLINELOG/group_16.718
++DATAC3/KBLDC_SIT3/ONLINELOG/group_17.2925
++DATAC3/KBLDC_SIT3/ONLINELOG/group_18.2239
++DATAC3/KBLDC_SIT3/ONLINELOG/group_21.3235
++DATAC3/KBLDC_SIT3/ONLINELOG/group_22.278
++DATAC3/KBLDC_SIT3/ONLINELOG/group_23.2318
++DATAC3/KBLDC_SIT3/ONLINELOG/group_24.1419
++DATAC3/KBLDC_SIT3/ONLINELOG/group_25.3594
++DATAC3/KBLDC_SIT3/ONLINELOG/group_26.2112
++DATAC3/KBLDC_SIT3/ONLINELOG/group_27.3242
++DATAC3/KBLDC_SIT3/ONLINELOG/group_28.4329
+
+32 rows selected.
+
+SQL> alter database open resetlogs;
+alter database open resetlogs
+*
+ERROR at line 1:
+ORA-19751: could not create the change tracking file
+ORA-19750: change tracking file: '+DATAC2/change_tracking.dbf'
+ORA-17502: ksfdcre:4 Failed to create file +DATAC2/change_tracking.dbf
+ORA-15001: diskgroup "DATAC2" does not exist or is not mounted
+ORA-15018: diskgroup cannot be created
+ORA-15001: diskgroup "DATAC2" does not exist or is not mounted
+ORA-17503: ksfdopn:2 Failed to open file +DATAC2/change_tracking.dbf
+ORA-15001: diskgroup "DATAC2" does not exist or is not mounted
+ORA-15018: diskgroup cannot be created
+ORA-15001: diskgroup "DATAC2" does not exist or is not mounted
+
+
+SQL> alter DATABASE DISABLE BLOCK CHANGE TRACKING;
+
+Database altered.
+
+SQL> set lines 150 pages 999
+col HOST_NAME for a22
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIME from v$instance A, V$DATABASE B;SQL> SQL> SQL>
+
+INSTANCE_NAME    DB_NAME   HOST_NAME              OPEN_MODE            LOG_MODE     DATABASE_ROLE    VERSION           STARTUP_TIME
+---------------- --------- ---------------------- -------------------- ------------ ---------------- ----------------- -------------------------
+kbldc1           KBLDC     drexasitcbs01          MOUNTED              ARCHIVELOG   PRIMARY          19.0.0.0.0        06-nov-2024 15:23:14
+
+SQL> alter database open;
+
+Database altered.
+
+SQL> set lines 150 pages 999
+col HOST_NAME for a22
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIME from v$instance A, V$DATABASE B;SQL> SQL> SQL>
+
+INSTANCE_NAME    DB_NAME   HOST_NAME              OPEN_MODE            LOG_MODE     DATABASE_ROLE    VERSION           STARTUP_TIME
+---------------- --------- ---------------------- -------------------- ------------ ---------------- ----------------- -------------------------
+kbldc1           KBLDC     drexasitcbs01          READ WRITE           ARCHIVELOG   PRIMARY          19.0.0.0.0        06-nov-2024 15:23:14
+
+SQL>
+SQL>
+SQL> exit
+Disconnected from Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+[oracle@drexasitcbs01 restore]$

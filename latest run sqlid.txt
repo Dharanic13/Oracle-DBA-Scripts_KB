@@ -1,0 +1,11 @@
+set verify off
+compute sum of executions on report
+break on report
+col first_load_time for a30
+col last_load_time for a30
+
+select inst_id,sql_id,child_number,plan_hash_value, executions,buffer_gets,round(buffer_gets/decode(executions,0,1,executions)) gets_exec,disk_reads,
+(elapsed_time/decode(executions,0,1,executions))/1000000 as et, rows_processed/decode(executions,0,1,executions) rows_proc,first_load_time,last_load_time from gv$sql where sql_id='&sql_id'
+/
+
+

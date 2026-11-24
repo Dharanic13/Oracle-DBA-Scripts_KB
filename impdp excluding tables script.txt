@@ -1,0 +1,1 @@
+impdp dumpfile=SEEDBSCHEMAS_07012025.dmp logfile=SEEDBSCHEMAS_07012025_imp.log directory=EXP_SEEDB parallel=8 exclude=statistics status=120 remap_tablespace=%:SEEDB_TBLSPC table_exists_action=replace EXCLUDE=tablespace:\"IN \(\'SYSTEM\',\'SYSAUX\'\)\"

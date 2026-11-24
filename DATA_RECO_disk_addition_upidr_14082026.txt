@@ -1,0 +1,1134 @@
+[grid@drupidbprd1 ~]$ asmcmd lsdg
+State    Type    Rebal  Sector  Logical_Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+MOUNTED  EXTERN  N         512             512   4096  4194304  12582888  1356312                0         1356312              0             N  DATA/
+MOUNTED  EXTERN  N         512             512   4096  4194304   1023992   446616                0          446616              0             N  RECO/
+MOUNTED  EXTERN  N         512             512   4096  4194304    204792   152320                0          152320              0             N  REDO1/
+MOUNTED  EXTERN  N         512             512   4096  4194304    204792   152320                0          152320              0             N  REDO2/
+[grid@drupidbprd1 ~]$
+[grid@drupidbprd1 ~]$ lsblk
+NAME                                MAJ:MIN  RM  SIZE RO TYPE MOUNTPOINTS
+xvda                                202:0     0  200G  0 disk
+├─xvda1                             202:1     0    1G  0 part /boot
+└─xvda2                             202:2     0  199G  0 part
+  ├─ol-root                         252:0     0   50G  0 lvm  /
+  ├─ol-swap                         252:1     0   24G  0 lvm  [SWAP]
+  ├─ol-var                          252:6     0   50G  0 lvm  /opt/sentinelone/rpm_mount
+  │                                                           /var
+  ├─ol-home                         252:7     0   30G  0 lvm  /home
+  └─ol-tmp                          252:8     0   15G  0 lvm  /tmp
+xvdb                                202:16    0  200G  0 disk
+└─xvdb1                             202:17    0  200G  0 part
+  └─AUDITDATA_VGSSD-AUDITDATA_LVSSD 252:3     0  200G  0 lvm  /AUDITDATA
+xvdc                                202:32    0  200G  0 disk
+└─xvdc1                             202:33    0  200G  0 part
+  └─ARCHIVE_VGSSD-ARCHIVE_LVSSD     252:2     0  200G  0 lvm  /archive
+xvdd                                202:48    0  200G  0 disk
+└─xvdd1                             202:49    0  200G  0 part
+  └─U01_VGSSD-U01_LVSSD             252:4     0  200G  0 lvm  /u01
+xvde                                202:64    0  200G  0 disk
+└─xvde1                             202:65    0  200G  0 part
+  └─U02_VGSSD-U02_LVSSD             252:5     0  200G  0 lvm  /u02
+xvdf                                202:80    0  500G  0 disk
+└─xvdf1                             202:81    0  500G  0 part
+xvdg                                202:96    0  500G  0 disk
+└─xvdg1                             202:97    0  500G  0 part
+xvdh                                202:112   0  100G  0 disk
+└─xvdh1                             202:113   0  100G  0 part
+xvdi                                202:128   0  100G  0 disk
+└─xvdi1                             202:129   0  100G  0 part
+xvdj                                202:144   0  100G  0 disk
+└─xvdj1                             202:145   0  100G  0 part
+xvdk                                202:160   0  100G  0 disk
+└─xvdk1                             202:161   0  100G  0 part
+xvdl                                202:176   0    2T  0 disk
+└─xvdl1                             202:177   0    2T  0 part
+xvdm                                202:192   0    2T  0 disk
+└─xvdm1                             202:193   0    2T  0 part
+xvdn                                202:208   0    2T  0 disk
+└─xvdn1                             202:209   0    2T  0 part
+xvdo                                202:224   0    2T  0 disk
+└─xvdo1                             202:225   0    2T  0 part
+xvdp                                202:240   0    2T  0 disk
+└─xvdp1                             202:241   0    2T  0 part
+ofsctl                              249:0     0    0B  0 disk
+asm/.asm_ctl_spec                   250:0     0    0B  0 disk
+asm/.asm_ctl_vdbg                   250:1     0    0B  0 disk
+asm/.asm_ctl_vmb                    250:2     0    0B  0 disk
+asm/.asm_ctl_vbg0                   250:10    0    0B  0 disk
+asm/.asm_ctl_vbg1                   250:11    0    0B  0 disk
+asm/.asm_ctl_vbg2                   250:12    0    0B  0 disk
+asm/.asm_ctl_vbg3                   250:13    0    0B  0 disk
+asm/.asm_ctl_vbg4                   250:14    0    0B  0 disk
+asm/.asm_ctl_vbg5                   250:15    0    0B  0 disk
+asm/.asm_ctl_vbg6                   250:16    0    0B  0 disk
+asm/.asm_ctl_vbg7                   250:17    0    0B  0 disk
+asm/.asm_ctl_vbg8                   250:18    0    0B  0 disk
+asm/.asm_ctl_vio0                   250:20    0    0B  0 disk
+asm/.asm_ctl_vio1                   250:21    0    0B  0 disk
+asm/.asm_ctl_vio2                   250:22    0    0B  0 disk
+asm/.asm_ctl_vio3                   250:23    0    0B  0 disk
+asm/.asm_ctl_vio4                   250:24    0    0B  0 disk
+asm/.asm_ctl_vio5                   250:25    0    0B  0 disk
+asm/.asm_ctl_vio6                   250:26    0    0B  0 disk
+asm/.asm_ctl_vio7                   250:27    0    0B  0 disk
+asm/.asm_ctl_vio8                   250:28    0    0B  0 disk
+asm/.asm_ctl_vio9                   250:29    0    0B  0 disk
+asm/.asm_ctl_vio10                  250:30    0    0B  0 disk
+asm/.asm_ctl_vio11                  250:31    0    0B  0 disk
+asm/.asm_ctl_vio12                  250:32    0    0B  0 disk
+asm/.asm_ctl_vio13                  250:33    0    0B  0 disk
+asm/.asm_ctl_vio14                  250:34    0    0B  0 disk
+asm/.asm_ctl_vio15                  250:35    0    0B  0 disk
+asm/.asm_ctl_vio16                  250:36    0    0B  0 disk
+asm/.asm_ctl_vio17                  250:37    0    0B  0 disk
+asm/.asm_ctl_vio18                  250:38    0    0B  0 disk
+asm/.asm_ctl_vio19                  250:39    0    0B  0 disk
+asm/.asm_ctl_vio20                  250:40    0    0B  0 disk
+asm/.asm_ctl_vio21                  250:41    0    0B  0 disk
+asm/.asm_ctl_vio22                  250:42    0    0B  0 disk
+asm/.asm_ctl_vio23                  250:43    0    0B  0 disk
+asm/.asm_ctl_vio24                  250:44    0    0B  0 disk
+asm/.asm_ctl_vio25                  250:45    0    0B  0 disk
+asm/.asm_ctl_vio26                  250:46    0    0B  0 disk
+asm/.asm_ctl_vio27                  250:47    0    0B  0 disk
+asm/.asm_ctl_vio28                  250:48    0    0B  0 disk
+asm/.asm_ctl_vio29                  250:49    0    0B  0 disk
+asm/.asm_ctl_vio30                  250:50    0    0B  0 disk
+asm/.asm_ctl_vio31                  250:51    0    0B  0 disk
+oksctl                              251:0     0    0B  0 disk
+xvdq                                202:4096  0    2T  0 disk
+└─xvdq1                             202:4097  0    2T  0 part
+xvdr                                202:4352  0    2T  0 disk
+└─xvdr1                             202:4353  0    2T  0 part
+xvds                                202:4608  0  500G  0 disk
+└─xvds1                             202:4609  0  500G  0 part
+[grid@drupidbprd1 ~]$
+[grid@drupidbprd1 ~]$ sqlplus / as sysasm
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Fri Aug 14 14:46:08 2026
+Version 19.31.0.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.31.0.0.0
+
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.31.0.0.0
+[grid@drupidbprd1 ~]$ asmcmd lsdg
+State    Type    Rebal  Sector  Logical_Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+MOUNTED  EXTERN  N         512             512   4096  4194304  12582888  1356312                0         1356312              0             N  DATA/
+MOUNTED  EXTERN  N         512             512   4096  4194304   1023992   446616                0          446616              0             N  RECO/
+MOUNTED  EXTERN  N         512             512   4096  4194304    204792   152320                0          152320              0             N  REDO1/
+MOUNTED  EXTERN  N         512             512   4096  4194304    204792   152320                0          152320              0             N  REDO2/
+[grid@drupidbprd1 ~]$
+[grid@drupidbprd1 ~]$ sqlplus / as sysasm
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Fri Aug 14 14:46:16 2026
+Version 19.31.0.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.31.0.0.0
+
+SQL> set lines 300 pagesize 1500
+set time on timing on echo on feed on
+col path for a60
+
+select * from v$instance;SQL> 14:46:24 SQL> 14:46:24 SQL> 14:46:24 SQL>
+
+INSTANCE_NUMBER INSTANCE_NAME    HOST_NAME                                                        VERSION           VERSION_LEGACY    VERSION_FULL      STARTUP_T STATUS       PAR    THREAD# ARCHIVE LOG_SWITCH_WAIT LOGINS     SHU DATABASE_STATUS   INSTANCE_ROLE      ACTIVE_ST BLO     CON_ID
+--------------- ---------------- ---------------------------------------------------------------- ----------------- ----------------- ----------------- --------- ------------ --- ---------- ------- --------------- ---------- --- ----------------- ------------------ --------- --- ----------
+INSTANCE_MO EDITION FAMILY                                                                           DATABASE_TYPE
+----------- ------- -------------------------------------------------------------------------------- ---------------
+              1 +ASM             drupidbprd1                                                      19.0.0.0.0        19.0.0.0.0        19.31.0.0.0       13-AUG-26 STARTED      NO           0 STOPPED                 ALLOWED    NO  ACTIVE            UNKNOWN            NORMAL    NO           0
+REGULAR     EE                                                                                       UNKNOWN
+
+
+1 row selected.
+
+Elapsed: 00:00:00.02
+14:46:25 SQL>
+14:46:25 SQL> select name,state,total_mb/1024,free_mb/1024 from v$asm_diskgroup_stat order by name;
+
+NAME                           STATE       TOTAL_MB/1024 FREE_MB/1024
+------------------------------ ----------- ------------- ------------
+DATA                           MOUNTED        12287.9766   1324.52344
+RECO                           MOUNTED        999.992188   436.148438
+REDO1                          MOUNTED        199.992188       148.75
+REDO2                          MOUNTED        199.992188       148.75
+
+4 rows selected.
+
+Elapsed: 00:00:00.03
+14:46:59 SQL>
+14:47:02 SQL> select group_number,name,disk_number,path,header_status,state from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                           DISK_NUMBER PATH                                                         HEADER_STATU STATE
+------------ ------------------------------ ----------- ------------------------------------------------------------ ------------ --------
+           1 DATA1                                    0 ORCL:DATA1                                                   MEMBER       NORMAL
+           1 DATA2                                    1 ORCL:DATA2                                                   MEMBER       NORMAL
+           1 DATA3                                    2 ORCL:DATA3                                                   MEMBER       NORMAL
+           1 DATA4                                    3 ORCL:DATA4                                                   MEMBER       NORMAL
+           1 DATA5                                    4 ORCL:DATA5                                                   MEMBER       NORMAL
+           1 DATA6                                    5 ORCL:DATA6                                                   MEMBER       NORMAL
+           2 RECO1                                    0 ORCL:RECO1                                                   MEMBER       NORMAL
+           2 RECO2                                    1 ORCL:RECO2                                                   MEMBER       NORMAL
+           3 REDO11                                   0 ORCL:REDO11                                                  MEMBER       NORMAL
+           3 REDO12                                   1 ORCL:REDO12                                                  MEMBER       NORMAL
+           4 REDO21                                   0 ORCL:REDO21                                                  MEMBER       NORMAL
+           4 REDO22                                   1 ORCL:REDO22                                                  MEMBER       NORMAL
+           0                                          1 ORCL:RECO3                                                   PROVISIONED  NORMAL
+           0                                          0 ORCL:DATA7                                                   PROVISIONED  NORMAL
+
+14 rows selected.
+
+Elapsed: 00:00:00.14
+14:47:07 SQL> desc v$asm_disk
+ Name                                                                                                                                                                         Null?     Type
+ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------- --------------------------------------------------------------------------------------------------------------------
+ GROUP_NUMBER                                                                                                                                                          NUMBER
+ DISK_NUMBER                                                                                                                                                           NUMBER
+ COMPOUND_INDEX                                                                                                                                                        NUMBER
+ INCARNATION                                                                                                                                                           NUMBER
+ MOUNT_STATUS                                                                                                                                                          VARCHAR2(7)
+ HEADER_STATUS                                                                                                                                                         VARCHAR2(12)
+ MODE_STATUS                                                                                                                                                           VARCHAR2(7)
+ STATE                                                                                                                                                                 VARCHAR2(8)
+ REDUNDANCY                                                                                                                                                            VARCHAR2(7)
+ LIBRARY                                                                                                                                                               VARCHAR2(64)
+ OS_MB                                                                                                                                                                 NUMBER
+ TOTAL_MB                                                                                                                                                              NUMBER
+ FREE_MB                                                                                                                                                               NUMBER
+ HOT_USED_MB                                                                                                                                                           NUMBER
+ COLD_USED_MB                                                                                                                                                          NUMBER
+ NAME                                                                                                                                                                  VARCHAR2(30)
+ FAILGROUP                                                                                                                                                             VARCHAR2(30)
+ LABEL                                                                                                                                                                 VARCHAR2(31)
+ PATH                                                                                                                                                                  VARCHAR2(256)
+ UDID                                                                                                                                                                  VARCHAR2(64)
+ PRODUCT                                                                                                                                                               VARCHAR2(32)
+ CREATE_DATE                                                                                                                                                           DATE
+ MOUNT_DATE                                                                                                                                                            DATE
+ REPAIR_TIMER                                                                                                                                                          NUMBER
+ READS                                                                                                                                                                 NUMBER
+ WRITES                                                                                                                                                                NUMBER
+ READ_ERRS                                                                                                                                                             NUMBER
+ WRITE_ERRS                                                                                                                                                            NUMBER
+ READ_TIMEOUT                                                                                                                                                          NUMBER
+ WRITE_TIMEOUT                                                                                                                                                         NUMBER
+ READ_TIME                                                                                                                                                             NUMBER
+ WRITE_TIME                                                                                                                                                            NUMBER
+ BYTES_READ                                                                                                                                                            NUMBER
+ BYTES_WRITTEN                                                                                                                                                         NUMBER
+ PREFERRED_READ                                                                                                                                                        VARCHAR2(1)
+ HASH_VALUE                                                                                                                                                            NUMBER
+ HOT_READS                                                                                                                                                             NUMBER
+ HOT_WRITES                                                                                                                                                            NUMBER
+ HOT_BYTES_READ                                                                                                                                                        NUMBER
+ HOT_BYTES_WRITTEN                                                                                                                                                     NUMBER
+ COLD_READS                                                                                                                                                            NUMBER
+ COLD_WRITES                                                                                                                                                           NUMBER
+ COLD_BYTES_READ                                                                                                                                                       NUMBER
+ COLD_BYTES_WRITTEN                                                                                                                                                    NUMBER
+ VOTING_FILE                                                                                                                                                           VARCHAR2(1)
+ SECTOR_SIZE                                                                                                                                                           NUMBER
+ LOGICAL_SECTOR_SIZE                                                                                                                                                   NUMBER
+ FAILGROUP_TYPE                                                                                                                                                        VARCHAR2(7)
+ CON_ID                                                                                                                                                                NUMBER
+ THIN_PROVISION_CAPABLE                                                                                                                                                VARCHAR2(1)
+ DATA_INTEGRITY_CAPABLE                                                                                                                                                VARCHAR2(1)
+ SITE_NAME                                                                                                                                                             VARCHAR2(30)
+ SITE_GUID                                                                                                                                                             VARCHAR2(33)
+ FAILGROUP_LABEL                                                                                                                                                       VARCHAR2(30)
+ SITE_LABEL                                                                                                                                                            VARCHAR2(30)
+ SITE_STATUS                                                                                                                                                           VARCHAR2(11)
+
+14:47:32 SQL> set lines 165 pages 9999
+14:47:39 SQL> desc v$asm_disk
+ Name                                                                                         Null?    Type
+ -------------------------------------------------------------------------------------------- -------- --------------------------------------------------------------
+ GROUP_NUMBER                                                                                          NUMBER
+ DISK_NUMBER                                                                                           NUMBER
+ COMPOUND_INDEX                                                                                        NUMBER
+ INCARNATION                                                                                           NUMBER
+ MOUNT_STATUS                                                                                          VARCHAR2(7)
+ HEADER_STATUS                                                                                         VARCHAR2(12)
+ MODE_STATUS                                                                                           VARCHAR2(7)
+ STATE                                                                                                 VARCHAR2(8)
+ REDUNDANCY                                                                                            VARCHAR2(7)
+ LIBRARY                                                                                               VARCHAR2(64)
+ OS_MB                                                                                                 NUMBER
+ TOTAL_MB                                                                                              NUMBER
+ FREE_MB                                                                                               NUMBER
+ HOT_USED_MB                                                                                           NUMBER
+ COLD_USED_MB                                                                                          NUMBER
+ NAME                                                                                                  VARCHAR2(30)
+ FAILGROUP                                                                                             VARCHAR2(30)
+ LABEL                                                                                                 VARCHAR2(31)
+ PATH                                                                                                  VARCHAR2(256)
+ UDID                                                                                                  VARCHAR2(64)
+ PRODUCT                                                                                               VARCHAR2(32)
+ CREATE_DATE                                                                                           DATE
+ MOUNT_DATE                                                                                            DATE
+ REPAIR_TIMER                                                                                          NUMBER
+ READS                                                                                                 NUMBER
+ WRITES                                                                                                NUMBER
+ READ_ERRS                                                                                             NUMBER
+ WRITE_ERRS                                                                                            NUMBER
+ READ_TIMEOUT                                                                                          NUMBER
+ WRITE_TIMEOUT                                                                                         NUMBER
+ READ_TIME                                                                                             NUMBER
+ WRITE_TIME                                                                                            NUMBER
+ BYTES_READ                                                                                            NUMBER
+ BYTES_WRITTEN                                                                                         NUMBER
+ PREFERRED_READ                                                                                        VARCHAR2(1)
+ HASH_VALUE                                                                                            NUMBER
+ HOT_READS                                                                                             NUMBER
+ HOT_WRITES                                                                                            NUMBER
+ HOT_BYTES_READ                                                                                        NUMBER
+ HOT_BYTES_WRITTEN                                                                                     NUMBER
+ COLD_READS                                                                                            NUMBER
+ COLD_WRITES                                                                                           NUMBER
+ COLD_BYTES_READ                                                                                       NUMBER
+ COLD_BYTES_WRITTEN                                                                                    NUMBER
+ VOTING_FILE                                                                                           VARCHAR2(1)
+ SECTOR_SIZE                                                                                           NUMBER
+ LOGICAL_SECTOR_SIZE                                                                                   NUMBER
+ FAILGROUP_TYPE                                                                                        VARCHAR2(7)
+ CON_ID                                                                                                NUMBER
+ THIN_PROVISION_CAPABLE                                                                                VARCHAR2(1)
+ DATA_INTEGRITY_CAPABLE                                                                                VARCHAR2(1)
+ SITE_NAME                                                                                             VARCHAR2(30)
+ SITE_GUID                                                                                             VARCHAR2(33)
+ FAILGROUP_LABEL                                                                                       VARCHAR2(30)
+ SITE_LABEL                                                                                            VARCHAR2(30)
+ SITE_STATUS                                                                                           VARCHAR2(11)
+
+14:47:43 SQL>
+14:47:44 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                           DISK_NUMBER PATH                                                         HEADER_STATU STATE         OS_MB   TOTAL_MB
+------------ ------------------------------ ----------- ------------------------------------------------------------ ------------ -------- ---------- ----------
+   FREE_MB
+----------
+           1 DATA1                                    0 ORCL:DATA1                                                   MEMBER       NORMAL      2097150    2097148
+    225992
+
+           1 DATA2                                    1 ORCL:DATA2                                                   MEMBER       NORMAL      2097150    2097148
+    226088
+
+           1 DATA3                                    2 ORCL:DATA3                                                   MEMBER       NORMAL      2097150    2097148
+    225948
+
+           1 DATA4                                    3 ORCL:DATA4                                                   MEMBER       NORMAL      2097150    2097148
+    226148
+
+           1 DATA5                                    4 ORCL:DATA5                                                   MEMBER       NORMAL      2097150    2097148
+    226116
+
+           1 DATA6                                    5 ORCL:DATA6                                                   MEMBER       NORMAL      2097150    2097148
+    226020
+
+           2 RECO1                                    0 ORCL:RECO1                                                   MEMBER       NORMAL       511999     511996
+    223276
+
+           2 RECO2                                    1 ORCL:RECO2                                                   MEMBER       NORMAL       511999     511996
+    223340
+
+           3 REDO11                                   0 ORCL:REDO11                                                  MEMBER       NORMAL       102399     102396
+     76160
+
+           3 REDO12                                   1 ORCL:REDO12                                                  MEMBER       NORMAL       102399     102396
+     76160
+
+           4 REDO21                                   0 ORCL:REDO21                                                  MEMBER       NORMAL       102399     102396
+     76156
+
+           4 REDO22                                   1 ORCL:REDO22                                                  MEMBER       NORMAL       102399     102396
+     76164
+
+           0                                          1 ORCL:RECO3                                                   PROVISIONED  NORMAL       511998          0
+         0
+
+           0                                          0 ORCL:DATA7                                                   PROVISIONED  NORMAL      2097150          0
+         0
+
+
+14 rows selected.
+
+Elapsed: 00:00:00.16
+14:48:25 SQL>
+14:48:26 SQL> col PATH for a20
+14:48:33 SQL> col NAME for a20
+14:48:41 SQL> /
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                 HEADER_STATU STATE         OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- -------------------- ------------ -------- ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1           MEMBER       NORMAL      2097150    2097148     225992
+           1 DATA2                          1 ORCL:DATA2           MEMBER       NORMAL      2097150    2097148     226088
+           1 DATA3                          2 ORCL:DATA3           MEMBER       NORMAL      2097150    2097148     225948
+           1 DATA4                          3 ORCL:DATA4           MEMBER       NORMAL      2097150    2097148     226148
+           1 DATA5                          4 ORCL:DATA5           MEMBER       NORMAL      2097150    2097148     226116
+           1 DATA6                          5 ORCL:DATA6           MEMBER       NORMAL      2097150    2097148     226020
+           2 RECO1                          0 ORCL:RECO1           MEMBER       NORMAL       511999     511996     223276
+           2 RECO2                          1 ORCL:RECO2           MEMBER       NORMAL       511999     511996     223340
+           3 REDO11                         0 ORCL:REDO11          MEMBER       NORMAL       102399     102396      76160
+           3 REDO12                         1 ORCL:REDO12          MEMBER       NORMAL       102399     102396      76160
+           4 REDO21                         0 ORCL:REDO21          MEMBER       NORMAL       102399     102396      76156
+           4 REDO22                         1 ORCL:REDO22          MEMBER       NORMAL       102399     102396      76164
+           0                                1 ORCL:RECO3           PROVISIONED  NORMAL       511998          0          0
+           0                                0 ORCL:DATA7           PROVISIONED  NORMAL      2097150          0          0
+
+14 rows selected.
+
+Elapsed: 00:00:00.07
+14:48:42 SQL>
+14:48:44 SQL>
+14:50:25 SQL> show parameter reblance
+14:50:31 SQL>
+14:50:32 SQL> show parameter power
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+asm_power_limit                      integer     1
+14:50:39 SQL>
+14:50:40 SQL> set lines 300 pagesize 1500
+set time on timing on echo on feed on
+col path for a6014:54:44 SQL> 14:54:44 SQL>
+14:54:45 SQL>
+14:54:45 SQL> select * from v$instance;
+
+INSTANCE_NUMBER INSTANCE_NAME    HOST_NAME                                                        VERSION           VERSION_LEGACY    VERSION_FULL      STARTUP_T STATUS       PAR    THREAD# ARCHIVE LOG_SWITCH_WAIT LOGINS     SHU DATABASE_STATUS   INSTANCE_ROLE      ACTIVE_ST BLO     CON_ID
+--------------- ---------------- ---------------------------------------------------------------- ----------------- ----------------- ----------------- --------- ------------ --- ---------- ------- --------------- ---------- --- ----------------- ------------------ --------- --- ----------
+INSTANCE_MO EDITION FAMILY                                                                           DATABASE_TYPE
+----------- ------- -------------------------------------------------------------------------------- ---------------
+              1 +ASM             drupidbprd1                                                      19.0.0.0.0        19.0.0.0.0        19.31.0.0.0       13-AUG-26 STARTED      NO           0 STOPPED                 ALLOWED    NO  ACTIVE            UNKNOWN            NORMAL    NO           0
+REGULAR     EE                                                                                       UNKNOWN
+
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+14:54:49 SQL> select name,state,total_mb/1024,free_mb/1024 from v$asm_diskgroup_stat order by name;
+
+NAME                 STATE       TOTAL_MB/1024 FREE_MB/1024
+-------------------- ----------- ------------- ------------
+DATA                 MOUNTED        12287.9766   1324.52344
+RECO                 MOUNTED        999.992188   433.707031
+REDO1                MOUNTED        199.992188       148.75
+REDO2                MOUNTED        199.992188       148.75
+
+4 rows selected.
+
+Elapsed: 00:00:00.06
+14:54:56 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                                                         HEADER_STATU STATE         OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------------------------------------ ------------ -------- ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                                                   MEMBER       NORMAL      2097150    2097148     225992
+           1 DATA2                          1 ORCL:DATA2                                                   MEMBER       NORMAL      2097150    2097148     226088
+           1 DATA3                          2 ORCL:DATA3                                                   MEMBER       NORMAL      2097150    2097148     225948
+           1 DATA4                          3 ORCL:DATA4                                                   MEMBER       NORMAL      2097150    2097148     226148
+           1 DATA5                          4 ORCL:DATA5                                                   MEMBER       NORMAL      2097150    2097148     226116
+           1 DATA6                          5 ORCL:DATA6                                                   MEMBER       NORMAL      2097150    2097148     226020
+           2 RECO1                          0 ORCL:RECO1                                                   MEMBER       NORMAL       511999     511996     222024
+           2 RECO2                          1 ORCL:RECO2                                                   MEMBER       NORMAL       511999     511996     222092
+           3 REDO11                         0 ORCL:REDO11                                                  MEMBER       NORMAL       102399     102396      76160
+           3 REDO12                         1 ORCL:REDO12                                                  MEMBER       NORMAL       102399     102396      76160
+           4 REDO21                         0 ORCL:REDO21                                                  MEMBER       NORMAL       102399     102396      76156
+           4 REDO22                         1 ORCL:REDO22                                                  MEMBER       NORMAL       102399     102396      76164
+           0                                1 ORCL:RECO3                                                   PROVISIONED  NORMAL       511998          0          0
+           0                                0 ORCL:DATA7                                                   PROVISIONED  NORMAL      2097150          0          0
+
+14 rows selected.
+
+Elapsed: 00:00:00.06
+14:55:01 SQL>
+14:55:02 SQL> ALTER DISKGROUP RECO ADD DISK 'ORCL:RECO3' REBALANCE POWER 4;
+
+Diskgroup altered.
+
+Elapsed: 00:00:00.48
+14:55:11 SQL>
+14:55:45 SQL> SELECT
+    GROUP_NUMBER,
+    OPERATION AS OP,
+    STATE,
+    POWER,
+    ACTUAL,
+    SOFAR,
+    EST_WORK,
+    EST_RATE,
+    EST_MINUTES
+FROM V$ASM_OPERATION;14:55:46   2  14:55:46   3  14:55:46   4  14:55:46   5  14:55:46   6  14:55:46   7  14:55:46   8  14:55:46   9  14:55:46  10  14:55:46  11
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL WAIT          4          4          0          0          0           0
+           2 REBAL RUN           4          4       2972      48375       4833          10
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+14:55:46 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL WAIT          4          4          0          0          0           0
+           2 REBAL RUN           4          4       3180      48375       4833          10
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+14:55:48 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL WAIT          4          4          0          0          0           0
+           2 REBAL RUN           4          4       3267      48375       4973          10
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+14:55:49 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL WAIT          4          4          0          0          0           0
+           2 REBAL RUN           4          4       4531      48375       4994           9
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+14:56:04 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL WAIT          4          4          0          0          0           0
+           2 REBAL RUN           4          4       8466      48375       5157           8
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+14:56:49 SQL>
+14:56:49 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4       2708      95878       5125          19
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:05:36 SQL>
+15:05:37 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4       2903      95878       5078          19
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:05:38 SQL>
+15:05:39 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4       3044      95878       5091          19
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:05:40 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4       5257      95878       5149          18
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:06:05 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4       5400      95878       5160          18
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:06:07 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4      48345      95878       4805          10
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:17:45 SQL>
+15:17:45 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4      48470      95878       4725          11
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:17:46 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4      48553      95878       4734          10
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+15:17:47 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           2 REBAL RUN           4          4      52927      95878       4743          10
+           2 REBAL DONE          4          4      48375      48375          0           0
+           2 REBAL DONE          4          4          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+15:18:43 SQL> /
+
+no rows selected
+
+Elapsed: 00:00:00.00
+15:26:18 SQL>
+15:26:19 SQL> select name,state,total_mb/1024,free_mb/1024 from v$asm_diskgroup_stat order by name;
+
+NAME                 STATE       TOTAL_MB/1024 FREE_MB/1024
+-------------------- ----------- ------------- ------------
+DATA                 MOUNTED        12287.9766   1324.52344
+RECO                 MOUNTED        1499.98828   927.019531
+REDO1                MOUNTED        199.992188       148.75
+REDO2                MOUNTED        199.992188       148.75
+
+4 rows selected.
+
+Elapsed: 00:00:00.07
+15:26:35 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                                                         HEADER_STATU STATE         OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------------------------------------ ------------ -------- ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                                                   MEMBER       NORMAL      2097150    2097148     225992
+           1 DATA2                          1 ORCL:DATA2                                                   MEMBER       NORMAL      2097150    2097148     226088
+           1 DATA3                          2 ORCL:DATA3                                                   MEMBER       NORMAL      2097150    2097148     225948
+           1 DATA4                          3 ORCL:DATA4                                                   MEMBER       NORMAL      2097150    2097148     226148
+           1 DATA5                          4 ORCL:DATA5                                                   MEMBER       NORMAL      2097150    2097148     226116
+           1 DATA6                          5 ORCL:DATA6                                                   MEMBER       NORMAL      2097150    2097148     226020
+           2 RECO1                          0 ORCL:RECO1                                                   MEMBER       NORMAL       511999     511996     316420
+           2 RECO2                          1 ORCL:RECO2                                                   MEMBER       NORMAL       511999     511996     316416
+           2 RECO3                          2 ORCL:RECO3                                                   MEMBER       NORMAL       511998     511996     316432
+           3 REDO11                         0 ORCL:REDO11                                                  MEMBER       NORMAL       102399     102396      76160
+           3 REDO12                         1 ORCL:REDO12                                                  MEMBER       NORMAL       102399     102396      76160
+           4 REDO21                         0 ORCL:REDO21                                                  MEMBER       NORMAL       102399     102396      76156
+           4 REDO22                         1 ORCL:REDO22                                                  MEMBER       NORMAL       102399     102396      76164
+           0                                0 ORCL:DATA7                                                   PROVISIONED  NORMAL      2097150          0          0
+
+14 rows selected.
+
+Elapsed: 00:00:00.06
+15:26:47 SQL> ALTER DISKGROUP DATA ADD DISK 'ORCL:DATA7' REBALANCE POWER 8;
+
+Diskgroup altered.
+
+Elapsed: 00:00:00.55
+15:27:30 SQL> SELECT
+    GROUP_NUMBER,
+    OPERATION AS OP,
+    STATE,
+    POWER,
+    ACTUAL,
+    SOFAR,
+    EST_WORK,
+    EST_RATE,
+    EST_MINUTES
+FROM V$ASM_OPERATION;15:29:32   2  15:29:32   3  15:29:32   4  15:29:32   5  15:29:32   6  15:29:32   7  15:29:32   8  15:29:32   9  15:29:32  10  15:29:32  11
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8       9042     401240       4444          89
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:29:33 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8       9162     401240       4444          89
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:29:35 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8       9282     401240       4402          90
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:29:35 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      24822     401240       3819          99
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+15:33:32 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      24822     401240       3819          99
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:33:33 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      25838     401240       4120          92
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:33:43 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      33450     401240       4358          85
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:35:20 SQL>
+15:35:21 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      38372     401240       4051          90
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:36:39 SQL>
+15:36:40 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      38372     401240       4051          90
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:36:41 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      38492     401240       3940          93
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:36:42 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      39147     401240       3926          93
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:36:52 SQL>
+15:36:53 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      39499     401240       3926          93
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:36:58 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      69654     401240       4520          74
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+15:43:27 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      69774     401240       4520          74
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:43:29 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      70014     401240       4504          74
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:43:33 SQL>
+15:43:33 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      70436     401240       4288          78
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:43:43 SQL>
+15:43:44 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      70556     401240       4288          78
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+15:43:45 SQL>
+15:43:46 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      70676     401240       4288          78
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:43:48 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      71766     401240       4284          77
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:44:01 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8      72816     401240       4298          77
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+15:44:16 SQL>
+15:44:18 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8     223879     401240       6064          30
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+16:10:31 SQL>
+16:10:32 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8     224088     401240       6064          30
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+16:10:33 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL WAIT          8          8          0          0          0           0
+           1 REBAL RUN           8          8     224321     401240       6064          30
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+16:10:35 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     240542     400942       7654          21
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+17:32:48 SQL>
+17:32:49 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     240627     400942       7615          22
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:32:49 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     240740     400942       7305          22
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:32:50 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     241071     400942       7603          22
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:32:53 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     241159     400942       7518          22
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+17:32:53 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     241219     400942       7518          22
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:32:54 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     251633     400942       7900          19
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:34:14 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     273792     400942       8026          16
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:37:14 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     273899     400942       7895          17
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:37:15 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     273970     400942       7818          17
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.01
+17:37:15 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     274056     400942       7818          17
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:37:16 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     276471     400942       7552          17
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:37:35 SQL>
+17:37:36 SQL> /
+
+GROUP_NUMBER OP    STAT      POWER     ACTUAL      SOFAR   EST_WORK   EST_RATE EST_MINUTES
+------------ ----- ---- ---------- ---------- ---------- ---------- ---------- -----------
+           1 REBAL RUN           8          8     276628     400942       7555          17
+           1 REBAL DONE          8          8     401240     401240          0           0
+           1 REBAL DONE          8          8          0          0          0           0
+
+3 rows selected.
+
+Elapsed: 00:00:00.00
+17:37:36 SQL> /
+
+no rows selected
+
+Elapsed: 00:00:00.00
+17:48:09 SQL>
+17:48:10 SQL> /
+
+no rows selected
+
+Elapsed: 00:00:00.00
+17:48:10 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                                                         HEADER_STATU STATE         OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------------------------------------ ------------ -------- ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                                                   MEMBER       NORMAL      2097150    2097148     493344
+           1 DATA2                          1 ORCL:DATA2                                                   MEMBER       NORMAL      2097150    2097148     493352
+           1 DATA3                          2 ORCL:DATA3                                                   MEMBER       NORMAL      2097150    2097148     493344
+           1 DATA4                          3 ORCL:DATA4                                                   MEMBER       NORMAL      2097150    2097148     493344
+           1 DATA5                          4 ORCL:DATA5                                                   MEMBER       NORMAL      2097150    2097148     493344
+           1 DATA6                          5 ORCL:DATA6                                                   MEMBER       NORMAL      2097150    2097148     493348
+           1 DATA7                          6 ORCL:DATA7                                                   MEMBER       NORMAL      2097150    2097148     493364
+           2 RECO1                          0 ORCL:RECO1                                                   MEMBER       NORMAL       511999     511996     304304
+           2 RECO2                          1 ORCL:RECO2                                                   MEMBER       NORMAL       511999     511996     304292
+           2 RECO3                          2 ORCL:RECO3                                                   MEMBER       NORMAL       511998     511996     304308
+           3 REDO11                         0 ORCL:REDO11                                                  MEMBER       NORMAL       102399     102396      76160
+           3 REDO12                         1 ORCL:REDO12                                                  MEMBER       NORMAL       102399     102396      76160
+           4 REDO21                         0 ORCL:REDO21                                                  MEMBER       NORMAL       102399     102396      76156
+           4 REDO22                         1 ORCL:REDO22                                                  MEMBER       NORMAL       102399     102396      76164
+
+14 rows selected.
+
+Elapsed: 00:00:00.16
+17:52:57 SQL> select name,state,total_mb/1024,free_mb/1024 from v$asm_diskgroup_stat order by name;
+
+NAME                 STATE       TOTAL_MB/1024 FREE_MB/1024
+-------------------- ----------- ------------- ------------
+DATA                 MOUNTED        14335.9727       3372.5
+RECO                 MOUNTED        1499.98828   891.507813
+REDO1                MOUNTED        199.992188       148.75
+REDO2                MOUNTED        199.992188       148.75
+
+4 rows selected.
+
+Elapsed: 00:00:00.08
+17:53:03 SQL>

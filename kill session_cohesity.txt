@@ -1,0 +1,22 @@
+SELECT SID, SERIAL#, CONTEXT, SOFAR, TOTALWORK,
+ROUND (SOFAR/TOTALWORK*100, 2) "% COMPLETE"
+FROM V$SESSION_LONGOPS
+WHERE OPNAME LIKE 'RMAN%' AND OPNAME NOT LIKE '%aggregate%'
+AND TOTALWORK! = 0 AND SOFAR <> TOTALWORK;
+ 
+alter system kill session 'SID,SERIAL#' immediate;
+
+
+       SID    SERIAL#    CONTEXT      SOFAR  TOTALWORK % COMPLETE
+---------- ---------- ---------- ---------- ---------- ----------
+      7144      47180          1          0    7562240          0
+     11684       6886          1    3127076    7821312      39.98
+     10169      21135          1    7038892    7859840      89.56
+     11207      26141          1          6    7751680          0
+
+SQL>
+
+alter system kill session '7144,47180' immediate;
+alter system kill session '11684,6886' immediate;
+alter system kill session '10169,21135' immediate;
+alter system kill session '11207,26141' immediate;

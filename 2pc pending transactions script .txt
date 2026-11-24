@@ -1,0 +1,10 @@
+column global_tran_id format a25
+column database format a22
+column global_name format a22
+SELECT * from global_name;
+SELECT LOCAL_TRAN_ID, GLOBAL_TRAN_ID,to_char(FAIL_TIME,’dd-mon-yyyy HH24:MI:SS’),STATE, MIXED FROM DBA_2PC_PENDING;
+SELECT LOCAL_TRAN_ID, IN_OUT,INTERFACE, DATABASE FROM DBA_2PC_NEIGHBORS;
+
+select 'EXECUTE DBMS_TRANSACTION.PURGE_LOST_DB_ENTRY ' ||'('|| LOCAL_TRAN_ID ||');' FROM DBA_2PC_PENDING;
+
+rollback force ‘9.32.558’;

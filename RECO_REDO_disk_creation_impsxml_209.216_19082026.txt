@@ -1,0 +1,297 @@
+18:49:54 SQL> set lines 165 pages 9999
+18:49:59 SQL>
+18:49:59 SQL> !asmcmd lsdg
+State    Type    Rebal  Sector  Logical_Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+MOUNTED  EXTERN  N         512             512   4096  4194304   4718580  4718452                0         4718452              0             N  DATA/
+
+18:50:08 SQL>
+18:50:09 SQL> set lines 300 pagesize 1500
+set time on timing on echo on feed on
+col path for a60
+18:50:20 SQL> 18:50:20 SQL> 18:50:20 SQL>
+18:50:21 SQL>
+18:50:21 SQL> select * from v$instance;
+
+INSTANCE_NUMBER INSTANCE_NAME    HOST_NAME                                                        VERSION           VERSION_LEGACY    VERSION_FULL      STARTUP_T STATUS       PAR    THREAD# ARCHIVE LOG_SWITCH_WAIT LOGINS     SHU DATABASE_STATUS   INSTANCE_ROLE      ACTIVE_ST BLO     CON_ID
+--------------- ---------------- ---------------------------------------------------------------- ----------------- ----------------- ----------------- --------- ------------ --- ---------- ------- --------------- ---------- --- ----------------- ------------------ --------- --- ----------
+INSTANCE_MO EDITION FAMILY                                                                           DATABASE_TYPE
+----------- ------- -------------------------------------------------------------------------------- ---------------
+              1 +ASM             dcimpsdbprd1                                                     19.0.0.0.0        19.0.0.0.0        19.31.0.0.0       19-AUG-26 STARTED      NO           0 STOPPED                 ALLOWED    NO  ACTIVE            UNKNOWN            NORMAL    NO           0
+REGULAR     EE                                                                                       UNKNOWN
+
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+18:50:29 SQL>
+18:50:30 SQL> select name,state,total_mb/1024,free_mb/1024 from v$asm_diskgroup_stat order by name;
+
+NAME                           STATE       TOTAL_MB/1024 FREE_MB/1024
+------------------------------ ----------- ------------- ------------
+DATA                           MOUNTED        4607.98828   4607.86328
+
+1 row selected.
+
+Elapsed: 00:00:00.05
+18:50:37 SQL>
+18:50:38 SQL> col path for a30
+18:50:47 SQL> select group_number,name,disk_number,path,header_status,state from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                           DISK_NUMBER PATH                           HEADER_STATU STATE
+------------ ------------------------------ ----------- ------------------------------ ------------ --------
+           1 DATA1                                    0 ORCL:DATA1                     MEMBER       NORMAL
+           1 DATA2                                    1 ORCL:DATA2                     MEMBER       NORMAL
+           1 DATA3                                    2 ORCL:DATA3                     MEMBER       NORMAL
+           0                                          1 ORCL:RECO                      PROVISIONED  NORMAL
+           0                                          0 ORCL:REDO1                     PROVISIONED  NORMAL
+           0                                          2 ORCL:REDO2                     PROVISIONED  NORMAL
+
+6 rows selected.
+
+Elapsed: 00:00:00.06
+18:50:48 SQL>
+18:50:49 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                           DISK_NUMBER PATH                           HEADER_STATU STATE         OS_MB   TOTAL_MB    FREE_MB
+------------ ------------------------------ ----------- ------------------------------ ------------ -------- ---------- ---------- ----------
+           1 DATA1                                    0 ORCL:DATA1                     MEMBER       NORMAL      1572863    1572860    1572820
+           1 DATA2                                    1 ORCL:DATA2                     MEMBER       NORMAL      1572863    1572860    1572812
+           1 DATA3                                    2 ORCL:DATA3                     MEMBER       NORMAL      1572863    1572860    1572820
+           0                                          1 ORCL:RECO                      PROVISIONED  NORMAL       511999          0          0
+           0                                          0 ORCL:REDO1                     PROVISIONED  NORMAL       204799          0          0
+           0                                          2 ORCL:REDO2                     PROVISIONED  NORMAL       204799          0          0
+
+6 rows selected.
+
+Elapsed: 00:00:00.09
+18:51:00 SQL>
+18:51:02 SQL> select name,state,total_mb/1024,free_mb/1024 from v$asm_diskgroup_stat order by name;
+
+NAME                           STATE       TOTAL_MB/1024 FREE_MB/1024
+------------------------------ ----------- ------------- ------------
+DATA                           MOUNTED        4607.98828   4607.86328
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+18:51:53 SQL> ALTER DISKGROUP RECO ADD DISK 'ORCL:RECO' REBALANCE POWER 8;
+ALTER DISKGROUP RECO ADD DISK 'ORCL:RECO' REBALANCE POWER 8
+*
+ERROR at line 1:
+ORA-15032: not all alterations performed
+ORA-15001: diskgroup "RECO" does not exist or is not mounted
+
+
+Elapsed: 00:00:00.00
+18:53:28 SQL>
+18:53:30 SQL>
+18:53:42 SQL> create diskgroup RECO EXTERNAL REDUNDANCY DISK 'ORCL:RECO'^C
+
+18:56:20 SQL>
+18:56:20 SQL> SET LINESIZE 150
+COL NAME FORMAT A20
+COL TYPE FORMAT A12
+COL STATE FORMAT A12
+
+SELECT
+    group_number,
+    name,
+    type,
+    state,
+    total_mb,
+    free_mb
+FROM
+    v$asm_diskgroup;18:56:56 SQL> 18:56:56 SQL> 18:56:56 SQL> 18:56:56 SQL> 18:56:56 SQL> 18:56:56   2  18:56:56   3  18:56:56   4  18:56:56   5  18:56:56   6  18:56:56   7  18:56:56   8  18:56:56   9
+
+GROUP_NUMBER NAME                 TYPE         STATE          TOTAL_MB    FREE_MB
+------------ -------------------- ------------ ------------ ---------- ----------
+           1 DATA                 EXTERN       MOUNTED         4718580    4718452
+
+1 row selected.
+
+Elapsed: 00:00:00.05
+18:56:57 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                           HEADER_STATU STATE             OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------ ------------ ------------ ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                     MEMBER       NORMAL          1572863    1572860    1572820
+           1 DATA2                          1 ORCL:DATA2                     MEMBER       NORMAL          1572863    1572860    1572812
+           1 DATA3                          2 ORCL:DATA3                     MEMBER       NORMAL          1572863    1572860    1572820
+           0                                1 ORCL:RECO                      PROVISIONED  NORMAL           511999          0          0
+           0                                0 ORCL:REDO1                     PROVISIONED  NORMAL           204799          0          0
+           0                                2 ORCL:REDO2                     PROVISIONED  NORMAL           204799          0          0
+
+6 rows selected.
+
+Elapsed: 00:00:00.05
+18:57:08 SQL>
+18:57:09 SQL> create diskgroup RECO EXTERNAL REDUNDANCY DISK 'ORCL:RECO';
+
+Diskgroup created.
+
+Elapsed: 00:00:08.64
+18:57:26 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                           HEADER_STATU STATE             OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------ ------------ ------------ ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                     MEMBER       NORMAL          1572863    1572860    1572820
+           1 DATA2                          1 ORCL:DATA2                     MEMBER       NORMAL          1572863    1572860    1572812
+           1 DATA3                          2 ORCL:DATA3                     MEMBER       NORMAL          1572863    1572860    1572820
+           2 RECO                           0 ORCL:RECO                      MEMBER       NORMAL           511999     511999     511933
+           0                                0 ORCL:REDO1                     PROVISIONED  NORMAL           204799          0          0
+           0                                1 ORCL:REDO2                     PROVISIONED  NORMAL           204799          0          0
+
+6 rows selected.
+
+Elapsed: 00:00:00.05
+18:57:28 SQL>
+18:57:53 SQL> SELECT
+    GROUP_NUMBER,
+    OPERATION AS OP,
+    STATE,
+    POWER,
+    ACTUAL,
+    SOFAR,
+    EST_WORK,
+    EST_RATE,
+    EST_MINUTES
+FROM V$ASM_OPERATION;18:58:03   2  18:58:03   3  18:58:03   4  18:58:03   5  18:58:03   6  18:58:03   7  18:58:03   8  18:58:03   9  18:58:03  10  18:58:03  11
+
+no rows selected
+
+Elapsed: 00:00:00.00
+18:58:04 SQL> /
+
+no rows selected
+
+Elapsed: 00:00:00.00
+18:58:09 SQL>
+18:58:10 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                           HEADER_STATU STATE             OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------ ------------ ------------ ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                     MEMBER       NORMAL          1572863    1572860    1572820
+           1 DATA2                          1 ORCL:DATA2                     MEMBER       NORMAL          1572863    1572860    1572812
+           1 DATA3                          2 ORCL:DATA3                     MEMBER       NORMAL          1572863    1572860    1572820
+           2 RECO                           0 ORCL:RECO                      MEMBER       NORMAL           511999     511999     511933
+           0                                0 ORCL:REDO1                     PROVISIONED  NORMAL           204799          0          0
+           0                                1 ORCL:REDO2                     PROVISIONED  NORMAL           204799          0          0
+
+6 rows selected.
+
+Elapsed: 00:00:00.04
+18:58:16 SQL>
+18:58:16 SQL> create diskgroup REDO1 EXTERNAL REDUNDANCY DISK 'ORCL:REDO1';
+
+Diskgroup created.
+
+Elapsed: 00:00:07.56
+18:59:35 SQL> SELECT
+    GROUP_NUMBER,
+    OPERATION AS OP,
+    STATE,
+    POWER,
+    ACTUAL,
+    SOFAR,
+    EST_WORK,
+    EST_RATE,
+    EST_MINUTES
+FROM V$ASM_OPERATION;18:59:36   2  18:59:36   3  18:59:36   4  18:59:36   5  18:59:36   6  18:59:36   7  18:59:36   8  18:59:36   9  18:59:36  10  18:59:36  11
+
+no rows selected
+
+Elapsed: 00:00:00.00
+18:59:37 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                           HEADER_STATU STATE             OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------ ------------ ------------ ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                     MEMBER       NORMAL          1572863    1572860    1572820
+           1 DATA2                          1 ORCL:DATA2                     MEMBER       NORMAL          1572863    1572860    1572812
+           1 DATA3                          2 ORCL:DATA3                     MEMBER       NORMAL          1572863    1572860    1572820
+           2 RECO                           0 ORCL:RECO                      MEMBER       NORMAL           511999     511999     511933
+           3 REDO1                          0 ORCL:REDO1                     MEMBER       NORMAL           204799     204799     204736
+           0                                0 ORCL:REDO2                     PROVISIONED  NORMAL           204799          0          0
+
+6 rows selected.
+
+Elapsed: 00:00:00.05
+18:59:40 SQL>
+18:59:42 SQL> CREATE DISKGROUP REDO2 EXTERNAL REDUNDANCY DISK 'ORCL:REDO2';
+
+Diskgroup created.
+
+Elapsed: 00:00:07.26
+19:00:26 SQL> SELECT
+    GROUP_NUMBER,
+    OPERATION AS OP,
+    STATE,
+    POWER,
+    ACTUAL,
+    SOFAR,
+    EST_WORK,
+    EST_RATE,
+    EST_MINUTES
+FROM V$ASM_OPERATION;19:00:27   2  19:00:27   3  19:00:27   4  19:00:27   5  19:00:27   6  19:00:27   7  19:00:27   8  19:00:27   9  19:00:27  10  19:00:27  11
+
+no rows selected
+
+Elapsed: 00:00:00.00
+19:00:28 SQL>
+19:00:29 SQL> /
+
+no rows selected
+
+Elapsed: 00:00:00.00
+19:00:30 SQL>
+19:00:30 SQL> select group_number,name,disk_number,path,header_status,state,OS_MB,TOTAL_MB,FREE_MB from v$asm_disk order by name;
+
+GROUP_NUMBER NAME                 DISK_NUMBER PATH                           HEADER_STATU STATE             OS_MB   TOTAL_MB    FREE_MB
+------------ -------------------- ----------- ------------------------------ ------------ ------------ ---------- ---------- ----------
+           1 DATA1                          0 ORCL:DATA1                     MEMBER       NORMAL          1572863    1572860    1572820
+           1 DATA2                          1 ORCL:DATA2                     MEMBER       NORMAL          1572863    1572860    1572812
+           1 DATA3                          2 ORCL:DATA3                     MEMBER       NORMAL          1572863    1572860    1572820
+           2 RECO                           0 ORCL:RECO                      MEMBER       NORMAL           511999     511999     511933
+           3 REDO1                          0 ORCL:REDO1                     MEMBER       NORMAL           204799     204799     204736
+           4 REDO2                          0 ORCL:REDO2                     MEMBER       NORMAL           204799     204799     204736
+
+6 rows selected.
+
+Elapsed: 00:00:00.05
+19:00:34 SQL>
+19:00:36 SQL> SELECT
+    group_number,
+    name,
+    type,
+    state,
+    total_mb,
+    free_mb
+FROM
+    v$asm_diskgroup;19:00:45   2  19:00:45   3  19:00:45   4  19:00:45   5  19:00:45   6  19:00:45   7  19:00:45   8  19:00:45   9
+
+GROUP_NUMBER NAME                 TYPE         STATE          TOTAL_MB    FREE_MB
+------------ -------------------- ------------ ------------ ---------- ----------
+           1 DATA                 EXTERN       MOUNTED         4718580    4718452
+           2 RECO                 EXTERN       MOUNTED          511999     511933
+           3 REDO1                EXTERN       MOUNTED          204799     204736
+           4 REDO2                EXTERN       MOUNTED          204799     204736
+
+4 rows selected.
+
+Elapsed: 00:00:00.05
+19:00:46 SQL>
+19:02:18 SQL> spool off;
+19:03:11 SQL>
+19:03:11 SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.31.0.0.0
+[grid@dcimpsdbprd1 ~]$ asmcmd lsdg
+State    Type    Rebal  Sector  Logical_Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+MOUNTED  EXTERN  N         512             512   4096  4194304   4718580  4718452                0         4718452              0             N  DATA/
+MOUNTED  EXTERN  N         512             512   4096  1048576    511999   511933                0          511933              0             N  RECO/
+MOUNTED  EXTERN  N         512             512   4096  1048576    204799   204736                0          204736              0             N  REDO1/
+MOUNTED  EXTERN  N         512             512   4096  1048576    204799   204736                0          204736              0             N  REDO2/
+[grid@dcimpsdbprd1 ~]$
+[grid@dcimpsdbprd1 ~]$
+[grid@dcimpsdbprd1 ~]$ pwd
+/home/grid
+[grid@dcimpsdbprd1 ~]$

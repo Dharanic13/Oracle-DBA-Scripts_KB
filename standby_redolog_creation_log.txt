@@ -1,0 +1,300 @@
+
+http://www.br8dba.com/tag/drop-standby-redo-logs/
+
+APPDB =
+  (DESCRIPTION =
+         (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.209.56)(PORT=1521)))
+        (CONNECT_DATA =(SERVER = DEDICATED)
+      (SID = APPDB)
+    )
+  )
+
+
+APPDBDR =
+   (DESCRIPTION =
+      (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.236)(PORT = 1521)))
+     (CONNECT_DATA =
+        (SERVICE_NAME = APPDBDR)
+   )
+ )
+
+FRMARCH =
+  (DESCRIPTION =
+        (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.16.209.56)(PORT=1626)))
+        (CONNECT_DATA =(SERVER = DEDICATED)
+      (SERVICE_NAME = FRMARCH)
+    )
+  )
+
+FRMARCHDR =
+  (DESCRIPTION =
+                (ADDRESS_LIST = (ADDRESS=(PROTOCOL=TCP)(HOST=172.20.111.236)(PORT=1626)))
+        (CONNECT_DATA =(SERVER = DEDICATED)
+      (SERVICE_NAME = FRMARCHDR)
+    )
+  )
+
+
+
+
+
+STARTUP NOMOUNT
+CREATE CONTROLFILE REUSE DATABASE "FRMARCH" RESETLOGS FORCE LOGGING ARCHIVELOG
+    MAXLOGFILES 16
+    MAXLOGMEMBERS 3
+    MAXDATAFILES 3200
+    MAXINSTANCES 8
+    MAXLOGHISTORY 11393
+LOGFILE
+  GROUP 1 '/REDO1/FRMARCHIVE/redo1/redo01.log'  SIZE 1024M BLOCKSIZE 512,
+  GROUP 2 '/REDO2/FRMARCHIVE/redo2/redo02.log'  SIZE 1024M BLOCKSIZE 512,
+  GROUP 3 '/REDO3/FRMARCHIVE/redo3/redo03.log'  SIZE 1024M BLOCKSIZE 512,
+  GROUP 4 '/REDO1/FRMARCHIVE/redo1/redo04.log'  SIZE 1024M BLOCKSIZE 512,
+  GROUP 5 '/REDO2/FRMARCHIVE/redo2/redo05.log'  SIZE 1024M BLOCKSIZE 512,
+  GROUP 6 '/REDO3/FRMARCHIVE/redo3/redo06.log'  SIZE 1024M BLOCKSIZE 512
+-- STANDBY LOGFILE
+DATAFILE
+  '/DATA8/FRMARCHIVE/datafiles/SYSTEM_01.dbf',
+  '/DATA8/FRMARCHIVE/datafiles/SYSAUX_01.dbf',
+  '/DATA8/FRMARCHIVE/datafiles/UNDOTBS_01.dbf',
+
+
+
+SQL> col member for a35
+SQL> set lines 165 pages 999
+SQL> select * from v$log;
+
+    GROUP#    THREAD#  SEQUENCE#      BYTES  BLOCKSIZE    MEMBERS ARC STATUS           FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME     CON_ID
+---------- ---------- ---------- ---------- ---------- ---------- --- ---------------- ------------- --------- ------------ --------- ----------
+         1          1      11605 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         2          1      11606 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         3          1      11607 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         4          1      11608 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         5          1      11609 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         6          1      11610 1073741824        512          1 NO  CURRENT             1.0838E+12 20-MAY-22   1.8447E+19                    0
+
+6 rows selected.
+
+SQL>
+SQL> select * from v$logfile;
+
+    GROUP# STATUS  TYPE    MEMBER                              IS_     CON_ID
+---------- ------- ------- ----------------------------------- --- ----------
+         1         ONLINE  /REDO1/FRMARCHIVE/redo1/redo01.log  NO           0
+         2         ONLINE  /REDO2/FRMARCHIVE/redo2/redo02.log  NO           0
+         3         ONLINE  /REDO3/FRMARCHIVE/redo3/redo03.log  NO           0
+         4         ONLINE  /REDO1/FRMARCHIVE/redo1/redo04.log  NO           0
+         5         ONLINE  /REDO2/FRMARCHIVE/redo2/redo05.log  NO           0
+         6         ONLINE  /REDO3/FRMARCHIVE/redo3/redo06.log  NO           0
+
+6 rows selected.
+
+SQL>
+
+104857600
+
+
+ALTER DATABASE ADD STANDBY LOGFILE  GROUP 7 '/REDO1/FRMARCHIVE/redo1/redo07.log' size 1073741824;
+ALTER DATABASE ADD STANDBY LOGFILE  GROUP 8 '/REDO2/FRMARCHIVE/redo2/redo08.log' size 1073741824;
+ALTER DATABASE ADD STANDBY LOGFILE  GROUP 9 '/REDO3/FRMARCHIVE/redo3/redo09.log' size 1073741824;
+
+ALTER DATABASE ADD STANDBY LOGFILE  GROUP 10 '/REDO1/FRMARCHIVE/redo1/redo10.log' size 1073741824;
+ALTER DATABASE ADD STANDBY LOGFILE  GROUP 11 '/REDO2/FRMARCHIVE/redo2/redo11.log' size 1073741824;
+ALTER DATABASE ADD STANDBY LOGFILE  GROUP 12 '/REDO3/FRMARCHIVE/redo3/redo12.log' size 1073741824;
+
+ALTER DATABASE ADD STANDBY LOGFILE  GROUP 13 '/REDO1/FRMARCHIVE/redo1/redo13.log' size 1073741824;
+
+
+
+select 'alter database add standby logfile '''||
+regexp_substr(MEMBER,'/.+/')||'stdby_'||
+regexp_replace(member,regexp_substr(MEMBER,'/.+/'),'')||
+''' size '||bytes||';' "Create Standby redo"
+from v$logfile lf , v$log l
+where l.group# = lf.group#;
+
+
+SQL>
+select 'alter database add standby logfile '''||
+regexp_substr(MEMBER,'/.+/')||'stdby_'||
+regexp_replace(member,regexp_substr(MEMBER,'/.+/'),'')||
+''' size '||bytes||';' "Create Standby redo"
+from v$logfile lf , v$log l
+where l.group# = lf.group#;SQL>   2    3    4    5    6
+
+Create Standby redo
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alter database add standby logfile '/REDO1/FRMARCHIVE/redo1/stdby_redo01.log' size 1073741824;
+alter database add standby logfile '/REDO2/FRMARCHIVE/redo2/stdby_redo02.log' size 1073741824;
+alter database add standby logfile '/REDO3/FRMARCHIVE/redo3/stdby_redo03.log' size 1073741824;
+alter database add standby logfile '/REDO1/FRMARCHIVE/redo1/stdby_redo04.log' size 1073741824;
+alter database add standby logfile '/REDO2/FRMARCHIVE/redo2/stdby_redo05.log' size 1073741824;
+alter database add standby logfile '/REDO3/FRMARCHIVE/redo3/stdby_redo06.log' size 1073741824;
+
+6 rows selected.
+
+SQL>
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 4 '/data2/impsxml/REDOLOGS/standby_redo4.log' SIZE 104857600;
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 5 '/data2/impsxml/REDOLOGS/standby_redo5.log' SIZE 104857600;
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 6 '/data2/impsxml/REDOLOGS/standby_redo6.log' SIZE 104857600;
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 7 '/data2/impsxml/REDOLOGS/standby_redo7.log' SIZE 104857600;
+
+
+
+ALTER DATABASE ADD LOGFILE THREAD 1 GROUP 1 '/data2/impsxml/REDOLOGS/redo1.log' SIZE 104857600;
+ALTER DATABASE ADD LOGFILE THREAD 1 GROUP 2 '/data2/impsxml/REDOLOGS/redo2.log' SIZE 104857600;
+ALTER DATABASE ADD LOGFILE THREAD 1 GROUP 3 '/data2/impsxml/REDOLOGS/redo3.log' SIZE 104857600;
+
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 11 '/u01/data/db_files/ip7/stb_redo1.log' SIZE 200M;
+ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP 12 '/u01/data/db_files/ip7/stb_redo2.log' SIZE 200M;
+
+
+
+SQL> col member for a35
+SQL> set lines 165 pages 999
+SQL> select * from v$log;
+
+    GROUP#    THREAD#  SEQUENCE#      BYTES  BLOCKSIZE    MEMBERS ARC STATUS           FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME     CON_ID
+---------- ---------- ---------- ---------- ---------- ---------- --- ---------------- ------------- --------- ------------ --------- ----------
+         1          1      11605 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         2          1      11606 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         3          1      11607 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         4          1      11608 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         5          1      11609 1073741824        512          1 YES INACTIVE            1.0838E+12 20-MAY-22   1.0838E+12 20-MAY-22          0
+         6          1      11610 1073741824        512          1 NO  CURRENT             1.0838E+12 20-MAY-22   1.8447E+19                    0
+
+6 rows selected.
+
+SQL>
+SQL> select * from v$logfile;
+
+    GROUP# STATUS  TYPE    MEMBER                              IS_     CON_ID
+---------- ------- ------- ----------------------------------- --- ----------
+         1         ONLINE  /REDO1/FRMARCHIVE/redo1/redo01.log  NO           0
+         2         ONLINE  /REDO2/FRMARCHIVE/redo2/redo02.log  NO           0
+         3         ONLINE  /REDO3/FRMARCHIVE/redo3/redo03.log  NO           0
+         4         ONLINE  /REDO1/FRMARCHIVE/redo1/redo04.log  NO           0
+         5         ONLINE  /REDO2/FRMARCHIVE/redo2/redo05.log  NO           0
+         6         ONLINE  /REDO3/FRMARCHIVE/redo3/redo06.log  NO           0
+
+6 rows selected.
+
+SQL> alter database create backup controlfile to trace as '/REDO3/FRMARCHIVE/frmarch_ctl.log';
+alter database create backup controlfile to trace as '/REDO3/FRMARCHIVE/frmarch_ctl.log'
+                      *
+ERROR at line 1:
+ORA-00900: invalid SQL statement
+
+
+SQL>  alter database backup controlfile to trace as '/REDO3/FRMARCHIVE/frmarch_ctl.log';
+
+Database altered.
+
+SQL>
+SQL>
+SQL> select GROUP#, THREAD#, bytes/1024/1024, MEMBERS, STATUS from v$log;
+
+    GROUP#    THREAD# BYTES/1024/1024    MEMBERS STATUS
+---------- ---------- --------------- ---------- ----------------
+         1          1            1024          1 INACTIVE
+         2          1            1024          1 INACTIVE
+         3          1            1024          1 INACTIVE
+         4          1            1024          1 INACTIVE
+         5          1            1024          1 INACTIVE
+         6          1            1024          1 CURRENT
+
+6 rows selected.
+
+SQL> select member from v$logfile;
+
+MEMBER
+-----------------------------------
+/REDO1/FRMARCHIVE/redo1/redo01.log
+/REDO2/FRMARCHIVE/redo2/redo02.log
+/REDO3/FRMARCHIVE/redo3/redo03.log
+/REDO1/FRMARCHIVE/redo1/redo04.log
+/REDO2/FRMARCHIVE/redo2/redo05.log
+/REDO3/FRMARCHIVE/redo3/redo06.log
+
+6 rows selected.
+
+SQL>  SELECT GROUP#,THREAD#,SEQUENCE#,ARCHIVED,STATUS FROM V$STANDBY_LOG;
+
+no rows selected
+
+SQL>
+SQL>
+SQL>
+select 'alter database add standby logfile '''||
+regexp_substr(MEMBER,'/.+/')||'stdby_'||
+regexp_replace(member,regexp_substr(MEMBER,'/.+/'),'')||
+''' size '||bytes||';' "Create Standby redo"
+from v$logfile lf , v$log l
+where l.group# = lf.group#;SQL>   2    3    4    5    6
+
+Create Standby redo
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alter database add standby logfile '/REDO1/FRMARCHIVE/redo1/stdby_redo01.log' size 1073741824;
+alter database add standby logfile '/REDO2/FRMARCHIVE/redo2/stdby_redo02.log' size 1073741824;
+alter database add standby logfile '/REDO3/FRMARCHIVE/redo3/stdby_redo03.log' size 1073741824;
+alter database add standby logfile '/REDO1/FRMARCHIVE/redo1/stdby_redo04.log' size 1073741824;
+alter database add standby logfile '/REDO2/FRMARCHIVE/redo2/stdby_redo05.log' size 1073741824;
+alter database add standby logfile '/REDO3/FRMARCHIVE/redo3/stdby_redo06.log' size 1073741824;
+
+6 rows selected.
+
+SQL>
+SQL>
+SQL> ALTER DATABASE ADD STANDBY LOGFILE  GROUP 7 '/REDO1/FRMARCHIVE/redo1/redo07.log' size 1073741824;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE  GROUP 8 '/REDO2/FRMARCHIVE/redo2/redo08.log' size 1073741824;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE  GROUP 9 '/REDO3/FRMARCHIVE/redo3/redo09.log' size 1073741824;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE  GROUP 10 '/REDO1/FRMARCHIVE/redo1/redo10.log' size 1073741824;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE  GROUP 11 '/REDO2/FRMARCHIVE/redo2/redo11.log' size 1073741824;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE  GROUP 12 '/REDO3/FRMARCHIVE/redo3/redo12.log' size 1073741824;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE  GROUP 13 '/REDO1/FRMARCHIVE/redo1/redo13.log' size 1073741824;
+
+Database altered.
+
+SQL> select * from v$logfile;
+
+    GROUP# STATUS  TYPE    MEMBER                              IS_     CON_ID
+---------- ------- ------- ----------------------------------- --- ----------
+         1         ONLINE  /REDO1/FRMARCHIVE/redo1/redo01.log  NO           0
+         2         ONLINE  /REDO2/FRMARCHIVE/redo2/redo02.log  NO           0
+         3         ONLINE  /REDO3/FRMARCHIVE/redo3/redo03.log  NO           0
+         4         ONLINE  /REDO1/FRMARCHIVE/redo1/redo04.log  NO           0
+         5         ONLINE  /REDO2/FRMARCHIVE/redo2/redo05.log  NO           0
+         6         ONLINE  /REDO3/FRMARCHIVE/redo3/redo06.log  NO           0
+         7         STANDBY /REDO1/FRMARCHIVE/redo1/redo07.log  NO           0
+         8         STANDBY /REDO2/FRMARCHIVE/redo2/redo08.log  NO           0
+         9         STANDBY /REDO3/FRMARCHIVE/redo3/redo09.log  NO           0
+        10         STANDBY /REDO1/FRMARCHIVE/redo1/redo10.log  NO           0
+        11         STANDBY /REDO2/FRMARCHIVE/redo2/redo11.log  NO           0
+        12         STANDBY /REDO3/FRMARCHIVE/redo3/redo12.log  NO           0
+        13         STANDBY /REDO1/FRMARCHIVE/redo1/redo13.log  NO           0
+
+13 rows selected.
+
+SQL>
+
+
+
+104857600

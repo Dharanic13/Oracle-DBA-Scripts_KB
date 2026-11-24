@@ -1,0 +1,324 @@
+before cutover window(while app is going down or before app down process):
+=================================================================================
+
+A. 
+
+172.16.209.40
+=================
+crontab -l > /tmp/crontab_bkp.log
+crontab -l > /tmp/crontab_bkp.log
+
+crontab -e
+:%s/^/#DR##/g
+
+
+B.
+
+172.20.104.5 - 172.20.104.7 (primary  both nodes)
+==================================
+** crontab -l > /tmp/crontab_bkp.log
+** crontab -l > /tmp/crontab_bkp.log
+
+** crontab -e
+:%s/^/#DR##/g
+
+** stop all agents (OS team)==>
+*** stop AHF (os team)==>
+
+**  check below agents and kill/stop
+ps -ef |grep orarom
+ps -ef |grep oemusr
+
+
+C.
+
+172.16.214.5 -  172.16.214.7 (standby both nodes)
+================================
+** crontab -l > /tmp/crontab_bkp.log
+** crontab -l > /tmp/crontab_bkp.log
+
+**  crontab -e
+:%s/^/#DR##/g
+
+** stop all agents (OS team)==>
+*** stop AHF (os team)==>
+
+check below agents and kill/stop
+ps -ef |grep orarom
+ps -ef |grep oemusr
+
+
+D.
+
+** BOUNCE standby database both nodes before cutover and start MRP (both instances once up keep in mount state)
+
+
+E.
+from primary : 
+
+select name from v$datafile where status = 'OFFLINE';
+select name ,status from v$tempfile where status = 'OFFLINE';
+select * from v$recover_file;
+ select status, gap_status, dest_id from v$archive_dest_status where dest_id in (2,3,4) ;
+
+col OWNER for a10
+col START_DATE for a40
+col JOB_NAME for a35
+col next_run_date for a40
+set lines 300
+set pages 1000
+SELECT OWNER, JOB_NAME, START_DATE,NEXT_RUN_DATE, ENABLED FROM DBA_SCHEDULER_JOBS WHERE ENABLED='TRUE';
+
+**  make all jobs disabled (primary side) =======> MAKE THE SCRIPT BUT DONE RUN NOW <================
+
+EXECUTE DBMS_SCHEDULER.DISABLE('owner.<job_name>');
+
+
+
+select database_role,switchover_status from v$database ; 
+
+archive log list (both nodes)
+
+
+F.
+on standby :
+
+SELECT ARCH.THREAD# "Thread", ARCH.SEQUENCE# "Last Sequence Received", APPL.SEQUENCE# "Last Sequence Applied" FROM (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log group by thread#) ARCH, (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log where applied='YES' group by thread#) APPL;
+
+set lines 222 pages 222
+col name for a25
+col value for a15
+col DATUM_TIME for a25
+col TIME_COMPUTED for a20
+col SOURCE_DB_UNIQUE_NAME for a22
+select a.* from gv$dataguard_stats a, gv$managed_standby b where a.inst_id=b.inst_id and b.process like '%MRP%' order by 1,2;
+
+SELECT PROCESS, STATUS, SEQUENCE#, BLOCKS, BLOCK# FROM V$MANAGED_STANDBY;
+SELECT ROLE, THREAD#, SEQUENCE#, ACTION FROM V$DATAGUARD_PROCESS;
+
+
+dgmgrl
+connect /
+ validate database verbose kbldc;
+ validate database verbose kbldc_dr;
+exit
+dgmgrl 
+connect sys/Kbl#Sys$CBS@kbldc
+validate network configuration for all;
+show configuration verbose
+show database verbose kbldc_dr;
+show database verbose kbldc;
+
+
+
+
+====================================================================================
+DURING CUSTOVER WINDOW:(MAKE SURE APPLICATION IS GRACEFULLY BROUGHT DOWN ALREADY)
+================================================================================
+On primary :
+
+Alter system set log_archive_dest_state_3=DEFER scope=both sid='*';
+Alter system set log_archive_dest_state_4=DEFER scope=both sid='*';
+
+
+col CAPTURE_NAME for a30
+col STATUS for a20
+col QUEUE_NAME for a20
+set lines 300
+select CAPTURE_NAME,QUEUE_NAME,START_TIME,STATUS from dba_capture;
+
+sho parameter job queue
+alter system set job_queue_processes=0 scope=both sid='*';
+
+
+
+col OWNER for a10
+col START_DATE for a40
+col JOB_NAME for a35
+col next_run_date for a40
+set lines 300
+set pages 1000
+SELECT OWNER, JOB_NAME, START_DATE,NEXT_RUN_DATE, ENABLED FROM DBA_SCHEDULER_JOBS WHERE ENABLED='TRUE';
+
+**  make all jobs disabled (primary side)
+
+>>>> GET THE SCRIPT PREPARED FROM "STEP E". to disable all jobs<<<<<<<<<<
+
+====> SHUD BE "TO_STANDBY" once its applied on standby
+
+select database_role,switchover_status from v$database ; 
+
+archive log list (both nodes)
+
+
+
+On standby :
+
+sho parameter job queue 
+alter system set job_queue_processes=0 scope=both sid='*';
+
+Alter system set log_archive_dest_state_3=DEFER scope=both sid='*';
+Alter system set log_archive_dest_state_4=DEFER scope=both sid='*';
+Alter system set log_archive_dest_state_6=DEFER scope=both sid='*';
+
+SELECT ARCH.THREAD# "Thread", ARCH.SEQUENCE# "Last Sequence Received", APPL.SEQUENCE# "Last Sequence Applied" FROM (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log group by thread#) ARCH, (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log where applied='YES' group by thread#) APPL;
+
+set lines 222 pages 222
+col name for a25
+col value for a15
+col DATUM_TIME for a25
+col TIME_COMPUTED for a20
+col SOURCE_DB_UNIQUE_NAME for a22
+select a.* from gv$dataguard_stats a, gv$managed_standby b where a.inst_id=b.inst_id and b.process like '%MRP%' order by 1,2;
+
+SELECT PROCESS, STATUS, SEQUENCE#, BLOCKS, BLOCK# FROM V$MANAGED_STANDBY;
+SELECT ROLE, THREAD#, SEQUENCE#, ACTION FROM V$DATAGUARD_PROCESS;
+
+
+
+
+On Primary (node 1):
+
+validate YES process:
+
+ps -ef | grep LOCAL=YES | grep kbldc1 
+
+validate and Kill NO process:
+
+ps -ef | grep LOCAL=NO | grep kbldc1 
+kill -9 `ps -ef | grep LOCAL=NO | grep kbldc1 | grep -v grid | awk '{print $2}'` - this will directly kill the sessions. Hence verify it first that you are not cleaning the pmon
+ps -ef| grep sqlplus 
+
+
+On Primary (node 2):
+
+validate YES process:
+
+ps -ef | grep LOCAL=YES | grep kbldc2
+
+validate and Kill NO process:
+
+ps -ef | grep LOCAL=NO | grep kbldc2
+kill -9 `ps -ef | grep LOCAL=NO | grep kbldc2 | grep -v grid | awk '{print $2}'` - this will directly kill the sessions. Hence verify it first that you are not cleaning the pmon
+ps -ef| grep sqlplus 
+
+
+** from any of primary node:
+
+select INST_ID, username ,service_name,machine,count(*) from gv$session where username IS NOT NULL group by service_name, INST_ID , username,machine order by 1;  ===> no session
+
+
+
+On Standby (node 1):
+
+validate YES process:
+
+ps -ef | grep LOCAL=YES | grep kbldc1 
+
+validate and Kill NO process:
+
+ps -ef | grep LOCAL=NO | grep kbldc1 
+kill -9 `ps -ef | grep LOCAL=NO | grep kbldc1 | grep -v grid | awk '{print $2}'` - this will directly kill the sessions. Hence verify it first that you are not cleaning the pmon
+ps -ef| grep sqlplus 
+
+
+On standby (node 2):
+
+validate YES process:
+
+ps -ef | grep LOCAL=YES | grep kbldc2
+
+validate and Kill NO process:
+
+ps -ef | grep LOCAL=NO | grep kbldc2
+kill -9 `ps -ef | grep LOCAL=NO | grep kbldc2 | grep -v grid | awk '{print $2}'` - this will directly kill the sessions. Hence verify it first that you are not cleaning the pmon
+ps -ef| grep sqlplus 
+
+
+On primary :
+
+alter system switch all logfile;
+alter system switch all logfile;
+alter system checkpoint;
+
+ (both nodes)
+ 
+archive log list
+
+
+on Standby :
+
+SELECT ARCH.THREAD# "Thread", ARCH.SEQUENCE# "Last Sequence Received", APPL.SEQUENCE# "Last Sequence Applied" FROM (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log group by thread#) ARCH, (select thread#,max(SEQUENCE#) SEQUENCE# from v$archived_log where applied='YES' group by thread#) APPL;
+
+set lines 222 pages 222
+col name for a25
+col value for a15
+col DATUM_TIME for a25
+col TIME_COMPUTED for a20
+col SOURCE_DB_UNIQUE_NAME for a22
+select a.* from gv$dataguard_stats a, gv$managed_standby b where a.inst_id=b.inst_id and b.process like '%MRP%' order by 1,2;
+
+SELECT PROCESS, STATUS, SEQUENCE#, BLOCKS, BLOCK# FROM V$MANAGED_STANDBY;
+SELECT ROLE, THREAD#, SEQUENCE#, ACTION FROM V$DATAGUARD_PROCESS;
+
+====> SHUD BE "TO_STANDBY"
+select database_role,switchover_status from v$database ; 
+
+
+Alter database recover managed standby database cancel;
+
+
+dgmgrl
+Connect /
+EDIT DATABASE kbldc_dr  SET PROPERTY ApplyInstances = 0;
+EDIT DATABASE kbldc SET PROPERTY ApplyInstances = 0;
+EDIT DATABASE kbldc_dr  SET STATE='APPLY-ON';
+
+Final check :::
+
+set lines 222 pages 222
+col name for a25
+col value for a15
+col DATUM_TIME for a25
+col TIME_COMPUTED for a20
+col SOURCE_DB_UNIQUE_NAME for a22
+select a.* from gv$dataguard_stats a, gv$managed_standby b where a.inst_id=b.inst_id and b.process like '%MRP%' order by 1,2;
+
+SELECT PROCESS, STATUS, SEQUENCE#, BLOCKS, BLOCK# FROM V$MANAGED_STANDBY;
+SELECT ROLE, THREAD#, SEQUENCE#, ACTION FROM V$DATAGUARD_PROCESS;
+
+select database_role,switchover_status from v$database ; ====> SHUD BE "TO_STANDBY"
+
+
+
+On primary :
+
+final check ::: 
+ (both instances and make sure matching with above step from standby )
+
+archive log list 
+
+
+dgmgrl 
+connect sys/Kbl#Sys$CBS@kbldc
+validate network configuration for all;
+show configuration verbose
+show database verbose kbldc_dr;
+show database verbose kbldc;
+
+ps -ef | grep LOCAL=NO | grep kbldc2==> node2
+
+ps -ef | grep LOCAL=NO | grep kbldc1===> node 1
+
+
+
+SWITCHOVER TO kbldc; <standby>
+
+==============================
+
+*** FOLLOW the SOP for post checks 
+job_queue 
+dbms_job
+agen start extra +
+
+FOLLOW the SOP for post checks 

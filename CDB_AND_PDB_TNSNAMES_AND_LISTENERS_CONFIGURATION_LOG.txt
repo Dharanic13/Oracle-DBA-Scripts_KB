@@ -1,0 +1,110 @@
+
+PASSWORD FILE CREATION
+-------------------------
+
+
+orapwd file=/u01/app/oracle/product/19c/dbhome_1/dbs/orapwCIMS.ora password=Qazwsx2023$ entries=10  force=Y
+
+
+
+
+BELOW TNSENTRIES CREATION FOR CDB AND PDB DATABASES
+---------------------------------------------------
+
+HRPRDCDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.245)(PORT = 1895))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = HRPRDCDB)
+    )
+  )
+
+HRUAT =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.245)(PORT = 1895))
+    )
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = HRUAT)
+    )
+  )
+
+HRUATCDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.245)(PORT = 1895))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = HRPRDCDB)
+    )
+  )
+
+
+
+
+
+ALTER SYSTEM SET LOCAL_LISTENER='(ADDRESS = (PROTOCOL=TCP)(HOST=172.20.111.245)(PORT=1895))' SCOPE=BOTH;
+
+=========================================================================================================
+---------------------------------------------------------------------------------------------------------
+
+below listener entry
+-------------------
+
+
+LISTENER_HRPRDCDB=
+  (DESCRIPTION_LIST =
+    (DESCRIPTION =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.245)(PORT = 1895))
+      (ADDRESS = (PROTOCOL = IPC)(KEY = EXTPROC1895))
+    )
+  )
+
+USE_SID_AS_SERVICE_LISTENER_HRPRDCDB=on
+
+
+====================================================================================================================================================
+
+RPTCDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.229)(PORT = 1622))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = RPTCDB)
+    )
+  )
+
+KBLLAPS_RPT =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.229)(PORT = 1622))
+    )
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = KBLLAPS_RPT)
+    )
+  )
+
+LAPSRPTCDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.229)(PORT = 1622))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = RPTCDB)
+    )
+  )
+---------------------------------------------------
+beelow listener entry for laps_rtp
+----------------------------------
+
+
+LISTENER_RPT =
+  (DESCRIPTION_LIST =
+    (DESCRIPTION =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.229)(PORT = 1622))
+      (ADDRESS = (PROTOCOL = IPC)(KEY = EXTPROC1622))
+    )
+  )
+
+USE_SID_AS_SERVICE_LISTENER_RPT=on

@@ -1,0 +1,1501 @@
+root@kbldcoem:~# su - monusr
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$ ls -lrth
+total 136K
+-rw------- 1 root   root    973 Nov 27 12:32 authorized_keys
+-rw------- 1 root   root   1.7K Nov 27 12:32 id_rsa
+-rw-r--r-- 1 root   root    396 Nov 27 12:32 id_rsa.pub
+-rw-r--r-- 1 root   root    91K Nov 27 12:32 known_hosts
+drwxr-x--- 3 monusr monusr   18 Nov 27 19:39 oradiag_monusr
+-rw-r--r-- 1 monusr monusr  32K Jan  8 18:06 pcp-selinux-6.3.7-5.0.6.el9.x86_64.rpm
+monusr@kbldcoem:~$ cd /DDSCRIPT/
+monusr@kbldcoem:/DDSCRIPT$ ls -lrth
+cdtotal 75M
+-rwxrwxrwx 1 monusr monusr 5.2M Jan 29  2025 report_29012025.tar.gz
+-rwxrwxrwx 1 root   root   7.6M Feb 20  2025 healthcheck.tar.gz
+-rwxrwxrwx 1 root   root    25K Feb 20  2025 ocpuscalingscripts.tar.gz
+-rwxrwxrwx 1 monusr monusr  18M May 23  2025 REPORT.tar.gz
+drwxrwxrwx 3 monusr monusr  141 Sep 16 18:27 ZFSSCRIPT
+-rw-rw-r-- 1 monusr monusr  15K Sep 18 19:56 healthcheckscript.tar.gz
+drwxrwxr-x 3 monusr monusr 4.0K Nov 27 13:28 SERVICEACTION
+-rw------- 1 root   root   4.5M Nov 27 13:28 nohup.out
+-rw-r--r-- 1 monusr monusr  40M Nov 27 18:31 REPORT_27112025.tar.gz
+drwxrwxr-x 3 monusr monusr   65 Nov 28 14:47 YUMREPOSYNC
+drwxrwxr-x 4 monusr monusr   48 Nov 29 18:54 ANSGUI
+drwxrwxr-x 3 monusr monusr  140 Dec  1 09:34 EXACCDISKGROUPUTIL
+drwxrwxrwx 3 monusr monusr 4.0K Dec 19 17:55 ANSIBLE
+drwxrwxrwx 2 monusr monusr  292 Jan  3 11:43 PCAVMDETAILS
+drwxrwxrwx 5 root   root   4.0K Jan  3 12:32 REPORT
+drwxr-xr-x 7 monusr monusr   82 Jan  3 13:05 myscriptbackup
+drwxr-xr-x 2 monusr monusr   51 Feb 17 11:58 EMAGENT
+monusr@kbldcoem:/DDSCRIPT$ cd ANSIBLE/
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE$ ls -lrth
+total 92K
+-rw-rw-r-- 1 monusr monusr  367 Jun 10  2025 drvmlist
+-rw-rw-r-- 1 monusr monusr  478 Jun 10  2025 dcvmlist.txt
+-rw-rw-r-- 1 monusr monusr   42 Jun 11  2025 ndrvm
+-rw-rw-r-- 1 monusr monusr   15 Jul 31  2025 failed_host
+-rw-rw-r-- 1 monusr monusr 2.8K Aug  2  2025 oemjdkupg.yml
+-rw-rw-r-- 1 monusr monusr   14 Aug 19 19:27 1
+-rw-rw-r-- 1 monusr monusr   76 Aug 19 20:44 tfa_host1
+-rw-rw-r-- 1 monusr monusr  200 Aug 20 17:24 exaandndrvm
+-rw-rw-r-- 1 monusr monusr 1.4K Sep 24 16:58 OSWconfiguration.yml
+-rw-rw-r-- 1 monusr monusr  102 Sep 25 18:39 auditdisableinv
+-rw-rw-r-- 1 monusr monusr 1.3K Oct  3 16:07 outhost.txt
+-rw-rw-r-- 1 monusr monusr 1.8K Nov 14 16:12 temp
+-rw-r--r-- 1 monusr monusr   96 Dec 12 20:15 test_host
+-rw-r--r-- 1 monusr monusr   13 Dec 12 20:32 test.list
+-rw-r--r-- 1 monusr monusr  849 Dec 12 21:04 amrjdkupg-test.yml
+-rw-rw-r-- 1 monusr monusr  163 Dec 12 22:03 amr_host
+-rw-rw-r-- 1 monusr monusr 3.1K Dec 12 22:04 amrjdkupg.yml
+-rwxrwxr-x 1 monusr monusr  329 Dec 19 14:32 DRHOSTS
+-rwxrwxrwx 1 monusr monusr 2.5K Dec 19 14:34 exaahfinstall.yml
+-rwxrwxrwx 1 monusr monusr 2.5K Dec 19 14:53 dcahfinstall.yml
+-rwxrwxrwx 1 monusr monusr 2.5K Dec 19 14:54 drahfinstall.yml
+-rwxrwxr-x 1 monusr monusr  218 Dec 19 15:21 EXAHOSTS
+-rwxrwxr-x 1 monusr monusr  465 Dec 19 17:55 DCHOSTS
+drwxr-x--- 7 monusr monusr  137 Feb  4 15:53 DRDRILL_SETUP
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE$ cd DRDRILL_SETUP/
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP$ ls -lrth
+total 8.0K
+-rw-r-----  1 monusr monusr 670 Nov 18 13:28 build_inventory.sh
+drwxr-x---  2 monusr monusr  21 Nov 21 16:25 group_vars
+-rw-rw-r--  1 monusr monusr  54 Nov 21 16:27 hosts_list.txt
+drwxr-x---  4 monusr monusr 155 Dec  8 12:27 playbooks
+drwxr-x---  2 monusr monusr  27 Jan 19 11:45 inventory
+drwxr-xr-x 10 monusr monusr 205 Feb 10 11:51 RACDB
+drwxr-xr-x 10 monusr monusr 233 Feb 10 12:53 STANDALONE
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP$ cd STANDALONE/
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ls -lrth
+total 28K
+drwxr-xr-x   2 monusr monusr    6 Dec 10 15:17 roles
+drwxr-xr-x   3 monusr monusr   42 Jan 19 13:29 callback_plugins
+drwxr-xr-x   3 monusr monusr   20 Feb  4 15:52 orchestrator
+drwxr-xr-x   2 monusr monusr   25 Feb  4 15:54 vars
+-rw-r--r--   1 monusr monusr  427 Feb  4 19:08 prechecks_main.yml
+-rw-r--r--   1 monusr monusr  451 Feb  5 13:46 switchover_main.yml
+drwxr-xr-x   2 monusr monusr 4.0K Feb  5 17:50 playbooks
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:14 ansible.cfgolv
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:26 ansible.cfg
+drwxr-xr-x   3 monusr monusr   65 Feb 10 12:57 group_vars
+drwxr-xr-x   2 monusr monusr   75 Feb 10 13:07 inventory
+drwxr-xr-x 100 monusr monusr 4.0K Feb 17 14:23 logs
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ pwd
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ cd inventory
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ pwd
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ ls -lrth
+total 12K
+-rw-r--r-- 1 monusr monusr 993 Feb 10 12:12 hosts.ini
+-rw-r--r-- 1 monusr monusr 993 Feb 10 12:52 hosts.ini_10022025
+-rw-r--r-- 1 monusr monusr 993 Feb 10 12:52 hosts.ini_10022026
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cat hosts.ini
+[test_primary]
+testdcdb ansible_host=172.16.217.141 db_name=TESTDB ansible_port=42202 syspwd=Oracle123 dgmgr_dcdbname=testdb_odg dgmgrl_sys_connect=sys/Oracle123@testdb_odg
+
+[test_standby]
+testdrdb ansible_host=172.16.217.110 db_name=TESTDB ansible_port=42202 syspwd=Oracle123 dgmgr_drdbname=testdbdr_odg  dgmgrl_sys_connect=sys/Oracle123@testdbdr_odg
+
+[all:vars]
+#ansible_user=oracle
+#ansible_become=yes
+#ansible_become_user=oracle
+ansible_python_interpreter=/usr/bin/python3
+
+#oracle_home=/u01/app/oracle/product/EE/19c/dbhome_1
+#oracle_sid=TESTDB          # same SID on both, adjust if needed
+
+primary_db_unique_name=testdb
+standby_db_unique_name=testdbdr
+
+# Your existing precheck scripts:
+#primary_precheck_sql=/home/oracle/DR_DRILL/switchover/primary_switchover_pre_checks.sql
+#standby_precheck_sql=/home/oracle/DR_DRILL/switchover/standby_switchover_pre_checks.sql
+
+# Put logs under a user-writable dir on Ansible master
+central_log_dir=/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cd ..
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ls -lrth
+total 28K
+drwxr-xr-x   2 monusr monusr    6 Dec 10 15:17 roles
+drwxr-xr-x   3 monusr monusr   42 Jan 19 13:29 callback_plugins
+drwxr-xr-x   3 monusr monusr   20 Feb  4 15:52 orchestrator
+drwxr-xr-x   2 monusr monusr   25 Feb  4 15:54 vars
+-rw-r--r--   1 monusr monusr  427 Feb  4 19:08 prechecks_main.yml
+-rw-r--r--   1 monusr monusr  451 Feb  5 13:46 switchover_main.yml
+drwxr-xr-x   2 monusr monusr 4.0K Feb  5 17:50 playbooks
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:14 ansible.cfgolv
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:26 ansible.cfg
+drwxr-xr-x   3 monusr monusr   65 Feb 10 12:57 group_vars
+drwxr-xr-x   2 monusr monusr   75 Feb 10 13:07 inventory
+drwxr-xr-x 100 monusr monusr 4.0K Feb 17 14:23 logs
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ cat prechecks_main.yml
+---
+- import_playbook: orchestrator/stages/00_precheckinit.yml
+- import_playbook: orchestrator/stages/10_prechecks_primary.yml
+- import_playbook: orchestrator/stages/11_precheckprechecks_standby.yml
+  #- import_playbook: stages/20_pretasks.yml
+  #- import_playbook: stages/30_switchover.yml
+  #- import_playbook: stages/40_postchecks.yml
+  #- import_playbook: stages/50_restore.yml
+  #- import_playbook: stages/60_summary.yml
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ansible-playbook -i inventory/hosts.ini switchover_main.yml
+======================================================
+DATABASE SWITCHOVER PLAYBOOK - STANDALONE
+======================================================
+
+This will perform:
+ - Primary Prechecks
+ - Standby Prechecks
+ - Pretasks
+ - Switchover
+ - Postchecks and Restore
+
+Proceed with PRIMARY Prechecks?
+
+Type:
+yes -> continue
+no  -> abort
+
+======================================================
+: yes
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - PRIMARY
+======================================================
+
+Primary Host                : Hostname: dcorclnodetest1, IP Address: 172.16.217.141
+Primary Role                : PASSED          : PRIMARY
+Primary Open Mode           : PASSED          : READ WRITE
+Primary Switchover Status   : PASSED          : TO STANDBY
+Primary DGMGRL Validation   : PASSED          : Configuration Status: SUCCESS   (status updated 56 seconds ago)
+Primary Last Generated Seq  : CHECKED         : THREAD=1|PRIMARY_SEQ=628
+Primary job queue processes : CHECKED         : 250
+Primary LOCAL Process Check : CHECKED         : LOCAL YES Count: 2, LOCAL NO Count: 1
+Primary Offline Datafiles   : PASSED          : NONE
+Primary Offline Tempfiles   : PASSED          : NONE
+Primary Recover File Check  : PASSED          : NONE
+Primary Archive Dest Status : PASSED          : 2|VALID|NO GAP
+
+======================================================
+CONFIRMATION : Proceed to PRE-CHECKS on standby?
+======================================================
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^M
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - STANDBY
+======================================================
+
+Standby Host                : Hostname: dcshrduatdb, IP Address: 172.16.217.110
+Standby Role                : PASSED          : PHYSICAL STANDBY
+Standby Open Mode           : PASSED          : READ ONLY WITH APPLY
+Standby Switchover Status   : PASSED          : NOT ALLOWED
+Standby DGMGRL Validation   : PASSED          : Configuration Status: SUCCESS   (status updated 55 seconds ago)
+Standby MRP Status          : PASSED          : MRP0      APPLYING_LOG
+Standby Transport Lag       : PASSED          : transport lag:+00 00:00:00
+Standby Apply Lag           : PASSED          : apply lag:+00 00:00:00
+Archive Sync Status         : PASSED          : Last Received Seq: THREAD=1|STANDBY_RECEIVED_SEQ=628, Last Applied Seq: THREAD=1|STANDBY_APPLIED_SEQ=628
+Standby job queue processes : CHECKED         : 350
+Standby DG Processes        : PASSED          : ['recovery logmerger:1:629:APPLYING_LOG']
+Redo Log Configuration Match: PASSED          : Primary: ['1|6|629145600'], Standby: ['1|6|629145600']
+
+
+======================================================
+CONFIRMATION : Proceed to PRE-TASKS?
+======================================================
+Type:
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^M
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display OEM agent stop status]
+======================================================
+OEM AGENT STOP STATUS
+======================================================
+Host: testdcdb
+AGENT USER: oemusr
+AGENT HOME: /oem1/agent/agent_inst
+--- STOP OUTPUT ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+Stopping agent ... stopped.
+------------------------------------------------------
+Host: testdrdb
+AGENT USER: oemusr
+AGENT HOME: /oem1/agent/agent_inst
+--- STOP OUTPUT ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+Stopping agent ..... stopped.
+------------------------------------------------------
+Press ENTER to continue
+:
+
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display AHF stop status]
+======================================================
+AHF / TFA STOP STATUS
+======================================================
+Host: testdcdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Host: testdrdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Press ENTER to continue
+:
+[Display services stop status]
+======================================================
+SECURITY / MONITORING SERVICES STOP STATUS
+======================================================
+Host: testdcdb
+gc-agent : active
+mgmt_agent : inactive
+rainit : inactive
+rainstallerinit : active
+mcafee.ma.service : active
+mfeespd.service : inactive
+mfetpd.service : inactive
+nessusagent : active
+besclient : active
+swiagent : inactive
+------------------------------------------------------
+Host: testdrdb
+gc-agent : active
+mgmt_agent : inactive
+rainit : inactive
+rainstallerinit : inactive
+mcafee.ma.service : inactive
+mfeespd.service : active
+mfetpd.service : active
+nessusagent : active
+besclient : active
+swiagent : inactive
+------------------------------------------------------
+Press ENTER to continue
+:
+^MThe task includes an option with an undefined variable. The error was: 'oracle_home' is undefined. 'oracle_home' is undefined
+
+The error appears to be in '/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/20_pretasks.yml': line 278, column 7, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+
+    - name: Detect db role
+      ^ here
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ vi /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/20_pretasks.yml
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ vi /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/20_pretasks.yml
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ vi /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/20_pretasks.yml + 278
+2 files to edit
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ cd inventory/
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ ls -lrt
+total 12
+-rw-r--r-- 1 monusr monusr 993 Feb 10 12:12 hosts.ini
+-rw-r--r-- 1 monusr monusr 993 Feb 10 12:52 hosts.ini_10022025
+-rw-r--r-- 1 monusr monusr 993 Feb 10 12:52 hosts.ini_10022026
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cat hosts.ini_10022026
+[test_primary]
+testdcdb ansible_host=172.16.217.141 db_name=TESTDB ansible_port=42202 syspwd=Oracle123 dgmgr_dcdbname=testdb_odg dgmgrl_sys_connect=sys/Oracle123@testdb_odg
+
+[test_standby]
+testdrdb ansible_host=172.16.217.110 db_name=TESTDB ansible_port=42202 syspwd=Oracle123 dgmgr_drdbname=testdbdr_odg  dgmgrl_sys_connect=sys/Oracle123@testdbdr_odg
+
+[all:vars]
+#ansible_user=oracle
+#ansible_become=yes
+#ansible_become_user=oracle
+ansible_python_interpreter=/usr/bin/python3
+
+#oracle_home=/u01/app/oracle/product/EE/19c/dbhome_1
+#oracle_sid=TESTDB          # same SID on both, adjust if needed
+
+primary_db_unique_name=testdb
+standby_db_unique_name=testdbdr
+
+# Your existing precheck scripts:
+#primary_precheck_sql=/home/oracle/DR_DRILL/switchover/primary_switchover_pre_checks.sql
+#standby_precheck_sql=/home/oracle/DR_DRILL/switchover/standby_switchover_pre_checks.sql
+
+# Put logs under a user-writable dir on Ansible master
+central_log_dir=/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ ansible-playbook -i inventory/hosts.ini_10022026 switchover_main.yml
+ERROR! the playbook: switchover_main.yml could not be found
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ CD .^C
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cd ..
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ansible-playbook -i inventory/hosts.ini_10022026 switchover_main.yml
+======================================================
+DATABASE SWITCHOVER PLAYBOOK - STANDALONE
+======================================================
+
+This will perform:
+ - Primary Prechecks
+ - Standby Prechecks
+ - Pretasks
+ - Switchover
+ - Postchecks and Restore
+
+Proceed with PRIMARY Prechecks?
+
+Type:
+yes -> continue
+no  -> abort
+
+======================================================
+: yes
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - PRIMARY
+======================================================
+
+Primary Host                : Hostname: dcorclnodetest1, IP Address: 172.16.217.141
+Primary Role                : PASSED          : PRIMARY
+Primary Open Mode           : PASSED          : READ WRITE
+Primary Switchover Status   : PASSED          : TO STANDBY
+Primary DGMGRL Validation   : PASSED          : Configuration Status: SUCCESS   (status updated 51 seconds ago)
+Primary Last Generated Seq  : CHECKED         : THREAD=1|PRIMARY_SEQ=628
+Primary job queue processes : CHECKED         : 250
+Primary LOCAL Process Check : CHECKED         : LOCAL YES Count: 0, LOCAL NO Count: 1
+Primary Offline Datafiles   : PASSED          : NONE
+Primary Offline Tempfiles   : PASSED          : NONE
+Primary Recover File Check  : PASSED          : NONE
+Primary Archive Dest Status : PASSED          : 2|VALID|NO GAP
+
+======================================================
+CONFIRMATION : Proceed to PRE-CHECKS on standby?
+======================================================
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^M
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - STANDBY
+======================================================
+
+Standby Host                : Hostname: dcshrduatdb, IP Address: 172.16.217.110
+Standby Role                : PASSED          : PHYSICAL STANDBY
+Standby Open Mode           : PASSED          : READ ONLY WITH APPLY
+Standby Switchover Status   : PASSED          : NOT ALLOWED
+Standby DGMGRL Validation   : PASSED          : Configuration Status: SUCCESS   (status updated 57 seconds ago)
+Standby MRP Status          : PASSED          : MRP0      APPLYING_LOG
+Standby Transport Lag       : PASSED          : transport lag:+00 00:00:00
+Standby Apply Lag           : PASSED          : apply lag:+00 00:00:00
+Archive Sync Status         : PASSED          : Last Received Seq: THREAD=1|STANDBY_RECEIVED_SEQ=628, Last Applied Seq: THREAD=1|STANDBY_APPLIED_SEQ=628
+Standby job queue processes : CHECKED         : 350
+Standby DG Processes        : PASSED          : ['recovery logmerger:1:629:APPLYING_LOG']
+Redo Log Configuration Match: PASSED          : Primary: ['1|6|629145600'], Standby: ['1|6|629145600']
+
+
+======================================================
+CONFIRMATION : Proceed to PRE-TASKS?
+======================================================
+Type:
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^M
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display OEM agent stop status]
+======================================================
+OEM AGENT STOP STATUS
+======================================================
+Host: testdcdb
+No OEM agent process detected
+------------------------------------------------------
+Host: testdrdb
+No OEM agent process detected
+------------------------------------------------------
+Press ENTER to continue
+:
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display AHF stop status]
+======================================================
+AHF / TFA STOP STATUS
+======================================================
+Host: testdcdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Host: testdrdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Press ENTER to continue
+:
+[Display services stop status]
+======================================================
+SECURITY / MONITORING SERVICES STOP STATUS
+======================================================
+Host: testdcdb
+gc-agent : inactive
+mgmt_agent : inactive
+rainit : inactive
+rainstallerinit : failed
+mcafee.ma.service : inactive
+mfeespd.service : inactive
+mfetpd.service : inactive
+nessusagent : inactive
+besclient : inactive
+swiagent : inactive
+------------------------------------------------------
+Host: testdrdb
+gc-agent : inactive
+mgmt_agent : inactive
+rainit : inactive
+rainstallerinit : inactive
+mcafee.ma.service : inactive
+mfeespd.service : inactive
+mfetpd.service : failed
+nessusagent : inactive
+besclient : inactive
+swiagent : inactive
+------------------------------------------------------
+Press ENTER to continue
+:
+^MThe task includes an option with an undefined variable. The error was: 'oracle_home' is undefined. 'oracle_home' is undefined
+
+The error appears to be in '/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/20_pretasks.yml': line 278, column 7, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+
+    - name: Detect db role
+      ^ here
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ cd inventory/^C
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ vi /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/20_pretasks.yml
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ls -l
+total 28
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:26 ansible.cfg
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:14 ansible.cfgolv
+drwxr-xr-x   3 monusr monusr   42 Jan 19 13:29 callback_plugins
+drwxr-xr-x   3 monusr monusr   65 Feb 10 12:57 group_vars
+drwxr-xr-x   2 monusr monusr   75 Feb 17 15:05 inventory
+drwxr-xr-x 101 monusr monusr 4096 Feb 17 15:04 logs
+drwxr-xr-x   3 monusr monusr   20 Feb  4 15:52 orchestrator
+drwxr-xr-x   2 monusr monusr 4096 Feb  5 17:50 playbooks
+-rw-r--r--   1 monusr monusr  427 Feb  4 19:08 prechecks_main.yml
+drwxr-xr-x   2 monusr monusr    6 Dec 10 15:17 roles
+-rw-r--r--   1 monusr monusr  451 Feb  5 13:46 switchover_main.yml
+drwxr-xr-x   2 monusr monusr   25 Feb  4 15:54 vars
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ mv ansible.cfg ansible.cfgold
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ansible-playbook -i inventory/hosts.ini_10022026 switchover_main.yml^C
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ vi /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/20_pretasks.yml
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ansible-playbook -i inventory/hosts.ini_10022026 switchover_main.yml
+======================================================
+DATABASE SWITCHOVER PLAYBOOK - STANDALONE
+======================================================
+
+This will perform:
+ - Primary Prechecks
+ - Standby Prechecks
+ - Pretasks
+ - Switchover
+ - Postchecks and Restore
+
+Proceed with PRIMARY Prechecks?
+
+Type:
+yes -> continue
+no  -> abort
+
+======================================================
+: yes
+
+PLAY [Prepare central log directory on Ansible Master] *****************************************************************************************************************
+
+TASK [Set run_log_dir fact for this run] *******************************************************************************************************************************
+ok: [localhost]
+
+TASK [Create run_log_dir on Ansible Master] ****************************************************************************************************************************
+ok: [localhost]
+
+TASK [Initialize run summary] ******************************************************************************************************************************************
+ok: [localhost]
+
+TASK [Normalize Primary Precheck decision] *****************************************************************************************************************************
+ok: [localhost]
+
+TASK [debug] ***********************************************************************************************************************************************************
+ok: [localhost] => {
+    "msg": "Output True"
+}
+
+TASK [Abort if not approved] *******************************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [Prechecks on PRIMARY (hostname, IP)] *****************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Check hostname and ip of primary db server] **********************************************************************************************************************
+ok: [testdcdb] => {
+    "msg": "Hostname: dcorclnodetest1, IP Address: 172.16.217.141"
+}
+
+TASK [Check hostname and ip of primary db server save to file] *********************************************************************************************************
+ok: [testdcdb -> localhost]
+
+PLAY [Prechecks on PRIMARY (role verification, DGMGRL validate, local process list)] ***********************************************************************************
+
+TASK [Ensure oracle env is available and get DB role (PRIMARY?)] *******************************************************************************************************
+ok: [testdcdb]
+
+TASK [check primary switchover status] *********************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [check primary Open mode] *****************************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [check last sequence generated at primary] ************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [archive destination gap status] **********************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [Normalize output for archive destination] ************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [check parameter job queue processes] *****************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [Normalized job queue output] *************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Save primary db_role,switchover status to master log] ************************************************************************************************************
+ok: [testdcdb -> localhost]
+
+TASK [Run DGMGRL validate (primary database)] **************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Save DGMGRL primary validation output] ***************************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+TASK [Normalized DGMGRL primary] ***************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Collect LOCAL=YES and LOCAL=NO processes (PRE-KILL)] *************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Parse LOCAL processes counts] ************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [check DBA jobs running in primary] *******************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [Save DBA jobs running in primary to master log] ******************************************************************************************************************
+ok: [testdcdb -> localhost]
+
+TASK [Check offline datafiles] *****************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Normalize offline datafiles output] ******************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Check offline tempfiles] *****************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Normalize offline tempfiles output] ******************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Check files needing recovery (v$recover_file)] *******************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Normalize recover file output] ***********************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Check redo log configuration (PRIMARY)] **************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Normalize PRIMARY redo logs] *************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Save PRIMARY redo logs to master] ********************************************************************************************************************************
+ok: [testdcdb -> localhost]
+
+TASK [Update PRECHECK summary (PRIMARY)] *******************************************************************************************************************************
+ok: [testdcdb -> localhost]
+
+TASK [Show Precheck summary] *******************************************************************************************************************************************
+ok: [testdcdb -> localhost] => {
+    "run_summary": {
+        "PRECHECKS": {
+            "DGMGRL Validation": "PASSED",
+            "Primary Archive Dest Details": [
+                "2|VALID|NO GAP"
+            ],
+            "Primary Archive Dest Status": "PASSED",
+            "Primary LOCAL NO Count": "1",
+            "Primary LOCAL Process Check": "CHECKED",
+            "Primary LOCAL YES Count": "0",
+            "Primary Last Generated Sequence": "CHECKED",
+            "Primary Offline Datafiles": "NONE",
+            "Primary Offline Datafiles Check": "PASSED",
+            "Primary Offline Tempfiles": "NONE",
+            "Primary Offline Tempfiles Check": "PASSED",
+            "Primary Open Mode": "PASSED",
+            "Primary Recover File Check": "PASSED",
+            "Primary Recover Files": "NONE",
+            "Primary Role": "PASSED",
+            "Primary Switchover Status": "PASSED",
+            "Primary job_queue_processes": "\n250",
+            "Primary job_queue_processes Check": "CHECKED"
+        }
+    }
+}
+
+TASK [Precheck summary] ************************************************************************************************************************************************
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - PRIMARY
+======================================================
+
+Primary Host                : Hostname: dcorclnodetest1, IP Address: 172.16.217.141
+Primary Role                : PASSED          : PRIMARY
+Primary Open Mode           : PASSED          : READ WRITE
+Primary Switchover Status   : PASSED          : TO STANDBY
+Primary DGMGRL Validation   : PASSED          : Configuration Status: SUCCESS   (status updated 47 seconds ago)
+Primary Last Generated Seq  : CHECKED         : THREAD=1|PRIMARY_SEQ=628
+Primary job queue processes : CHECKED         : 250
+Primary LOCAL Process Check : CHECKED         : LOCAL YES Count: 0, LOCAL NO Count: 1
+Primary Offline Datafiles   : PASSED          : NONE
+Primary Offline Tempfiles   : PASSED          : NONE
+Primary Recover File Check  : PASSED          : NONE
+Primary Archive Dest Status : PASSED          : 2|VALID|NO GAP
+
+======================================================
+CONFIRMATION : Proceed to PRE-CHECKS on standby?
+======================================================
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^Mok: [testdcdb -> localhost]
+
+TASK [Normalize Standby Precheck decision] *****************************************************************************************************************************
+ok: [testdcdb -> localhost]
+
+TASK [Abort if standby prechecks rejected] *****************************************************************************************************************************
+skipping: [testdcdb]
+
+PLAY [Prechecks on standby (hostname, IP)] *****************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Skip standby prechecks of operator selects a skip option] ********************************************************************************************************
+skipping: [testdrdb]
+
+TASK [Check hostname and ip of standby db server] **********************************************************************************************************************
+ok: [testdrdb] => {
+    "msg": "Hostname: dcshrduatdb, IP Address: 172.16.217.110"
+}
+
+TASK [Save hostname and ip of standby db server to the log file] *******************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Check standby database role] *************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Check standby open_mode] *****************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Check standby open_mode] *****************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Check MRP status] ************************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Check transport & apply lag (standby)] ***************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalize lag output] ********************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalize Transport Lag] *****************************************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Normalize Apply Lag] *********************************************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Last received sequence] ******************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Last applied] ****************************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalize standby archive sequence values] ***********************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Check archive gaps (v$archive_gap)] ******************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Check real-time apply mode (archive_dest_status.recovery_mode)] **************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalize archive gap and realtime apply output] *****************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Save Summary to logs] ********************************************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [check parameter job queue processes on standby] ******************************************************************************************************************
+changed: [testdrdb]
+
+TASK [Normalized job queue output] *************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Save parameter job queue processes to master log] ****************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Run DGMGRL validate (standby database)] **************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalized DGMGRL] ***********************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Save DGMGRL standby validation output] ***************************************************************************************************************************
+changed: [testdrdb -> localhost]
+
+TASK [check DBA jobs running in Standby] *******************************************************************************************************************************
+changed: [testdrdb]
+
+TASK [Save DBA jobs running in standby to master log] ******************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Check Data Guard processes (standby)] ****************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalize DG process output] *************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalized DG process output to get recovery sequence] ***********************************************************************************************************
+ok: [testdrdb]
+
+TASK [Collect redo log configuration (STANDBY)] ************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Normalize STANDBY redo logs] *************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [Load PRIMARY redo log info] **************************************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Update PRECHECK summary (STANDBY)] *******************************************************************************************************************************
+ok: [testdrdb -> localhost]
+
+TASK [Show Precheck summary] *******************************************************************************************************************************************
+ok: [testdrdb -> localhost] => {
+    "run_summary": {
+        "PRECHECKS": {
+            "DGMGRL Validation": "PASSED",
+            "Primary Redo Logs": [
+                "1|6|629145600"
+            ],
+            "Redo Log Configuration Match": "PASSED",
+            "Standby Apply Lag": "PASSED",
+            "Standby Archive Gap": "PASSED",
+            "Standby Archive Sequence Sync": "PASSED",
+            "Standby DG Process Check": "PASSED",
+            "Standby DG Processes": "redo transport monitor:0:0:IDLE log writer:0:0:IDLE gap manager:0:0:IDLE redo transport timer:0:0:IDLE archive local:0:0:IDLE archive redo:0:0:IDLE archive redo:0:0:IDLE archive redo:0:0:IDLE broker instance slave:0:0:IDLE broker monitor:0:0:IDLE broker net slave:0:0:IDLE broker worker:0:0:IDLE RFS ping:1:629:IDLE RFS archive:0:0:IDLE RFS archive:0:0:IDLE RFS archive:0:0:IDLE RFS async:1:629:RECEIVING managed recovery:0:0:IDLE recovery logmerger:1:629:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG",
+            "Standby Last Applied Seq": "THREAD=1|STANDBY_APPLIED_SEQ=628",
+            "Standby Last Received Seq": "THREAD=1|STANDBY_RECEIVED_SEQ=628",
+            "Standby MRP Status": "PASSED",
+            "Standby Open Mode": "PASSED",
+            "Standby Real-Time Apply": "FAILED",
+            "Standby Redo Logs": [
+                "1|6|629145600"
+            ],
+            "Standby Role": "PASSED",
+            "Standby Switchover Status": "PASSED",
+            "Standby Transport Lag": "PASSED",
+            "Standby job_queue_processes": "\n350",
+            "Standby job_queue_processes Check": "CHECKED"
+        }
+    }
+}
+
+TASK [Precheck summary] ************************************************************************************************************************************************
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - STANDBY
+======================================================
+
+Standby Host                : Hostname: dcshrduatdb, IP Address: 172.16.217.110
+Standby Role                : PASSED          : PHYSICAL STANDBY
+Standby Open Mode           : PASSED          : READ ONLY WITH APPLY
+Standby Switchover Status   : PASSED          : NOT ALLOWED
+Standby DGMGRL Validation   : PASSED          : Configuration Status: SUCCESS   (status updated 15 seconds ago)
+Standby MRP Status          : PASSED          : MRP0      APPLYING_LOG
+Standby Transport Lag       : PASSED          : transport lag:+00 00:00:00
+Standby Apply Lag           : PASSED          : apply lag:+00 00:00:00
+Archive Sync Status         : PASSED          : Last Received Seq: THREAD=1|STANDBY_RECEIVED_SEQ=628, Last Applied Seq: THREAD=1|STANDBY_APPLIED_SEQ=628
+Standby job queue processes : CHECKED         : 350
+Standby DG Processes        : PASSED          : ['recovery logmerger:1:629:APPLYING_LOG']
+Redo Log Configuration Match: PASSED          : Primary: ['1|6|629145600'], Standby: ['1|6|629145600']
+
+
+======================================================
+CONFIRMATION : Proceed to PRE-TASKS?
+======================================================
+Type:
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^Mok: [testdrdb -> localhost]
+
+TASK [Abort if not approved] *******************************************************************************************************************************************
+skipping: [testdrdb]
+
+PLAY [Run precheck SQL on Primary & Standby] ***************************************************************************************************************************
+
+TASK [Run precheck SQL (primary or standby accordingly)] ***************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Save precheck SQL output to master] ******************************************************************************************************************************
+changed: [testdcdb -> localhost]
+changed: [testdrdb -> localhost]
+
+PLAY [Stop OEM Agent on all DB hosts] **********************************************************************************************************************************
+
+TASK [Detect OEM agent processes] **************************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Initialize OEM agent status list] ********************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Stop each detected OEM agent] ************************************************************************************************************************************
+skipping: [testdcdb]
+skipping: [testdrdb]
+
+TASK [Mark no OEM agent found] *****************************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Save OEM agent summary to log] ***********************************************************************************************************************************
+ok: [testdrdb -> localhost]
+ok: [testdcdb -> localhost]
+
+PLAY [Show OEM Agent Stop Summary] *************************************************************************************************************************************
+
+TASK [Display OEM agent stop status] ***********************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display OEM agent stop status]
+======================================================
+OEM AGENT STOP STATUS
+======================================================
+Host: testdcdb
+No OEM agent process detected
+------------------------------------------------------
+Host: testdrdb
+No OEM agent process detected
+------------------------------------------------------
+Press ENTER to continue
+:
+ok: [localhost]
+
+PLAY [Stop AHF on DB hosts] ********************************************************************************************************************************************
+
+TASK [Stop AHF] ********************************************************************************************************************************************************
+ok: [testdrdb]
+ok: [testdcdb]
+
+TASK [Check AHF status after stop] *************************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Set AHF stop summary (per host)] *********************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Save AHF stop output to log] *************************************************************************************************************************************
+ok: [testdrdb -> localhost]
+ok: [testdcdb -> localhost]
+
+PLAY [Show AHF stop summary] *******************************************************************************************************************************************
+
+TASK [Display AHF stop status] *****************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display AHF stop status]
+======================================================
+AHF / TFA STOP STATUS
+======================================================
+Host: testdcdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Host: testdrdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Press ENTER to continue
+:
+ok: [localhost]
+
+PLAY [Stop Security / Monitoring Services] *****************************************************************************************************************************
+
+TASK [Get current service state (before stop)] *************************************************************************************************************************
+ok: [testdrdb] => (item=gc-agent)
+ok: [testdcdb] => (item=gc-agent)
+ok: [testdrdb] => (item=mgmt_agent)
+ok: [testdcdb] => (item=mgmt_agent)
+ok: [testdcdb] => (item=rainit)
+ok: [testdrdb] => (item=rainit)
+ok: [testdcdb] => (item=rainstallerinit)
+ok: [testdrdb] => (item=rainstallerinit)
+ok: [testdcdb] => (item=mcafee.ma.service)
+ok: [testdrdb] => (item=mcafee.ma.service)
+ok: [testdcdb] => (item=mfeespd.service)
+ok: [testdrdb] => (item=mfeespd.service)
+ok: [testdcdb] => (item=mfetpd.service)
+ok: [testdrdb] => (item=mfetpd.service)
+ok: [testdcdb] => (item=nessusagent)
+ok: [testdrdb] => (item=nessusagent)
+ok: [testdcdb] => (item=besclient)
+ok: [testdrdb] => (item=besclient)
+ok: [testdcdb] => (item=swiagent)
+ok: [testdrdb] => (item=swiagent)
+
+TASK [Build service state map (before stop)] ***************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Stop running services] *******************************************************************************************************************************************
+skipping: [testdcdb] => (item={'key': 'gc-agent', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'mgmt_agent', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'rainit', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'rainstallerinit', 'value': 'failed'})
+skipping: [testdrdb] => (item={'key': 'gc-agent', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'mcafee.ma.service', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'mgmt_agent', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'mfeespd.service', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'rainit', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'mfetpd.service', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'rainstallerinit', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'nessusagent', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'mcafee.ma.service', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'besclient', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'mfeespd.service', 'value': 'inactive'})
+skipping: [testdcdb] => (item={'key': 'swiagent', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'mfetpd.service', 'value': 'failed'})
+skipping: [testdrdb] => (item={'key': 'nessusagent', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'besclient', 'value': 'inactive'})
+skipping: [testdrdb] => (item={'key': 'swiagent', 'value': 'inactive'})
+skipping: [testdcdb]
+skipping: [testdrdb]
+
+TASK [Set service stop summary (per host)] *****************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Save service stop summary to log] ********************************************************************************************************************************
+ok: [testdcdb -> localhost]
+ok: [testdrdb -> localhost]
+
+PLAY [Show Services Stop Summary] **************************************************************************************************************************************
+
+TASK [Display services stop status] ************************************************************************************************************************************
+[Display services stop status]
+======================================================
+SECURITY / MONITORING SERVICES STOP STATUS
+======================================================
+Host: testdcdb
+gc-agent : inactive
+mgmt_agent : inactive
+rainit : inactive
+rainstallerinit : failed
+mcafee.ma.service : inactive
+mfeespd.service : inactive
+mfetpd.service : inactive
+nessusagent : inactive
+besclient : inactive
+swiagent : inactive
+------------------------------------------------------
+Host: testdrdb
+gc-agent : inactive
+mgmt_agent : inactive
+rainit : inactive
+rainstallerinit : inactive
+mcafee.ma.service : inactive
+mfeespd.service : inactive
+mfetpd.service : failed
+nessusagent : inactive
+besclient : inactive
+swiagent : inactive
+------------------------------------------------------
+Press ENTER to continue
+:
+^Mok: [localhost]
+
+PLAY [Pretasks to run on primary (run on primary)] *********************************************************************************************************************
+
+TASK [Skip pretasks play if operator selects a skip option] ************************************************************************************************************
+skipping: [testdcdb]
+
+TASK [Detect db role] **************************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Set is_primary fact] *********************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [DEBUG is_primary] ************************************************************************************************************************************************
+ok: [testdcdb] => {
+    "msg": [
+        "Host: testdcdb",
+        "DB role raw: PRIMARY",
+        "is_primary = True"
+    ]
+}
+
+TASK [Collect enabled non-SYS scheduler jobs (primary)] ****************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Show scheduler jobs that will be disabled] ***********************************************************************************************************************
+ok: [testdcdb] => {
+    "msg": "The following scheduler jobs will be DISABLED on testdcdb:\nORACLE_OCM.MGMT_CONFIG_JOB\nORACLE_OCM.MGMT_STATS_CONFIG_JOB\n"
+}
+
+TASK [Save scheduler jobs list to master log] **************************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+TASK [Confirm disabling scheduler jobs] ********************************************************************************************************************************
+[Confirm disabling scheduler jobs]
+======================================================
+SCHEDULER JOB DISABLE CONFIRMATION
+======================================================
+Target Host (Current PRIAMRY): testdcdb
+Datbase: TESTDB
+
+Jobs to be disabled: ORACLE_OCM.MGMT_CONFIG_JOB
+ORACLE_OCM.MGMT_STATS_CONFIG_JOB
+
+Type:
+yes  → disable via playbook
+skip → operator will disable manually
+no   → abort playbook
+======================================================
+:
+yes^Mok: [testdcdb -> localhost]
+
+TASK [persistent scheduler] ********************************************************************************************************************************************
+ok: [testdcdb -> localhost]
+
+TASK [debug disable_scheduler_jobs] ************************************************************************************************************************************
+ok: [testdcdb -> localhost] => {
+    "disable_scheduler_jobs": true
+}
+
+TASK [Disable scheduler jobs (confirmed)] ******************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [Log scheduler jobs disable output] *******************************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+PLAY [Application shutdown confirmation] *******************************************************************************************************************************
+
+TASK [Confirm application services are stopped] ************************************************************************************************************************
+[Confirm application services are stopped]
+======================================================
+APPLICATION SHUTDOWN CONFIRMATION
+======================================================
+
+Please confirm that ALL application services
+connecting to the database have been stopped.
+
+Type:
+  yes  -> continue to pretasks
+  no   -> abort playbook
+  skip -> skip job_queue_processes step
+
+======================================================
+:
+yes^Mok: [localhost]
+
+TASK [Normalize application shutdown decision (STRING ONLY)] ***********************************************************************************************************
+ok: [localhost]
+
+TASK [DEBUG application shutdown choice] *******************************************************************************************************************************
+ok: [localhost] => {
+    "msg": [
+        "VALUE = True",
+        "TYPE  = bool"
+    ]
+}
+
+PLAY [Abort if application not stopped] ********************************************************************************************************************************
+
+TASK [Abort execution] *************************************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [Capture original job_queue_processes value] **********************************************************************************************************************
+
+TASK [Get current job_queue_processes] *********************************************************************************************************************************
+ok: [testdrdb]
+ok: [testdcdb]
+
+TASK [Save original job_queue_processes (host-wise)] *******************************************************************************************************************
+changed: [testdcdb -> localhost]
+changed: [testdrdb -> localhost]
+
+PLAY [Set job_queue_processes to 0] ************************************************************************************************************************************
+
+TASK [Skip JQP change if operator chose SKIP] **************************************************************************************************************************
+skipping: [testdcdb]
+
+TASK [Set job_queue_processes to 0] ************************************************************************************************************************************
+changed: [testdrdb]
+changed: [testdcdb]
+
+TASK [Get job_queue_processes (after)] *********************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+TASK [Save JQP before/after] *******************************************************************************************************************************************
+changed: [testdrdb -> localhost]
+changed: [testdcdb -> localhost]
+
+PLAY [Show job_queue_processes change summary] *************************************************************************************************************************
+
+TASK [Display job_queue_processes set-to-zero summary] *****************************************************************************************************************
+[Display job_queue_processes set-to-zero summary]
+======================================================
+JOB_QUEUE_PROCESSES UPDATED
+======================================================
+Host: testdcdb
+Original Value : 250
+New Value      : 0
+------------------------------------------------------
+Host: testdrdb
+Original Value : 350
+New Value      : 0
+------------------------------------------------------
+Press ENTER to continue
+:
+^Mok: [localhost]
+
+PLAY [Identify ACTIVE SQL sessions (LOCAL=NO) on PRIMARY & STANDBY] ****************************************************************************************************
+
+TASK [Collect ACTIVE SQL sessions with OS PID] *************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Show ACTIVE SQL sessions (screen)] *******************************************************************************************************************************
+ok: [testdcdb] => {
+    "msg": [
+        "SID   |SERIAL  |OS_PID|LOCAL |SQL_ID      |USERNAME       |OSUSER      |STATUS  |STATE  |EVENT |PROGRAM  |SQL_TEXT   |MACHINE",
+        "253   |37513   |893687|NO    |-      |PUBLIC      |oracle      |INACTIVE|WAITING   |SQL*Net message from client |oracle@dcshrduatdb (TNS V1-V3)  |select count(*) from dba_pdb_saved_states   |dcshrduatdb",
+        "605   |29978   |965137|NO    |8n1uwayqbra9y |SYS      |oracle      |ACTIVE  |WAITED SHO|SQL*Net message from client |sqlplus@dcorclnodetest1 (TNS V1-V3)  |SELECT   RPAD('SID',6) || '|' ||   RPAD('SERIAL',8)  || '|' ||   RPAD('OS_PID',8)   || '|' ||   RPAD('LOCAL'|dcorclnodetest1"
+    ]
+}
+
+TASK [Prepare formatted sql session output for prompt] *****************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Save ACTIVE SQL sessions to master log] **************************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+TASK [Extract session list] ********************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Skip kill steps if no sessions found] ****************************************************************************************************************************
+skipping: [testdcdb]
+
+TASK [Confirm DB-level kill] *******************************************************************************************************************************************
+[Confirm DB-level kill]
+======================================================
+SQL SESSION KILL CONFIRMATION
+======================================================
+
+ACTIVE SQL sessions detected on testdcdb.
+
+Sessions Detected:
+
+  SID   |SERIAL  |OS_PID |LOCAL |SQL_ID       |USERNAME       |OSUSER       |STATUS  |STATE   |EVENT  |PROGRAM   |SQL_TEXT    |MACHINE\n253   |37513   |893687 |NO    |-       |PUBLIC       |oracle       |INACTIVE|WAITING   |SQL*Net message from client  |oracle@dcshrduatdb (TNS V1-V3)   |select count(*) from dba_pdb_saved_states    |dcshrduatdb\n605   |29978   |965137 |NO    |8n1uwayqbra9y |SYS       |oracle       |ACTIVE  |WAITED SHO|SQL*Net message from client  |sqlplus@dcorclnodetest1 (TNS V1-V3)   |SELECT   RPAD('SID',6)  || '|' ||   RPAD('SERIAL',8)   || '|' ||   RPAD('OS_PID',8)    || '|' ||   RPAD('LOCAL'|dcorclnodetest1
+
+Do you want to KILL these sessions at DATABASE level?
+Type 'yes' to continue, anything else to skip:
+======================================================
+:
+yes^Mok: [testdcdb]
+
+TASK [Kill SQL sessions at DB level] ***********************************************************************************************************************************
+changed: [testdcdb] => (item=253   |37513   |893687     |NO    |-             |PUBLIC         |oracle         |INACTIVE|WAITING   |SQL*Net message from client   |oracle@dcshrduatdb (TNS V1-V3)          |select count(*) from dba_pdb_saved_states                                                                               |dcshrduatdb)
+changed: [testdcdb] => (item=605   |29978   |965137     |NO    |8n1uwayqbra9y |SYS            |oracle         |ACTIVE  |WAITED SHO|SQL*Net message from client   |sqlplus@dcorclnodetest1 (TNS V1-V3)     |SELECT   RPAD('SID',6)        || '|' ||   RPAD('SERIAL',8)     || '|' ||   RPAD('OS_PID',8)     || '|' ||   RPAD('LOCAL'|dcorclnodetest1)
+
+TASK [Pause before OS PID recheck] *************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [testdcdb]
+
+TASK [Recheck remaining OS PIDs] ***************************************************************************************************************************************
+ok: [testdcdb] => (item=253   |37513   |893687  |NO    |-             |PUBLIC         |oracle         |INACTIVE|WAITING   |SQL*Net message from client   |oracle@dcshrduatdb (TNS V1-V3)          |select count(*) from dba_pdb_saved_states                                                                               |dcshrduatdb)
+ok: [testdcdb] => (item=605   |29978   |965137  |NO    |8n1uwayqbra9y |SYS            |oracle         |ACTIVE  |WAITED SHO|SQL*Net message from client   |sqlplus@dcorclnodetest1 (TNS V1-V3)     |SELECT   RPAD('SID',6)        || '|' ||   RPAD('SERIAL',8)     || '|' ||   RPAD('OS_PID',8)     || '|' ||   RPAD('LOCAL'|dcorclnodetest1)
+
+TASK [Initialize remaining_pids variable] ******************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Show remaining OS PIDs] ******************************************************************************************************************************************
+skipping: [testdcdb]
+
+TASK [Confirm OS-level kill] *******************************************************************************************************************************************
+skipping: [testdcdb]
+
+TASK [Kill remaining OS PIDs] ******************************************************************************************************************************************
+skipping: [testdcdb]
+
+TASK [Save OS kill results to master] **********************************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+PLAY [Collect remaining processes details for LOCAL=yes/no] ************************************************************************************************************
+
+TASK [Collect LOCAL=YES and LOCAL=NO processes (POST-KILL)] ************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Save primary LOCAL processes (post-kill) on master] **************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+TASK [Pretasks summary] ************************************************************************************************************************************************
+[Pretasks summary]
+======================================================
+PRETASKS SUMMARY
+======================================================
+OEM agent stop           : DONE
+AHF stop                 : DONE
+Security Agent stop      : DONE
+Scheduler Job disable    : DONE
+App Shutdown Confirmation: DONE
+Job Queue Processes to 0 : DONE
+DB Kill on primary       : yes
+OS Kill on primary       : skipped
+
+Press ENTER to continue to SWITCHOVER
+======================================================
+:
+^Mok: [testdcdb -> localhost]
+
+PLAY [Initialize switchover control flags] *****************************************************************************************************************************
+
+TASK [set_fact] ********************************************************************************************************************************************************
+ok: [localhost]
+
+PLAY [Force log switch and checkpoint on PRIMARY] **********************************************************************************************************************
+
+TASK [Force 3x log switch and checkpoint] ******************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [Save logswitch checkpoint output] ********************************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+PLAY [FINAL CONFIRMATION before switchover] ****************************************************************************************************************************
+
+TASK [Final confirmation prompt] ***************************************************************************************************************************************
+[Final confirmation prompt]
+======================================================
+FINAL DATA GUARD SWITCHOVER CONFIRMATION
+======================================================
+
+Primary Host : testdcdb
+Standby Host : testdrdb
+Database : TESTDB
+
+LOG DIRECTORY:
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260217T15
+
+WARNING:
+This will PERFORM DATA GUARD SWITCHOVER.
+
+Type EXACTLY:
+  YES_TO_SWITCHOVER
+
+Any other input aborts.
+======================================================
+:
+YES_TO_SWITCHOVER^Mok: [localhost]
+
+TASK [Normalize confirmation] ******************************************************************************************************************************************
+ok: [localhost]
+
+TASK [Abort if not confirmed] ******************************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [DGMGRL switchover attempt] ***************************************************************************************************************************************
+
+TASK [set_fact] ********************************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Execute DGMGRL switchover] ***************************************************************************************************************************************
+changed: [testdcdb]
+
+TASK [Save switchover output] ******************************************************************************************************************************************
+changed: [testdcdb -> localhost]
+
+TASK [Detect DGMGRL failure] *******************************************************************************************************************************************
+ok: [testdcdb -> localhost]
+
+PLAY [Manual switchover decision] **************************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+skipping: [localhost]
+
+TASK [set_fact] ********************************************************************************************************************************************************
+skipping: [localhost]
+
+TASK [fail] ************************************************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [Manual switchover – OLD PRIMARY] *********************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [shell] ***********************************************************************************************************************************************************
+skipping: [testdcdb]
+
+PLAY [Manual switchover – OLD STANDBY] *********************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [testdrdb]
+
+TASK [shell] ***********************************************************************************************************************************************************
+skipping: [testdrdb]
+
+TASK [shell] ***********************************************************************************************************************************************************
+skipping: [testdrdb]
+
+TASK [Log manual switchover execution] *********************************************************************************************************************************
+skipping: [testdrdb]
+
+PLAY [Switchover completion summary] ***********************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+[pause]
+======================================================
+SWITCHOVER COMPLETED
+======================================================
+
+Method Used :
+  DGMGRL
+
+Logs:
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260217T15
+
+Proceed to POST-CHECKS?
+Press ENTER to continue.
+======================================================
+:
+^Mok: [localhost]
+
+PLAY [Post-switchover role detection] **********************************************************************************************************************************
+
+TASK [Get database role and open mode] *********************************************************************************************************************************
+ok: [testdrdb]
+ok: [testdcdb]
+
+TASK [Parse DB state] **************************************************************************************************************************************************
+ok: [testdcdb]
+ok: [testdrdb]
+
+PLAY [Postchecks on NEW STANDBY] ***************************************************************************************************************************************
+
+TASK [Check MRP status] ************************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Check DG lag] ****************************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Flatten DG lag] **************************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Normalize Transport Lag] *****************************************************************************************************************************************
+ok: [testdcdb]
+
+TASK [Normalize Apply Lag] *********************************************************************************************************************************************
+ok: [testdcdb]
+
+PLAY [Update POSTCHECK summary] ****************************************************************************************************************************************
+
+TASK [Build POSTCHECK summary] *****************************************************************************************************************************************
+ok: [localhost]
+
+PLAY [Post-switchover summary prompt] **********************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+[pause]
+======================================================
+POST-SWITCHOVER VERIFICATION SUMMARY
+======================================================
+
+New Primary Host : testdcdb
+New Standby Host : testdrdb
+
+------------------------------------------------------
+CHECK RESULTS
+------------------------------------------------------
+New Primary Role      : PASSED          : PRIMARY
+New Primary Open Mode : PASSED          : READ WRITE
+
+New Standby Role      : PASSED          : PHYSICAL STANDBY
+New Standby Open Mode : PASSED          : READ ONLY WITH APPLY
+
+MRP Status            : PASSED          : MRP0 APPLYING_LOG
+Transport Lag         : PASSED          : transport lag:+00 00:00:00 apply lag:+00 00:00:00
+Apply Lag             : PASSED         : apply lag:+00 00:00:00
+
+------------------------------------------------------
+Logs Directory:
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260217T15
+------------------------------------------------------
+
+Proceed to post switchover restore tasks?
+Press ENTER to continue
+:
+^Mok: [localhost]
+
+PLAY [Agent start tasks] ***********************************************************************************************************************************************
+
+TASK [Start each detected OEM Agent] ***********************************************************************************************************************************
+skipping: [testdcdb]
+skipping: [testdrdb]
+
+TASK [agent start summary] *********************************************************************************************************************************************
+fatal: [testdcdb]: FAILED! => {"msg": "The task includes an option with an undefined variable. The error was: 'start_output' is undefined. 'start_output' is undefined\n\nThe error appears to be in '/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/50_restore.yml': line 15, column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n\n    - name: agent start summary\n      ^ here\n"}
+fatal: [testdrdb]: FAILED! => {"msg": "The task includes an option with an undefined variable. The error was: 'start_output' is undefined. 'start_output' is undefined\n\nThe error appears to be in '/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/50_restore.yml': line 15, column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n\n    - name: agent start summary\n      ^ here\n"}
+
+PLAY RECAP *************************************************************************************************************************************************************
+localhost                  : ok=18   changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0
+testdcdb                   : ok=90   changed=22   unreachable=0    failed=1    skipped=9    rescued=0    ignored=0
+testdrdb                   : ok=57   changed=7    unreachable=0    failed=1    skipped=7    rescued=0    ignored=0
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SE

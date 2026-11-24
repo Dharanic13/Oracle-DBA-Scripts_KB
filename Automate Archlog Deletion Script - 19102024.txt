@@ -1,0 +1,38 @@
+
+
+
+
+RMAN_Delete_Archivelogs.sh
+
+#!/bin/bash
+ORACLE_HOME="/u01/app/oracle19c/oracle/product/19c/dbhome_1"
+export ORACLE_HOME
+PATH="/usr/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/oracle/.local/bin:/home/oracle/bin:/u01/app/oracle19c/oracle/product/19c/dbhome_1/bin"
+export PATH
+ORACLE_SID=FRMLUAT
+export ORACLE_SID
+
+delBackup () {
+rman log=/DATA2/FRMLTEST/oradata/archivelog/logs/frmluat_arch_del.log << EOF
+connect target /
+DELETE noprompt ARCHIVELOG ALL COMPLETED BEFORE 'sysdate-6';
+CROSSCHECK ARCHIVELOG ALL;
+DELETE noprompt EXPIRED ARCHIVELOG ALL;
+exit
+EOF
+}
+# Main
+
+delBackup
+
+
+
+
+
+
+00 05 * * * sh /DATA2/FRMLTEST/oradata/archivelog/script/FRMLUAT_Archlog_Deletion.sh
+
+10 05 * * * sh /archlogs/ideal4_Delete_Archivelogs.sh
+
+
+

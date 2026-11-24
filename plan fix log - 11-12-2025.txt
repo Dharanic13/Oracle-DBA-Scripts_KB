@@ -1,0 +1,368 @@
+[oracle@drexaprdcbs01 oracle_work]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Thu Dec 11 21:45:35 2025
+Version 19.29.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+
+SQL> @sd
+Enter value for sql_id: 2kj1yr2pqgput
+
+   INST_ID SQL_ID        CHILD_NUMBER PLAN_HASH_VALUE EXECUTIONS BUFFER_GETS
+---------- ------------- ------------ --------------- ---------- -----------
+ GETS_EXEC DISK_READS         ET  ROWS_PROC FIRST_LOAD_TIME
+---------- ---------- ---------- ---------- ------------------------------
+LAST_LOAD_TIME
+------------------------------
+                                                      ----------
+
+
+
+sum
+
+
+
+   INST_ID SQL_ID        CHILD_NUMBER PLAN_HASH_VALUE EXECUTIONS BUFFER_GETS
+---------- ------------- ------------ --------------- ---------- -----------
+ GETS_EXEC DISK_READS         ET  ROWS_PROC FIRST_LOAD_TIME
+---------- ---------- ---------- ---------- ------------------------------
+LAST_LOAD_TIME
+------------------------------
+
+
+no rows selected
+
+SQL> set lines 300 pages 999
+/SQL>
+Enter value for sql_id: 2kj1yr2pqgput
+
+   INST_ID SQL_ID        CHILD_NUMBER PLAN_HASH_VALUE EXECUTIONS BUFFER_GETS  GETS_EXEC DISK_READS         ET  ROWS_PROC FIRST_LOAD_TIME                LAST_LOAD_TIME
+---------- ------------- ------------ --------------- ---------- ----------- ---------- ---------- ---------- ---------- ------------------------------ ------------------------------
+                                                      ----------
+sum
+
+no rows selected
+
+SQL> @ap
+Enter value for sql_id: 2kj1yr2pqgput
+Enter value for child: 0
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID: 2kj1yr2pqgput, child number: 0 cannot be found
+
+
+SQL> @awr
+Enter value for sqlid: 2kj1yr2pqgput
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID 2kj1yr2pqgput
+--------------------
+SELECT utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM ( SELECT
+utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM SMH WHERE PAYSYS_ID =
+:"SYS_B_0" AND MT_NO = :"SYS_B_1" AND EXECUTION_DATE >= trunc(sysdate)
+AND IN_OUT_IND = :"SYS_B_2" AND STATUS = :"SYS_B_3" and
+REASON_FOR_FAILURE IS null  AND utr NOT IN ( SELECT utr FROM
+CUSTOM.C_NGRTGS_ACK WHERE EXECUTION_DATE = trunc(sysdate) AND  INOUTIND
+= :"SYS_B_4" AND DELFLG = :"SYS_B_5" AND BANK_ID = :"SYS_B_6") ORDER BY
+RCRE_TIME) WHERE ROWNUM = :"SYS_B_7"
+
+Plan hash value: 1399738899
+
+-----------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                               | Name                    | Rows  | Bytes | Cost (%CPU)| Time     | Pstart| Pstop |
+-----------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                        |                         |       |       | 49333 (100)|          |       |       |
+|*  1 |  COUNT STOPKEY                          |                         |       |       |            |          |       |       |
+|*  2 |   FILTER                                |                         |       |       |            |          |       |       |
+|   3 |    VIEW                                 |                         |   288 | 28512 | 49333   (1)| 00:00:02 |       |       |
+|   4 |     SORT ORDER BY                       |                         |   288 | 20160 | 49333   (1)| 00:00:02 |       |       |
+|*  5 |      FILTER                             |                         |       |       |            |          |       |       |
+|*  6 |       TABLE ACCESS BY GLOBAL INDEX ROWID| SWIFT_MSG_HISTORY_TABLE |   288 | 20160 |  1472   (0)| 00:00:01 | ROWID | ROWID |
+|*  7 |        INDEX RANGE SCAN                 | IDX_SMH_EXE_DATE_STATUS |  1443 |       |  1389   (1)| 00:00:01 |       |       |
+|*  8 |       TABLE ACCESS BY INDEX ROWID       | C_NGRTGS_ACK            |     1 |    32 |   332   (0)| 00:00:01 |       |       |
+|*  9 |        INDEX RANGE SCAN                 | IDX_C_NGRTGS_ACK_DATE   |  6110 |       |     4   (0)| 00:00:01 |       |       |
+-----------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM=:SYS_B_7)
+   2 - filter(:SYS_B_7=1)
+   5 - filter( IS NULL)
+   6 - filter(("PAYSYS_ID"=:SYS_B_0 AND "REASON_FOR_FAILURE" IS NULL))
+   7 - access("EXECUTION_DATE">=TRUNC(SYSDATE@!) AND "STATUS"=:SYS_B_3 AND "IN_OUT_IND"=:SYS_B_2 AND "MT_NO"=:SYS_B_1 AND
+              "EXECUTION_DATE" IS NOT NULL)
+       filter(("MT_NO"=:SYS_B_1 AND "STATUS"=:SYS_B_3 AND "IN_OUT_IND"=:SYS_B_2))
+   8 - filter(("INOUTIND"=:SYS_B_4 AND "DELFLG"=:SYS_B_5 AND NVL("BANK_ID",'01')=:SYS_B_6 AND LNNVL("UTR"<>:B1)))
+   9 - access("EXECUTION_DATE"=TRUNC(SYSDATE@!))
+
+SQL_ID 2kj1yr2pqgput
+--------------------
+SELECT utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM ( SELECT
+utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM SMH WHERE PAYSYS_ID =
+:"SYS_B_0" AND MT_NO = :"SYS_B_1" AND EXECUTION_DATE >= trunc(sysdate)
+AND IN_OUT_IND = :"SYS_B_2" AND STATUS = :"SYS_B_3" and
+REASON_FOR_FAILURE IS null  AND utr NOT IN ( SELECT utr FROM
+CUSTOM.C_NGRTGS_ACK WHERE EXECUTION_DATE = trunc(sysdate) AND  INOUTIND
+= :"SYS_B_4" AND DELFLG = :"SYS_B_5" AND BANK_ID = :"SYS_B_6") ORDER BY
+RCRE_TIME) WHERE ROWNUM = :"SYS_B_7"
+
+Plan hash value: 3597161075
+
+-----------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                               | Name                    | Rows  | Bytes | Cost (%CPU)| Time     | Pstart| Pstop |
+-----------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                        |                         |       |       |  1744 (100)|          |       |       |
+|*  1 |  COUNT STOPKEY                          |                         |       |       |            |          |       |       |
+|*  2 |   FILTER                                |                         |       |       |            |          |       |       |
+|   3 |    VIEW                                 |                         |     4 |   396 |  1744   (1)| 00:00:01 |       |       |
+|   4 |     SORT ORDER BY                       |                         |     4 |   408 |  1744   (1)| 00:00:01 |       |       |
+|*  5 |      HASH JOIN ANTI NA                  |                         |     4 |   408 |  1743   (1)| 00:00:01 |       |       |
+|*  6 |       TABLE ACCESS BY GLOBAL INDEX ROWID| SWIFT_MSG_HISTORY_TABLE |   363 | 25410 |  1414   (0)| 00:00:01 | ROWID | ROWID |
+|*  7 |        INDEX RANGE SCAN                 | IDX_SMH_EXE_DATE_STATUS |  1817 |       |  1311   (0)| 00:00:01 |       |       |
+|*  8 |       TABLE ACCESS BY INDEX ROWID       | C_NGRTGS_ACK            |  2971 | 95072 |   329   (0)| 00:00:01 |       |       |
+|*  9 |        INDEX RANGE SCAN                 | IDX_C_NGRTGS_ACK_DATE   |  6020 |       |     4   (0)| 00:00:01 |       |       |
+-----------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM=:SYS_B_7)
+   2 - filter(:SYS_B_7=1)
+   5 - access("UTR"="UTR")
+   6 - filter(("PAYSYS_ID"=:SYS_B_0 AND "REASON_FOR_FAILURE" IS NULL))
+   7 - access("EXECUTION_DATE">=TRUNC(SYSDATE@!) AND "STATUS"=:SYS_B_3 AND "IN_OUT_IND"=:SYS_B_2 AND "MT_NO"=:SYS_B_1 AND
+              "EXECUTION_DATE" IS NOT NULL)
+       filter(("MT_NO"=:SYS_B_1 AND "STATUS"=:SYS_B_3 AND "IN_OUT_IND"=:SYS_B_2))
+   8 - filter(("INOUTIND"=:SYS_B_4 AND "DELFLG"=:SYS_B_5 AND NVL("BANK_ID",'01')=:SYS_B_6))
+   9 - access("EXECUTION_DATE"=TRUNC(SYSDATE@!))
+
+SQL_ID 2kj1yr2pqgput
+--------------------
+SELECT utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM ( SELECT
+utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM SMH WHERE PAYSYS_ID =
+:"SYS_B_0" AND MT_NO = :"SYS_B_1" AND EXECUTION_DATE >= trunc(sysdate)
+AND IN_OUT_IND = :"SYS_B_2" AND STATUS = :"SYS_B_3" and
+REASON_FOR_FAILURE IS null  AND utr NOT IN ( SELECT utr FROM
+CUSTOM.C_NGRTGS_ACK WHERE EXECUTION_DATE = trunc(sysdate) AND  INOUTIND
+= :"SYS_B_4" AND DELFLG = :"SYS_B_5" AND BANK_ID = :"SYS_B_6") ORDER BY
+RCRE_TIME) WHERE ROWNUM = :"SYS_B_7"
+
+Plan hash value: 3953190998
+
+------------------------------------------------------------------------------------------------------------
+| Id  | Operation                        | Name                    | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                 |                         |       |       |  4397 (100)|          |
+|*  1 |  COUNT STOPKEY                   |                         |       |       |            |          |
+|*  2 |   FILTER                         |                         |       |       |            |          |
+|   3 |    VIEW                          |                         |    24 |  2376 |  4397   (1)| 00:00:01 |
+|   4 |     SORT ORDER BY                |                         |    24 |  1728 |  4397   (1)| 00:00:01 |
+|*  5 |      FILTER                      |                         |       |       |            |          |
+|*  6 |       TABLE ACCESS BY INDEX ROWID| SWIFT_MSG_HISTORY_TABLE |    24 |  1728 |   321   (1)| 00:00:01 |
+|*  7 |        INDEX RANGE SCAN          | IDX_SMH_EXE_DATE_STATUS |    98 |       |   316   (0)| 00:00:01 |
+|*  8 |       TABLE ACCESS BY INDEX ROWID| C_NGRTGS_ACK            |     1 |    32 |   335   (0)| 00:00:01 |
+|*  9 |        INDEX RANGE SCAN          | IDX_C_NGRTGS_ACK_DATE   |  6153 |       |     4   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM=:SYS_B_7)
+   2 - filter(:SYS_B_7=1)
+   5 - filter( IS NULL)
+   6 - filter(("PAYSYS_ID"=:SYS_B_0 AND "REASON_FOR_FAILURE" IS NULL))
+   7 - access("EXECUTION_DATE">=TRUNC(SYSDATE@!) AND "STATUS"=:SYS_B_3 AND "IN_OUT_IND"=:SYS_B_2
+              AND "MT_NO"=:SYS_B_1 AND "EXECUTION_DATE" IS NOT NULL)
+       filter(("MT_NO"=:SYS_B_1 AND "STATUS"=:SYS_B_3 AND "IN_OUT_IND"=:SYS_B_2))
+   8 - filter(("INOUTIND"=:SYS_B_4 AND "DELFLG"=:SYS_B_5 AND NVL("BANK_ID",'01')=:SYS_B_6 AND
+              LNNVL("UTR"<>:B1)))
+   9 - access("EXECUTION_DATE"=TRUNC(SYSDATE@!))
+
+
+124 rows selected.
+
+SQL> @PLAN_FIX
+SP2-0310: unable to open file "PLAN_FIX.sql"
+SQL> @plan_fix
+SP2-0310: unable to open file "plan_fix.sql"
+SQL> @planfix
+
+Parameter 1:
+SQL_ID (required)
+
+Enter value for 1: 3597161075
+
+^C       SUM(elapsed_time)/SUM(executions) avg_et_secs
+       *
+ERROR at line 14:
+ORA-01013: user requested cancel of current operation
+
+
+
+SQL>@planfix
+
+Parameter 1:
+SQL_ID (required)
+
+Enter value for 1: 2kj1yr2pqgput
+
+
+PLAN_HASH_VALUE AVG_ET_SECS
+--------------- -----------
+     3597161075        .036
+     3953190998       4.238
+     1399738899       4.653
+
+Parameter 2:
+PLAN_HASH_VALUE (required)
+
+Enter value for 2: 3597161075
+
+Values passed:
+~~~~~~~~~~~~~
+SQL_ID         : "2kj1yr2pqgput"
+PLAN_HASH_VALUE: "3597161075"
+
+
+Execute coe_xfr_sql_profile_2kj1yr2pqgput_3597161075.sql
+on TARGET system in order to create a custom SQL Profile
+with plan 3597161075 linked to adjusted sql_text.
+
+
+COE_XFR_SQL_PROFILE completed.
+SQL>exit
+Disconnected from Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+[oracle@drexaprdcbs01 oracle_work]$ cat coe_xfr_sql_profile_2kj1yr2pqgput_3597161075.sql
+SPO coe_xfr_sql_profile_2kj1yr2pqgput_3597161075.log;
+SET ECHO ON TERM ON LIN 2000 TRIMS ON NUMF 99999999999999999999;
+REM
+REM $Header: 215187.1 coe_xfr_sql_profile_2kj1yr2pqgput_3597161075.sql 11.4.1.4 2025/12/11 csierra $
+REM
+REM Copyright (c) 2000-2010, Oracle Corporation. All rights reserved.
+REM
+REM AUTHOR
+REM   carlos.sierra@oracle.com
+REM
+REM SCRIPT
+REM   coe_xfr_sql_profile_2kj1yr2pqgput_3597161075.sql
+REM
+REM DESCRIPTION
+REM   This script is generated by coe_xfr_sql_profile.sql
+REM   It contains the SQL*Plus commands to create a custom
+REM   SQL Profile for SQL_ID 2kj1yr2pqgput based on plan hash
+REM   value 3597161075.
+REM   The custom SQL Profile to be created by this script
+REM   will affect plans for SQL commands with signature
+REM   matching the one for SQL Text below.
+REM   Review SQL Text and adjust accordingly.
+REM
+REM PARAMETERS
+REM   None.
+REM
+REM EXAMPLE
+REM   SQL> START coe_xfr_sql_profile_2kj1yr2pqgput_3597161075.sql;
+REM
+REM NOTES
+REM   1. Should be run as SYSTEM or SYSDBA.
+REM   2. User must have CREATE ANY SQL PROFILE privilege.
+REM   3. SOURCE and TARGET systems can be the same or similar.
+REM   4. To drop this custom SQL Profile after it has been created:
+REM      EXEC DBMS_SQLTUNE.DROP_SQL_PROFILE('coe_2kj1yr2pqgput_3597161075');
+REM   5. Be aware that using DBMS_SQLTUNE requires a license
+REM      for the Oracle Tuning Pack.
+REM
+WHENEVER SQLERROR EXIT SQL.SQLCODE;
+REM
+VAR signature NUMBER;
+REM
+DECLARE
+sql_txt CLOB;
+h       SYS.SQLPROF_ATTR;
+BEGIN
+sql_txt := q'[
+SELECT utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM ( SELECT utr,RECEIVER_BIC,SENDER_BIC,TRAN_AMT FROM SMH WHERE PAYSYS_ID = :"SYS_B_0" AND MT_NO = :"SYS_B_1" AND EXECUTION_DATE >= trunc(sysdate) AND IN_OUT_IND = :"SYS_B_2" AND STATUS = :"SYS_B_3" and REASON_FOR_FAILURE IS null  AND utr NOT IN ( SELECT utr FROM CUSTOM.C_NGRTGS_ACK WHERE EXECUTION_DATE = trunc(sysdate) AND  INOUTIND = :"SYS_B_4" AND DELFLG = :"SYS_B_5" AND BANK_ID = :"SYS_B_6") ORDER BY RCRE_TIME) WHERE ROWNUM = :"SYS_B_7"
+]';
+h := SYS.SQLPROF_ATTR(
+q'[BEGIN_OUTLINE_DATA]',
+q'[IGNORE_OPTIM_EMBEDDED_HINTS]',
+q'[OPTIMIZER_FEATURES_ENABLE('19.1.0')]',
+q'[DB_VERSION('19.1.0')]',
+q'[OPT_PARAM('_b_tree_bitmap_plans' 'false')]',
+q'[OPT_PARAM('_optim_peek_user_binds' 'false')]',
+q'[OPT_PARAM('optimizer_dynamic_sampling' 0)]',
+q'[OPT_PARAM('_optimizer_skip_scan_enabled' 'false')]',
+q'[OPT_PARAM('_gby_hash_aggregation_enabled' 'false')]',
+q'[OPT_PARAM('_optimizer_adaptive_cursor_sharing' 'false')]',
+q'[OPT_PARAM('_px_adaptive_dist_method' 'off')]',
+q'[OPT_PARAM('_optimizer_batch_table_access_by_rowid' 'false')]',
+q'[OPT_PARAM('_optimizer_strans_adaptive_pruning' 'false')]',
+q'[OPT_PARAM('_optimizer_nlj_hj_adaptive_join' 'false')]',
+q'[OPT_PARAM('optimizer_index_cost_adj' 20)]',
+q'[OPT_PARAM('optimizer_index_caching' 50)]',
+q'[ALL_ROWS]',
+q'[OUTLINE_LEAF(@"SEL$BE5C8E5F")]',
+q'[UNNEST(@"SEL$3")]',
+q'[OUTLINE_LEAF(@"SEL$1")]',
+q'[OUTLINE(@"SEL$2")]',
+q'[OUTLINE(@"SEL$3")]',
+q'[NO_ACCESS(@"SEL$1" "from$_subquery$_001"@"SEL$1")]',
+q'[INDEX_RS_ASC(@"SEL$BE5C8E5F" "SMH"@"SEL$2" ("SMH"."EXECUTION_DATE" "SMH"."STATUS" "SMH"."IN_OUT_IND" "SMH"."MT_NO"))]',
+q'[INDEX_RS_ASC(@"SEL$BE5C8E5F" "C_NGRTGS_ACK"@"SEL$3" ("C_NGRTGS_ACK"."EXECUTION_DATE"))]',
+q'[LEADING(@"SEL$BE5C8E5F" "SMH"@"SEL$2" "C_NGRTGS_ACK"@"SEL$3")]',
+q'[USE_HASH(@"SEL$BE5C8E5F" "C_NGRTGS_ACK"@"SEL$3")]',
+q'[END_OUTLINE_DATA]');
+:signature := DBMS_SQLTUNE.SQLTEXT_TO_SIGNATURE(sql_txt);
+DBMS_SQLTUNE.IMPORT_SQL_PROFILE (
+sql_text    => sql_txt,
+profile     => h,
+name        => 'coe_2kj1yr2pqgput_3597161075',
+description => 'coe 2kj1yr2pqgput 3597161075 '||:signature||'',
+category    => 'DEFAULT',
+validate    => TRUE,
+replace     => TRUE,
+force_match => FALSE /* TRUE:FORCE (match even when different literals in SQL). FALSE:EXACT (similar to CURSOR_SHARING) */ );
+END;
+/
+WHENEVER SQLERROR CONTINUE
+SET ECHO OFF;
+PRINT signature
+PRO
+PRO ... manual custom SQL Profile has been created
+PRO
+SET TERM ON ECHO OFF LIN 80 TRIMS OFF NUMF "";
+SPO OFF;
+PRO
+PRO COE_XFR_SQL_PROFILE_2kj1yr2pqgput_3597161075 completed
+[oracle@drexaprdcbs01 oracle_work]$ cat flush_sql.sql
+-- Purpose:     flush a single SQL statement using dbms_shared_pool.purge (11g & 10.2.0.4)
+set serveroutput on
+set pagesize 9999
+set linesize 155
+var name varchar2(50)
+accept sql_id -
+       prompt 'Enter value for sql_id: '
+
+BEGIN
+
+select address||','||hash_value into :name
+from v$sqlarea
+where sql_id like '&&sql_id';
+
+dbms_shared_pool.purge(:name,'C',1);
+
+END;
+/
+
+undef sql_id
+undef name
+
+[oracle@drexaprdcbs01 oracle_work]$

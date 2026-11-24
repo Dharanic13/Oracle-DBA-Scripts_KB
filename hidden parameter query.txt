@@ -1,0 +1,16 @@
+col parameter for a25
+col "Session Value" for a30
+col "Instance Value" for a30
+set pages 999 lines 230
+SELECT a.ksppinm "Parameter", b.KSPPSTDF "Default Value",
+       b.ksppstvl "Session Value", 
+       c.ksppstvl "Instance Value",
+       decode(bitand(a.ksppiflg/256,1),1,'TRUE','FALSE') IS_SESSION_MODIFIABLE,
+       decode(bitand(a.ksppiflg/65536,3),1,'IMMEDIATE',2,'DEFERRED',3,'IMMEDIATE','FALSE') IS_SYSTEM_MODIFIABLE
+FROM   x$ksppi a,
+       x$ksppcv b,
+       x$ksppsv c
+WHERE  a.indx = b.indx
+AND    a.indx = c.indx
+AND    a.ksppinm LIKE '/_bug32914795_bct_last_dba_buffer_size' escape '/'
+/

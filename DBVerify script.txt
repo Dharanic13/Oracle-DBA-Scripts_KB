@@ -1,0 +1,29 @@
+1. cd  dbverify
+
+2. ls -lrth
+
+3. mkdir 14012024log      
+
+4. mv *.log 14012024log
+
+5. ps -ef| grep pmon
+
+6. export ORACLE_SID=FASDB
+
+7. sqlplus / as sysdba
+
+8. spool  FASDB_DBV_14012024.sql
+
+9. set lines 185 pages 9999
+
+10. select 'dbv file=' ||file_name|| ' logfile=file'||ROWNUM||'.log blocksize=8192' from dba_data_files;
+
+11. exit
+
+12. ls -lrth
+
+13. vi FASDB_DBV_14012024.sql
+
+14. chmod 777 FASDB_DBV_14012024.sql
+
+   ./FASDB_DBV_14012024.sql

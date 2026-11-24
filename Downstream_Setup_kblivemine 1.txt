@@ -1,0 +1,1312 @@
+=========================================DOWNSTREAM SIDE=================================
+
+
+Using username "oracle".
+Pre-authentication banner message from server:
+| Authorized use only. All activity may be monitored and reported.
+End of banner message from server
+Authorized uses only. All activity may be monitored and reported.
+Register this system with Red Hat Insights: rhc connect
+
+Example:
+# rhc connect --activation-key <key> --organization <org>
+
+The rhc client and Red Hat Insights will enable analytics and additional
+management capabilities on your system.
+View your connected systems at https://console.redhat.com/insights
+
+You can learn more about how to register your system
+using rhc at https://red.ht/registration
+Last login: Tue Mar 17 01:32:24 2026 from 172.16.223.3
+[oracle@mislandingdbprod ~]$ ps -ef |grep pmon
+oracle     28812       1  0 01:36 ?        00:00:00 ora_pmon_livemine
+oracle     29982       1  0 01:42 ?        00:00:00 ora_pmon_nachmine
+oracle     31249       1  0 01:51 ?        00:00:00 ora_pmon_apymine
+oracle     32655   29027  0 02:07 pts/1    00:00:00 grep --color=auto pmon
+[oracle@mislandingdbprod ~]$ export ORACLE_SID=livemine
+[oracle@mislandingdbprod ~]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Mar 17 02:07:40 2026
+Version 19.29.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+
+SQL> alter system set standby_file_management=MANUAL;
+
+System altered.
+
+SQL> show parameter standby
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+enabled_PDBs_on_standby              string      *
+standby_db_preserve_states           string      NONE
+standby_file_management              string      MANUAL
+standby_pdb_source_file_dblink       string
+standby_pdb_source_file_directory    string
+SQL> COL MEMBER FORMAT A90
+SET LINESIZE 300
+SELECT G.GROUP#, L.MEMBER,G.thread#, G.STATUS, G.BYTES/1024/1024, G.ARCHIVED, G.SEQUENCE#
+FROM V$STANDBY_LOG G, V$LOGFILE L
+WHERE G.GROUP#=L.GROUP#
+ORDER BY G.GROUP#;SQL> SQL>   2    3    4
+
+no rows selected
+
+SQL> COL MEMBER FORMAT A90
+SET LINESIZE 300
+SELECT G.GROUP#, L.MEMBER, G.STATUS, G.thread#,G.BYTES/1024/1024, G.ARCHIVED, G.SEQUENCE#
+FROM V$LOG G, V$LOGFILE L
+WHERE G.GROUP#=L.GROUP#
+ORDER BY G.GROUP#;SQL> SQL>   2    3    4
+
+    GROUP# MEMBER                                                                                     STATUS              THREAD# G.BYTES/1024/1024 ARC  SEQUENCE#
+---------- ------------------------------------------------------------------------------------------ ---------------- ---------- ----------------- --- ----------
+         1 /redo1/kblivemine/redologs/redo_1a.log                                                     CURRENT                   1               200 NO      16
+         1 /redo2/kblivemine/redologs/redo_1b.log                                                     CURRENT                   1               200 NO      16
+         2 /redo1/kblivemine/redologs/redo_2a.log                                                     INACTIVE                  1               200 YES     14
+         2 /redo2/kblivemine/redologs/redo_2b.log                                                     INACTIVE                  1               200 YES     14
+         3 /redo1/kblivemine/redologs/redo_3a.log                                                     INACTIVE                  1               200 YES     15
+         3 /redo2/kblivemine/redologs/redo_3b.log                                                     INACTIVE                  1               200 YES     15
+
+6 rows selected.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE GROUP 4 ('/redo1/kblivemine/redologs/standbyredo_4a','/redo2/kblivemine/redologs/standbyredo_4b') size 200M;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE GROUP 5 ('/redo1/kblivemine/redologs/standbyredo_5a','/redo2/kblivemine/redologs/standbyredo_5b') size 200M;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE GROUP 6 ('/redo1/kblivemine/redologs/standbyredo_6a','/redo2/kblivemine/redologs/standbyredo_6b') size 200M;
+
+Database altered.
+
+SQL> ALTER DATABASE ADD STANDBY LOGFILE GROUP 7 ('/redo1/kblivemine/redologs/standbyredo_7a','/redo2/kblivemine/redologs/standbyredo_7b') size 200M;
+
+Database altered.
+
+SQL>
+COL MEMBER FORMAT A90
+SET LINESIZE 300
+SELECT G.GROUP#, L.MEMBER,G.thread#, G.STATUS, G.BYTES/1024/1024, G.ARCHIVED, G.SEQUENCE#
+FROM V$STANDBY_LOG G, V$LOGFILE L
+WHERE G.GROUP#=L.GROUP#
+ORDER BY G.GROUP#;SQL> SQL> SQL>   2    3    4
+
+    GROUP# MEMBER                                                                                        THREAD# STATUS     G.BYTES/1024/1024 ARC  SEQUENCE#
+---------- ------------------------------------------------------------------------------------------ ---------- ---------- ----------------- --- ----------
+         4 /redo1/kblivemine/redologs/standbyredo_4a                                                           0 UNASSIGNED               200 YES          0
+         4 /redo2/kblivemine/redologs/standbyredo_4b                                                           0 UNASSIGNED               200 YES          0
+         5 /redo1/kblivemine/redologs/standbyredo_5a                                                           0 UNASSIGNED               200 YES          0
+         5 /redo2/kblivemine/redologs/standbyredo_5b                                                           0 UNASSIGNED               200 YES          0
+         6 /redo1/kblivemine/redologs/standbyredo_6a                                                           0 UNASSIGNED               200 YES          0
+         6 /redo2/kblivemine/redologs/standbyredo_6b                                                           0 UNASSIGNED               200 YES          0
+         7 /redo1/kblivemine/redologs/standbyredo_7a                                                           0 UNASSIGNED               200 YES          0
+         7 /redo2/kblivemine/redologs/standbyredo_7b                                                           0 UNASSIGNED               200 YES          0
+
+8 rows selected.
+
+SQL> alter system set standby_file_management=AUTO;
+
+System altered.
+
+SQL> ALTER DATABASE ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+
+Database altered.
+
+SQL> select file_name from dba_data_files;
+
+FILE_NAME
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+/data/kblivemine/datafile/system01.dbf
+/data/kblivemine/datafile/sysaux.dbf
+/data/kblivemine/datafile/undo01.dbf
+
+SQL> create tablespace TBS_GGS datafile '/data/kblivemine/datafile/tbs_ggs_01.dbf' size 500M;
+
+Tablespace created.
+
+SQL> create user gguser identified by gguser default tablespace TBS_GGS temporary tablespace temp;
+
+User created.
+
+SQL> alter user gguser quota unlimited on TBS_GGS;
+
+User altered.
+
+SQL> grant connect,resource to gguser;
+grant create session to gguser;
+grant select any dictionary, select any table,SELECT ANY TRANSACTION to gguser;
+grant create table, alter any table to gguser;
+grant flashback any table to gguser;
+grant execute on dbms_flashback to gguser;
+grant execute on utl_file to gguser;
+grant select on system.logmnr_session$ to gguser;
+grant delete,insert,update,select on AML.ENTITY_TAG to gguser;
+
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL> grant delete,insert,update,select on AML.ENTITY_TAG to gguser
+                                         *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> EXEC DBMS_GOLDENGATE_AUTH.GRANT_ADMIN_PRIVILEGE(grantee => 'gguser', privilege_type => 'capture',  grant_select_privileges=> true, do_grants => TRUE);
+
+PL/SQL procedure successfully completed.
+
+SQL> GRANT SELECT ON V_$DATABASE TO GGUSER;
+
+Grant succeeded.
+
+SQL> archive log list
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            /archlogs/kbliveminearch
+Oldest online log sequence     14
+Next log sequence to archive   16
+Current log sequence           16
+SQL> exit
+cDisconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+[oracle@mislandingdbprod ~]$ cd /archlogs/
+[oracle@mislandingdbprod archlogs]$ ls -lrt
+total 1193432
+drwx------ 2 oracle oinstall     16384 Mar  9 04:09 lost+found
+drwxr-xr-x 3 oracle oinstall      4096 Mar 11 01:40 kblivemine
+-rw-r----- 1 oracle oinstall 166867968 Mar 11 09:00 kbliveminearchKBLIVE_7_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 152301056 Mar 11 22:00 kbliveminearchKBLIVE_8_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 145629696 Mar 12 20:00 kbliveminearchKBLIVE_9_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 148223488 Mar 13 21:00 kbliveminearchKBLIVE_10_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 155337216 Mar 14 10:05 kbliveminearchKBLIVE_11_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 146672640 Mar 15 01:00 kbliveminearchKBLIVE_12_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 145973760 Mar 15 14:06 kbliveminearchKBLIVE_13_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 147226112 Mar 16 10:00 kbliveminearchKBLIVE_14_1_1227580491.arc
+-rw-r----- 1 oracle oinstall  13793280 Mar 17 01:36 kbliveminearchKBLIVE_15_1_1227580491.arc
+drwxr-xr-x 3 oracle oinstall      4096 Mar 17 01:43 nachmine
+drwxr-xr-x 3 oracle oinstall      4096 Mar 17 01:51 apymine
+[oracle@mislandingdbprod archlogs]$ cd kblivemine
+[oracle@mislandingdbprod kblivemine]$ ls -lrt
+total 4
+drwxr-xr-x 2 oracle oinstall 4096 Mar 11 01:40 archkblive
+[oracle@mislandingdbprod kblivemine]$ pwd
+/archlogs/kblivemine
+[oracle@mislandingdbprod kblivemine]$ ls -lrt
+total 4
+drwxr-xr-x 2 oracle oinstall 4096 Mar 11 01:40 archkblive
+[oracle@mislandingdbprod kblivemine]$ cd *
+[oracle@mislandingdbprod archkblive]$ ls -lrt
+total 0
+[oracle@mislandingdbprod archkblive]$ pwd
+/archlogs/kblivemine/archkblive
+[oracle@mislandingdbprod archkblive]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Mar 17 02:22:31 2026
+Version 19.29.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+
+SQL> SQL> alter system switch logfile;
+
+System altered.
+
+SQL>
+SQL>
+SQL> /
+
+System altered.
+
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+[oracle@mislandingdbprod archkblive]$ ls -lrt
+total 0
+[oracle@mislandingdbprod archkblive]$
+[oracle@mislandingdbprod archkblive]$ pwd
+/archlogs/kblivemine/archkblive
+[oracle@mislandingdbprod archkblive]$ cd ..
+[oracle@mislandingdbprod kblivemine]$ ls -lrt
+total 4
+drwxr-xr-x 2 oracle oinstall 4096 Mar 11 01:40 archkblive
+[oracle@mislandingdbprod kblivemine]$ ls -lrt
+total 4
+drwxr-xr-x 2 oracle oinstall 4096 Mar 11 01:40 archkblive
+[oracle@mislandingdbprod kblivemine]$
+[oracle@mislandingdbprod kblivemine]$ pwd
+/archlogs/kblivemine
+[oracle@mislandingdbprod kblivemine]$ cd ..
+[oracle@mislandingdbprod archlogs]$ ls -lrt
+total 1258836
+drwx------ 2 oracle oinstall     16384 Mar  9 04:09 lost+found
+drwxr-xr-x 3 oracle oinstall      4096 Mar 11 01:40 kblivemine
+-rw-r----- 1 oracle oinstall 166867968 Mar 11 09:00 kbliveminearchKBLIVE_7_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 152301056 Mar 11 22:00 kbliveminearchKBLIVE_8_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 145629696 Mar 12 20:00 kbliveminearchKBLIVE_9_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 148223488 Mar 13 21:00 kbliveminearchKBLIVE_10_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 155337216 Mar 14 10:05 kbliveminearchKBLIVE_11_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 146672640 Mar 15 01:00 kbliveminearchKBLIVE_12_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 145973760 Mar 15 14:06 kbliveminearchKBLIVE_13_1_1227580491.arc
+-rw-r----- 1 oracle oinstall 147226112 Mar 16 10:00 kbliveminearchKBLIVE_14_1_1227580491.arc
+-rw-r----- 1 oracle oinstall  13793280 Mar 17 01:36 kbliveminearchKBLIVE_15_1_1227580491.arc
+drwxr-xr-x 3 oracle oinstall      4096 Mar 17 01:43 nachmine
+drwxr-xr-x 3 oracle oinstall      4096 Mar 17 01:51 apymine
+-rw-r----- 1 oracle oinstall  66964992 Mar 17 02:23 kbliveminearchKBLIVE_16_1_1227580491.arc
+-rw-r----- 1 oracle oinstall      7168 Mar 17 02:23 kbliveminearchKBLIVE_17_1_1227580491.arc
+[oracle@mislandingdbprod archlogs]$ date
+Tue Mar 17 02:24:11 AM EDT 2026
+[oracle@mislandingdbprod archlogs]$ pwd
+/archlogs
+[oracle@mislandingdbprod archlogs]$ cd kblivemine
+[oracle@mislandingdbprod kblivemine]$ ls -lrt
+total 4
+drwxr-xr-x 2 oracle oinstall 4096 Mar 11 01:40 archkblive
+[oracle@mislandingdbprod kblivemine]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Mar 17 02:25:01 2026
+Version 19.29.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+
+SQL> set lines 300
+SQL> sho parameter archive
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+archive_lag_target                   integer     0
+log_archive_config                   string
+log_archive_dest                     string
+log_archive_dest_1                   string      location=/archlogs/kbliveminea
+                                                 rch VALID_FOR=(online_logfile,
+                                                 PRIMARY_ROLE)
+log_archive_dest_10                  string
+log_archive_dest_11                  string
+log_archive_dest_12                  string
+log_archive_dest_13                  string
+log_archive_dest_14                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_15                  string
+log_archive_dest_16                  string
+log_archive_dest_17                  string
+log_archive_dest_18                  string
+log_archive_dest_19                  string
+log_archive_dest_2                   string
+log_archive_dest_20                  string
+log_archive_dest_21                  string
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+log_archive_dest_3                   string
+log_archive_dest_30                  string
+log_archive_dest_31                  string
+log_archive_dest_4                   string
+log_archive_dest_5                   string
+log_archive_dest_6                   string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_7                   string
+log_archive_dest_8                   string
+log_archive_dest_9                   string
+log_archive_dest_state_1             string      enable
+log_archive_dest_state_10            string      enable
+log_archive_dest_state_11            string      enable
+log_archive_dest_state_12            string      enable
+log_archive_dest_state_13            string      enable
+log_archive_dest_state_14            string      enable
+log_archive_dest_state_15            string      enable
+log_archive_dest_state_16            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_17            string      enable
+log_archive_dest_state_18            string      enable
+log_archive_dest_state_19            string      enable
+log_archive_dest_state_2             string      enable
+log_archive_dest_state_20            string      enable
+log_archive_dest_state_21            string      enable
+log_archive_dest_state_22            string      enable
+log_archive_dest_state_23            string      enable
+log_archive_dest_state_24            string      enable
+log_archive_dest_state_25            string      enable
+log_archive_dest_state_26            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_27            string      enable
+log_archive_dest_state_28            string      enable
+log_archive_dest_state_29            string      enable
+log_archive_dest_state_3             string      enable
+log_archive_dest_state_30            string      enable
+log_archive_dest_state_31            string      enable
+log_archive_dest_state_4             string      enable
+log_archive_dest_state_5             string      enable
+log_archive_dest_state_6             string      enable
+log_archive_dest_state_7             string      enable
+log_archive_dest_state_8             string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_9             string      enable
+log_archive_duplex_dest              string
+log_archive_format                   string      KBLIVE_%s_%t_%r.arc
+log_archive_max_processes            integer     4
+log_archive_min_succeed_dest         integer     1
+log_archive_start                    boolean     FALSE
+log_archive_trace                    integer     0
+SQL> log_archive_dest_1='location=/archlogs/kblivemine/arch VALID_FOR=(online_logfileS,PRIMARY_ROLE)';^[[D^C
+
+SQL> alter system set log_archive_dest_1='location=/archlogs/kblivemine/arch VALID_FOR=(online_logfileS,PRIMARY_ROLE)';
+
+System altered.
+
+SQL> alter system set log_archive_dest_2='location=/archlogs/kblivemine/archkblive VALID_FOR=(STANDBY_LOGFILE,ALL_ROLES)';
+
+System altered.
+
+SQL> sho parameter db_uni
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+db_unique_name                       string      livemine
+SQL> alter system set log_archive_config='DG_CONFIG=(KBLIVE,KBLIVEDR,livemine)';
+
+System altered.
+
+SQL> set lines 300
+SQL> sho parameter archive
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+archive_lag_target                   integer     0
+log_archive_config                   string      DG_CONFIG=(KBLIVE,KBLIVEDR,liv
+                                                 emine)
+log_archive_dest                     string
+log_archive_dest_1                   string      location=/archlogs/kblivemine/
+                                                 arch VALID_FOR=(online_logfile
+                                                 S,PRIMARY_ROLE)
+log_archive_dest_10                  string
+log_archive_dest_11                  string
+log_archive_dest_12                  string
+log_archive_dest_13                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_14                  string
+log_archive_dest_15                  string
+log_archive_dest_16                  string
+log_archive_dest_17                  string
+log_archive_dest_18                  string
+log_archive_dest_19                  string
+log_archive_dest_2                   string      location=/archlogs/kblivemine/
+                                                 archkblive VALID_FOR=(STANDBY_
+                                                 LOGFILE,ALL_ROLES)
+log_archive_dest_20                  string
+log_archive_dest_21                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+log_archive_dest_3                   string
+log_archive_dest_30                  string
+log_archive_dest_31                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_4                   string
+log_archive_dest_5                   string
+log_archive_dest_6                   string
+log_archive_dest_7                   string
+log_archive_dest_8                   string
+log_archive_dest_9                   string
+log_archive_dest_state_1             string      enable
+log_archive_dest_state_10            string      enable
+log_archive_dest_state_11            string      enable
+log_archive_dest_state_12            string      enable
+log_archive_dest_state_13            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_14            string      enable
+log_archive_dest_state_15            string      enable
+log_archive_dest_state_16            string      enable
+log_archive_dest_state_17            string      enable
+log_archive_dest_state_18            string      enable
+log_archive_dest_state_19            string      enable
+log_archive_dest_state_2             string      enable
+log_archive_dest_state_20            string      enable
+log_archive_dest_state_21            string      enable
+log_archive_dest_state_22            string      enable
+log_archive_dest_state_23            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_24            string      enable
+log_archive_dest_state_25            string      enable
+log_archive_dest_state_26            string      enable
+log_archive_dest_state_27            string      enable
+log_archive_dest_state_28            string      enable
+log_archive_dest_state_29            string      enable
+log_archive_dest_state_3             string      enable
+log_archive_dest_state_30            string      enable
+log_archive_dest_state_31            string      enable
+log_archive_dest_state_4             string      enable
+log_archive_dest_state_5             string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_6             string      enable
+log_archive_dest_state_7             string      enable
+log_archive_dest_state_8             string      enable
+log_archive_dest_state_9             string      enable
+log_archive_duplex_dest              string
+log_archive_format                   string      KBLIVE_%s_%t_%r.arc
+log_archive_max_processes            integer     4
+log_archive_min_succeed_dest         integer     1
+log_archive_start                    boolean     FALSE
+log_archive_trace                    integer     0
+SQL>
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+[oracle@mislandingdbprod kblivemine]$ pwd
+/archlogs/kblivemine
+[oracle@mislandingdbprod kblivemine]$ cd $ORACLE_HOME/dbs
+[oracle@mislandingdbprod dbs]$ ls -lrt *orapw*
+-rw-r----- 1 oracle oinstall 6144 Mar 17 01:36 orapwlivemine
+[oracle@mislandingdbprod dbs]$ mv orapwlivemine orapwlivemine_orig
+[oracle@mislandingdbprod dbs]$
+[oracle@mislandingdbprod dbs]$
+[oracle@mislandingdbprod dbs]$ pwd
+/u01/app/oracle/product/EE/19c/dbhome_1/dbs
+[oracle@mislandingdbprod dbs]$ ls -lrt
+total 60756
+-rw-r--r-- 1 oracle oinstall     3079 May 14  2015 init.ora
+-rw-r----- 1 oracle oinstall     2048 Nov 26 10:52 orapwKBLIVE
+-rw-r--r-- 1 oracle oinstall      682 Mar 11 01:00 initnachmine.ora
+-rw-r----- 1 oracle oinstall       24 Mar 11 01:03 lkNACHMINE
+-rw-r--r-- 1 oracle oinstall      684 Mar 11 01:35 initapymine.ora
+-rw-r----- 1 oracle oinstall       24 Mar 11 01:37 lkAPYMINE
+-rw-r--r-- 1 oracle oinstall      689 Mar 11 01:58 initlivemine.ora
+-rw-r----- 1 oracle oinstall       24 Mar 11 02:03 lkLIVEMINE
+-rw-rw---- 1 oracle oinstall     1544 Mar 11 02:25 hc_kblivemine.dat
+-rw-rw---- 1 oracle oinstall     1544 Mar 17 01:36 hc_livemine.dat
+-rw-r----- 1 oracle oinstall     6144 Mar 17 01:36 orapwlivemine_orig
+-rw-rw---- 1 oracle oinstall     1544 Mar 17 01:43 hc_nachmine.dat
+-rw-r----- 1 oracle oinstall     3584 Mar 17 01:43 spfilenachmine.ora
+-rw-rw---- 1 oracle oinstall     1544 Mar 17 01:51 hc_apymine.dat
+-rw-r----- 1 oracle oinstall     3584 Mar 17 01:51 spfileapymine.ora
+-rw-r----- 1 oracle oinstall 31014912 Mar 17 02:26 snapcf_livemine.f
+-rw-r----- 1 oracle oinstall 31129600 Mar 17 02:26 c-2740486155-20260317-00
+-rw-r----- 1 oracle oinstall     3584 Mar 17 02:31 spfilelivemine.ora
+[oracle@mislandingdbprod dbs]$ ls -lrt
+total 60756
+-rw-r--r-- 1 oracle oinstall     3079 May 14  2015 init.ora
+-rw-r----- 1 oracle oinstall     2048 Nov 26 10:52 orapwKBLIVE
+-rw-r--r-- 1 oracle oinstall      682 Mar 11 01:00 initnachmine.ora
+-rw-r----- 1 oracle oinstall       24 Mar 11 01:03 lkNACHMINE
+-rw-r--r-- 1 oracle oinstall      684 Mar 11 01:35 initapymine.ora
+-rw-r----- 1 oracle oinstall       24 Mar 11 01:37 lkAPYMINE
+-rw-r--r-- 1 oracle oinstall      689 Mar 11 01:58 initlivemine.ora
+-rw-r----- 1 oracle oinstall       24 Mar 11 02:03 lkLIVEMINE
+-rw-rw---- 1 oracle oinstall     1544 Mar 11 02:25 hc_kblivemine.dat
+-rw-rw---- 1 oracle oinstall     1544 Mar 17 01:36 hc_livemine.dat
+-rw-r----- 1 oracle oinstall     6144 Mar 17 01:36 orapwlivemine_orig
+-rw-rw---- 1 oracle oinstall     1544 Mar 17 01:43 hc_nachmine.dat
+-rw-r----- 1 oracle oinstall     3584 Mar 17 01:43 spfilenachmine.ora
+-rw-rw---- 1 oracle oinstall     1544 Mar 17 01:51 hc_apymine.dat
+-rw-r----- 1 oracle oinstall     3584 Mar 17 01:51 spfileapymine.ora
+-rw-r----- 1 oracle oinstall 31014912 Mar 17 02:26 snapcf_livemine.f
+-rw-r----- 1 oracle oinstall 31129600 Mar 17 02:26 c-2740486155-20260317-00
+-rw-r----- 1 oracle oinstall     3584 Mar 17 02:31 spfilelivemine.ora
+[oracle@mislandingdbprod dbs]$ mv orapwKBLIVE orapwlivemine
+[oracle@mislandingdbprod dbs]$ cd /archlogs/kblivemine/
+[oracle@mislandingdbprod kblivemine]$ ls -lrt
+total 4
+drwxr-xr-x 2 oracle oinstall 4096 Mar 17 02:40 archkblive
+[oracle@mislandingdbprod kblivemine]$ cd *
+[oracle@mislandingdbprod archkblive]$ ls -lrt
+total 87164
+-rw-r----- 1 oracle oinstall  89081344 Mar 17 02:40 KBLIVE_30284_1_1085054558.arc
+-rw-r----- 1 oracle oinstall 209715712 Mar 17 02:41 KBLIVE_30285_1_1085054558.arc
+[oracle@mislandingdbprod archkblive]$
+[oracle@mislandingdbprod archkblive]$
+[oracle@mislandingdbprod archkblive]$ ls -lrt
+total 87212
+-rw-r----- 1 oracle oinstall  89081344 Mar 17 02:40 KBLIVE_30284_1_1085054558.arc
+-rw-r----- 1 oracle oinstall    191488 Mar 17 02:42 KBLIVE_30285_1_1085054558.arc
+-rw-r----- 1 oracle oinstall     16384 Mar 17 02:42 KBLIVE_30286_1_1085054558.arc
+-rw-r----- 1 oracle oinstall 209715712 Mar 17 02:42 KBLIVE_30287_1_1085054558.arc
+[oracle@mislandingdbprod archkblive]$
+
+======================SOURCE SIDE=======================================================
+
+
+
+
+
+
+Using username "oracle".
+Pre-authentication banner message from server:
+|
+| ##################################################################
+| |        You are logged into KARNATAKA BANK  LIMITED Systems
+| |      Only authorised persons are allowed to access the system
+| |                   All actions will be monitored!!
+| |##################################################################
+|
+|
+End of banner message from server
+Last login: Tue Mar 17 11:34:21 2026
+[oracle@dcpmjjbydbprd ~]$ ps -ef |grep pmon
+oracle     69305       1  0 Feb28 ?        00:01:29 ora_pmon_KBLIVE
+oracle   1773727 1773390  0 11:34 pts/0    00:00:00 grep --color=auto pmon
+[oracle@dcpmjjbydbprd ~]$
+[oracle@dcpmjjbydbprd ~]$
+[oracle@dcpmjjbydbprd ~]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Mar 17 11:34:57 2026
+Version 19.29.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+
+SQL> COL MEMBER FORMAT A90
+SET LINESIZE 300
+SELECT G.GROUP#, L.MEMBER,G.thread#, G.STATUS, G.BYTES/1024/1024/1024, G.ARCHIVED, G.SEQUENCE#
+FROM V$STANDBY_LOG G, V$LOGFILE L
+WHERE G.GROUP#=L.GROUP#
+ORDER BY G.GROUP#;
+SQL> SQL>   2    3    4
+    GROUP# MEMBER                                                                                        THREAD# STATUS     G.BYTES/1024/1024/1024 ARC  SEQUENCE#
+---------- ------------------------------------------------------------------------------------------ ---------- ---------- ---------------------- --- ----------
+        11 /log1/KBLIVE/onlinelog/o1_mf_11_jop9dyff_standby11a.log                                             1 UNASSIGNED               .1953125 YES      0
+        11 /log2/KBLIVE/onlinelog/o1_mf_11_jop9dykh_standby11b.log                                             1 UNASSIGNED               .1953125 YES      0
+        12 /log1/KBLIVE/onlinelog/o1_mf_12_jop9dyfp_standby12a.log                                             1 UNASSIGNED               .1953125 YES      0
+        12 /log2/KBLIVE/onlinelog/o1_mf_12_jop9dymn_standby12b.log                                             1 UNASSIGNED               .1953125 YES      0
+        13 /log1/KBLIVE/onlinelog/o1_mf_13_jop9dyg0_standby13a.log                                             1 UNASSIGNED               .1953125 YES      0
+        13 /log2/KBLIVE/onlinelog/o1_mf_13_jop9dyod_standby13b.log                                             1 UNASSIGNED               .1953125 YES      0
+        14 /log1/KBLIVE/onlinelog/o1_mf_14_jop9dyg0_standby14a.log                                             1 UNASSIGNED               .1953125 YES      0
+        14 /log2/KBLIVE/onlinelog/o1_mf_14_jop9dyod_standby14b.log                                             1 UNASSIGNED               .1953125 YES      0
+
+8 rows selected.
+
+SQL> COL MEMBER FORMAT A90
+SET LINESIZE 300
+SELECT G.GROUP#, L.MEMBER,G.thread#, G.STATUS, G.BYTES/1024/1024, G.ARCHIVED, G.SEQUENCE#
+FROM V$STANDBY_LOG G, V$LOGFILE L
+WHERE G.GROUP#=L.GROUP#
+ORDER BY G.GROUP#;SQL> SQL>   2    3    4
+
+    GROUP# MEMBER                                                                                        THREAD# STATUS     G.BYTES/1024/1024 ARC  SEQUENCE#
+---------- ------------------------------------------------------------------------------------------ ---------- ---------- ----------------- --- ----------
+        11 /log1/KBLIVE/onlinelog/o1_mf_11_jop9dyff_standby11a.log                                             1 UNASSIGNED               200 YES          0
+        11 /log2/KBLIVE/onlinelog/o1_mf_11_jop9dykh_standby11b.log                                             1 UNASSIGNED               200 YES          0
+        12 /log1/KBLIVE/onlinelog/o1_mf_12_jop9dyfp_standby12a.log                                             1 UNASSIGNED               200 YES          0
+        12 /log2/KBLIVE/onlinelog/o1_mf_12_jop9dymn_standby12b.log                                             1 UNASSIGNED               200 YES          0
+        13 /log1/KBLIVE/onlinelog/o1_mf_13_jop9dyg0_standby13a.log                                             1 UNASSIGNED               200 YES          0
+        13 /log2/KBLIVE/onlinelog/o1_mf_13_jop9dyod_standby13b.log                                             1 UNASSIGNED               200 YES          0
+        14 /log1/KBLIVE/onlinelog/o1_mf_14_jop9dyg0_standby14a.log                                             1 UNASSIGNED               200 YES          0
+        14 /log2/KBLIVE/onlinelog/o1_mf_14_jop9dyod_standby14b.log                                             1 UNASSIGNED               200 YES          0
+
+8 rows selected.
+
+SQL> alter system set standby_file_management=MANUAL;
+
+System altered.
+
+SQL> alter system set standby_file_management=AUTO;
+
+System altered.
+
+SQL> set lines 300
+SQL> sho parameter archive
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+archive_lag_target                   integer     0
+log_archive_config                   string      dg_config=(KBLIVE,KBLIVEDR)
+log_archive_dest                     string
+log_archive_dest_1                   string      location=/archlogs/KBLIVE/arch
+                                                 ivelogs
+log_archive_dest_10                  string
+log_archive_dest_11                  string
+log_archive_dest_12                  string
+log_archive_dest_13                  string
+log_archive_dest_14                  string
+log_archive_dest_15                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_16                  string
+log_archive_dest_17                  string
+log_archive_dest_18                  string
+log_archive_dest_19                  string
+log_archive_dest_2                   string      service="kblivedr_odg", ASYNC
+                                                 NOAFFIRM delay=0 optional comp
+                                                 ression=disable max_failure=0
+                                                 reopen=300 db_unique_name="kbl
+                                                 ivedr" net_timeout=30, valid_f
+                                                 or=(online_logfile,all_roles)
+log_archive_dest_20                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_21                  string
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+log_archive_dest_3                   string
+log_archive_dest_30                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_31                  string
+log_archive_dest_4                   string
+log_archive_dest_5                   string
+log_archive_dest_6                   string
+log_archive_dest_7                   string
+log_archive_dest_8                   string
+log_archive_dest_9                   string
+log_archive_dest_state_1             string      enable
+log_archive_dest_state_10            string      enable
+log_archive_dest_state_11            string      enable
+log_archive_dest_state_12            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_13            string      enable
+log_archive_dest_state_14            string      enable
+log_archive_dest_state_15            string      enable
+log_archive_dest_state_16            string      enable
+log_archive_dest_state_17            string      enable
+log_archive_dest_state_18            string      enable
+log_archive_dest_state_19            string      enable
+log_archive_dest_state_2             string      ENABLE
+log_archive_dest_state_20            string      enable
+log_archive_dest_state_21            string      enable
+log_archive_dest_state_22            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_23            string      enable
+log_archive_dest_state_24            string      enable
+log_archive_dest_state_25            string      enable
+log_archive_dest_state_26            string      enable
+log_archive_dest_state_27            string      enable
+log_archive_dest_state_28            string      enable
+log_archive_dest_state_29            string      enable
+log_archive_dest_state_3             string      enable
+log_archive_dest_state_30            string      enable
+log_archive_dest_state_31            string      enable
+log_archive_dest_state_4             string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_5             string      enable
+log_archive_dest_state_6             string      enable
+log_archive_dest_state_7             string      enable
+log_archive_dest_state_8             string      enable
+log_archive_dest_state_9             string      enable
+log_archive_duplex_dest              string
+log_archive_format                   string      KBLIVE_%s_%t_%r.arc
+log_archive_max_processes            integer     4
+log_archive_min_succeed_dest         integer     1
+log_archive_start                    boolean     FALSE
+log_archive_trace                    integer     0
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+[oracle@dcpmjjbydbprd ~]$ cd $ORACLE_HOME/dbs
+[oracle@dcpmjjbydbprd dbs]$ ls -lrt *orapw*
+-rw-r----- 1 oracle oinstall 2048 Nov 26 21:22 orapwKBLIVE
+[oracle@dcpmjjbydbprd dbs]$ pd
+-bash: pd: command not found
+[oracle@dcpmjjbydbprd dbs]$ pwd
+/u01/app/oracle/product/19c/dbhome_2/dbs
+[oracle@dcpmjjbydbprd dbs]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Mar 17 12:06:28 2026
+Version 19.29.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+
+SQL>
+SQL>
+SQL> SELECT supplemental_log_data_min, force_logging FROM v$database;
+
+SUPPLEME FORCE_LOGGING
+-------- ---------------------------------------
+YES      YES
+
+SQL> alter system set ENABLE_GOLDENGATE_REPLICATION=TRUE;
+
+System altered.
+
+SQL> select file_name from dba_data_files;
+
+FILE_NAME
+--------------------------------------------------------------------------------
+/data/KBLIVE/datafiles/KBLIVE/system01.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSTEM02.dbf
+/data/KBLIVE/datafiles/KBLIVE/sysaux01.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX07.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX02.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX03.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX04.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX05.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX06.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX08.dbf
+/data/KBLIVE/datafiles/KBLIVE/SYSAUX09.dbf
+
+FILE_NAME
+--------------------------------------------------------------------------------
+/data/KBLIVE/datafiles/KBLIVE/undotbs01.dbf
+/data/KBLIVE/datafiles/KBLIVE/UNDOTBS102.dbf
+/data/KBLIVE/datafiles/KBLIVE/users01.dbf
+/data/KBLIVE/datafiles/KBLIVE/USERS07.dbf
+/data/KBLIVE/datafiles/KBLIVE/USERS02.dbf
+/data/KBLIVE/datafiles/KBLIVE/USERS03.dbf
+/data/KBLIVE/datafiles/KBLIVE/USERS04.dbf
+/data/KBLIVE/datafiles/KBLIVE/USERS05.dbf
+/data/KBLIVE/datafiles/KBLIVE/USERS06.dbf
+/data/KBLIVE/datafiles/KBLIVE/USERS08.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBSMOBILEDB.dbf
+
+FILE_NAME
+--------------------------------------------------------------------------------
+/data/KBLIVE/datafiles/KBLIVE/TBSMOBILEDB01.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBSPORTAL.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBSPORTAL01.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBSPORTAL02.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES01.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES02.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES03.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES04.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES05.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES06.dbf
+
+FILE_NAME
+--------------------------------------------------------------------------------
+/data/KBLIVE/datafiles/KBLIVE/TBFES07.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES08.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES09.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES10.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES11.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES12.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES13.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES14.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES15.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES16.dbf
+/data/KBLIVE/datafiles/KBLIVE/TBFES17.dbf
+
+FILE_NAME
+--------------------------------------------------------------------------------
+/data/KBLIVE/datafiles/KBLIVE/KTK_USERS_01.dbf
+
+45 rows selected.
+
+SQL> create tablespace TBS_GGS datafile '/data/KBLIVE/datafiles/KBLIVE/tbs_ggs_01.dbf' size 500M;
+
+Tablespace created.
+
+SQL> create user gguser identified by gguser default tablespace TBS_GGS temporary tablespace temp;
+
+User created.
+
+SQL> alter user gguser quota unlimited on TBS_GGS;
+
+User altered.
+
+SQL> grant connect,resource to gguser;
+grant create session to gguser;
+grant select any dictionary, select any table,SELECT ANY TRANSACTION to gguser;
+grant create table, alter any table to gguser;
+grant flashback any table to gguser;
+grant execute on dbms_flashback to gguser;
+grant execute on utl_file to gguser;
+grant select on system.logmnr_session$ to gguser;
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+Grant succeeded.
+
+SQL>
+
+Grant succeeded.
+
+SQL>
+SQL> EXEC DBMS_GOLDENGATE_AUTH.GRANT_ADMIN_PRIVILEGE(grantee => 'gguser', privilege_type => 'capture',  grant_select_privileges=> true, do_grants => TRUE);
+GRANT SELECT ON V_$DATABASE TO gguser;
+
+PL/SQL procedure successfully completed.
+
+SQL>
+Grant succeeded.
+
+SQL> set lines 300
+SQL> sho parameter archive
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+archive_lag_target                   integer     0
+log_archive_config                   string      dg_config=(KBLIVE,KBLIVEDR)
+log_archive_dest                     string
+log_archive_dest_1                   string      location=/archlogs/KBLIVE/arch
+                                                 ivelogs
+log_archive_dest_10                  string
+log_archive_dest_11                  string
+log_archive_dest_12                  string
+log_archive_dest_13                  string
+log_archive_dest_14                  string
+log_archive_dest_15                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_16                  string
+log_archive_dest_17                  string
+log_archive_dest_18                  string
+log_archive_dest_19                  string
+log_archive_dest_2                   string      service="kblivedr_odg", ASYNC
+                                                 NOAFFIRM delay=0 optional comp
+                                                 ression=disable max_failure=0
+                                                 reopen=300 db_unique_name="kbl
+                                                 ivedr" net_timeout=30, valid_f
+                                                 or=(online_logfile,all_roles)
+log_archive_dest_20                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_21                  string
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+log_archive_dest_3                   string
+log_archive_dest_30                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_31                  string
+log_archive_dest_4                   string
+log_archive_dest_5                   string
+log_archive_dest_6                   string
+log_archive_dest_7                   string
+log_archive_dest_8                   string
+log_archive_dest_9                   string
+log_archive_dest_state_1             string      enable
+log_archive_dest_state_10            string      enable
+log_archive_dest_state_11            string      enable
+log_archive_dest_state_12            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_13            string      enable
+log_archive_dest_state_14            string      enable
+log_archive_dest_state_15            string      enable
+log_archive_dest_state_16            string      enable
+log_archive_dest_state_17            string      enable
+log_archive_dest_state_18            string      enable
+log_archive_dest_state_19            string      enable
+log_archive_dest_state_2             string      ENABLE
+log_archive_dest_state_20            string      enable
+log_archive_dest_state_21            string      enable
+log_archive_dest_state_22            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_23            string      enable
+log_archive_dest_state_24            string      enable
+log_archive_dest_state_25            string      enable
+log_archive_dest_state_26            string      enable
+log_archive_dest_state_27            string      enable
+log_archive_dest_state_28            string      enable
+log_archive_dest_state_29            string      enable
+log_archive_dest_state_3             string      enable
+log_archive_dest_state_30            string      enable
+log_archive_dest_state_31            string      enable
+log_archive_dest_state_4             string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_5             string      enable
+log_archive_dest_state_6             string      enable
+log_archive_dest_state_7             string      enable
+log_archive_dest_state_8             string      enable
+log_archive_dest_state_9             string      enable
+log_archive_duplex_dest              string
+log_archive_format                   string      KBLIVE_%s_%t_%r.arc
+log_archive_max_processes            integer     4
+log_archive_min_succeed_dest         integer     1
+log_archive_start                    boolean     FALSE
+log_archive_trace                    integer     0
+SQL> alter system set log_archive_config='DG_CONFIG=(KBLIVE,KBLIVEDR,livemine)';
+
+System altered.
+
+SQL>
+SQL> !tnsping livemine
+
+TNS Ping Utility for Linux: Version 19.0.0.0.0 - Production on 17-MAR-2026 12:09:52
+
+Copyright (c) 1997, 2025, Oracle.  All rights reserved.
+
+Used parameter files:
+/u01/app/oracle/product/19c/dbhome_2/network/admin/sqlnet.ora
+
+
+Used TNSNAMES adapter to resolve the alias
+Attempting to contact (DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = 172.16.221.59)(PORT = 5555)) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = livemine)))
+OK (10 msec)
+
+SQL> alter system set log_archive_dest_3='SERVICE=livemine ASYNC NOREGISTER VALID_FOR=(ALL_LOGFILES,ALL_ROLES) DB_UNIQUE_NAME=livemine';
+
+System altered.
+
+SQL> set lines 300
+SQL>
+SQL> sho parameter archive
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+archive_lag_target                   integer     0
+log_archive_config                   string      DG_CONFIG=(KBLIVE,KBLIVEDR,liv
+                                                 emine)
+log_archive_dest                     string
+log_archive_dest_1                   string      location=/archlogs/KBLIVE/arch
+                                                 ivelogs
+log_archive_dest_10                  string
+log_archive_dest_11                  string
+log_archive_dest_12                  string
+log_archive_dest_13                  string
+log_archive_dest_14                  string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_15                  string
+log_archive_dest_16                  string
+log_archive_dest_17                  string
+log_archive_dest_18                  string
+log_archive_dest_19                  string
+log_archive_dest_2                   string      service="kblivedr_odg", ASYNC
+                                                 NOAFFIRM delay=0 optional comp
+                                                 ression=disable max_failure=0
+                                                 reopen=300 db_unique_name="kbl
+                                                 ivedr" net_timeout=30, valid_f
+                                                 or=(online_logfile,all_roles)
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_20                  string
+log_archive_dest_21                  string
+log_archive_dest_22                  string
+log_archive_dest_23                  string
+log_archive_dest_24                  string
+log_archive_dest_25                  string
+log_archive_dest_26                  string
+log_archive_dest_27                  string
+log_archive_dest_28                  string
+log_archive_dest_29                  string
+log_archive_dest_3                   string      SERVICE=livemine ASYNC NOREGIS
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+                                                 TER VALID_FOR=(ALL_LOGFILES,AL
+                                                 L_ROLES) DB_UNIQUE_NAME=livemi
+                                                 ne
+log_archive_dest_30                  string
+log_archive_dest_31                  string
+log_archive_dest_4                   string
+log_archive_dest_5                   string
+log_archive_dest_6                   string
+log_archive_dest_7                   string
+log_archive_dest_8                   string
+log_archive_dest_9                   string
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_1             string      enable
+log_archive_dest_state_10            string      enable
+log_archive_dest_state_11            string      enable
+log_archive_dest_state_12            string      enable
+log_archive_dest_state_13            string      enable
+log_archive_dest_state_14            string      enable
+log_archive_dest_state_15            string      enable
+log_archive_dest_state_16            string      enable
+log_archive_dest_state_17            string      enable
+log_archive_dest_state_18            string      enable
+log_archive_dest_state_19            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_2             string      ENABLE
+log_archive_dest_state_20            string      enable
+log_archive_dest_state_21            string      enable
+log_archive_dest_state_22            string      enable
+log_archive_dest_state_23            string      enable
+log_archive_dest_state_24            string      enable
+log_archive_dest_state_25            string      enable
+log_archive_dest_state_26            string      enable
+log_archive_dest_state_27            string      enable
+log_archive_dest_state_28            string      enable
+log_archive_dest_state_29            string      enable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_dest_state_3             string      enable
+log_archive_dest_state_30            string      enable
+log_archive_dest_state_31            string      enable
+log_archive_dest_state_4             string      enable
+log_archive_dest_state_5             string      enable
+log_archive_dest_state_6             string      enable
+log_archive_dest_state_7             string      enable
+log_archive_dest_state_8             string      enable
+log_archive_dest_state_9             string      enable
+log_archive_duplex_dest              string
+log_archive_format                   string      KBLIVE_%s_%t_%r.arc
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+log_archive_max_processes            integer     4
+log_archive_min_succeed_dest         integer     1
+log_archive_start                    boolean     FALSE
+log_archive_trace                    integer     0
+SQL> alter system set log_archive_dest_state_3=DEFER;
+
+System altered.
+
+SQL>  alter system set log_archive_dest_state_3=ENABLE;
+
+System altered.
+
+SQL>
+SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+[oracle@dcpmjjbydbprd dbs]$ diag
+[oracle@dcpmjjbydbprd trace]$ ls -lrt *log
+-rw-r-----  1 oracle oinstall      1714 Jun 28  2024 sqlnet.log
+-rw-r--r--  1 oracle oinstall    318092 Jul  5  2024 bkp_alerterror_05072024.log
+-rw-r-----  1 oracle oinstall  21679400 Mar 17 12:10 drcKBLIVE.log
+-rw-r-----. 1 oracle oinstall 192324824 Mar 17 12:11 alert_KBLIVE.log
+[oracle@dcpmjjbydbprd trace]$ tail -100f alert_KBLIVE.log
+TABLE SYS.WRP$_REPORTS: ADDED INTERVAL PARTITION SYS_P16839 (5919) VALUES LESS THAN (TO_DATE(' 2026-03-17 01:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+TABLE SYS.WRP$_REPORTS_DETAILS: ADDED INTERVAL PARTITION SYS_P16840 (5919) VALUES LESS THAN (TO_DATE(' 2026-03-17 01:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+2026-03-16T09:40:30.210496+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T09:43:19.148001+05:30
+Thread 1 advanced to log sequence 30281 (LGWR switch),  current SCN: 2188142051128
+  Current log# 2 seq# 30281 mem# 0: /log1/KBLIVE/onlinelog/o1_mf_2_jop9dyfp_.log
+  Current log# 2 seq# 30281 mem# 1: /log2/KBLIVE/onlinelog/o1_mf_2_jop9dymn_.log
+2026-03-16T09:43:20.399596+05:30
+ARC1 (PID:69868): Archived Log entry 33637 added for B-1085054558.T-1.S-30280 LOS:0x000001fd6a319164 NXS:0x000001fd776dff38 NAB:265024 ID 0x402937ee LAD:1
+2026-03-16T10:14:00.774621+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T11:19:02.907623+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T11:30:00.146619+05:30
+Closing scheduler window
+Closing Resource Manager plan via scheduler window
+2026-03-16T13:19:29.257566+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T14:49:39.821965+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T15:22:09.200909+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T15:52:57.866766+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T15:59:19.399416+05:30
+Thread 1 advanced to log sequence 30282 (LGWR switch),  current SCN: 2188605540636
+  Current log# 3 seq# 30282 mem# 0: /log1/KBLIVE/onlinelog/o1_mf_3_jop9dyg0_.log
+  Current log# 3 seq# 30282 mem# 1: /log2/KBLIVE/onlinelog/o1_mf_3_jop9dyod_.log
+2026-03-16T15:59:20.079576+05:30
+ARC2 (PID:69870): Archived Log entry 33638 added for B-1085054558.T-1.S-30281 LOS:0x000001fd776dff38 NXS:0x000001fd930e44fe NAB:292948 ID 0x402937ee LAD:1
+2026-03-16T16:35:25.539138+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T19:13:44.084664+05:30
+Thread 1 advanced to log sequence 30283 (LGWR switch),  current SCN: 2188845107172
+  Current log# 1 seq# 30283 mem# 0: /log1/KBLIVE/onlinelog/o1_mf_1_jop9dyff_.log
+  Current log# 1 seq# 30283 mem# 1: /log2/KBLIVE/onlinelog/o1_mf_1_jop9dykh_.log
+2026-03-16T19:13:44.832166+05:30
+ARC3 (PID:69872): Archived Log entry 33641 added for B-1085054558.T-1.S-30282 LOS:0x000001fd930e44fe NXS:0x000001fda155c7e4 NAB:264994 ID 0x402937ee LAD:1
+2026-03-16T21:44:41.977983+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T21:44:41.977987+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-16T22:30:19.963327+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-17T00:15:31.166636+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-17T00:17:23.231904+05:30
+TABLE SYS.WRP$_REPORTS_TIME_BANDS: ADDED INTERVAL PARTITION SYS_P16843 (5919) VALUES LESS THAN (TO_DATE(' 2026-03-17 01:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+2026-03-17T01:15:25.424666+05:30
+TABLE SYS.WRP$_REPORTS: ADDED INTERVAL PARTITION SYS_P16844 (5920) VALUES LESS THAN (TO_DATE(' 2026-03-18 01:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+TABLE SYS.WRP$_REPORTS_DETAILS: ADDED INTERVAL PARTITION SYS_P16845 (5920) VALUES LESS THAN (TO_DATE(' 2026-03-18 01:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+2026-03-17T05:30:38.650571+05:30
+Thread 1 advanced to log sequence 30284 (LGWR switch),  current SCN: 2189192634251
+  Current log# 2 seq# 30284 mem# 0: /log1/KBLIVE/onlinelog/o1_mf_2_jop9dyfp_.log
+  Current log# 2 seq# 30284 mem# 1: /log2/KBLIVE/onlinelog/o1_mf_2_jop9dymn_.log
+2026-03-17T05:30:39.252792+05:30
+ARC0 (PID:69864): Archived Log entry 33643 added for B-1085054558.T-1.S-30283 LOS:0x000001fda155c7e4 NXS:0x000001fdb60c9f8b NAB:269654 ID 0x402937ee LAD:1
+2026-03-17T07:30:00.083443+05:30
+Setting Resource Manager plan SCHEDULER[0x4D52]:DEFAULT_MAINTENANCE_PLAN via scheduler window
+2026-03-17T08:29:06.080171+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-17T09:54:38.883983+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-17T11:08:33.049419+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-17T11:29:11.428700+05:30
+Warning: long redo log write elapsed times detected, the LG* process tracefiles have more details
+2026-03-17T11:30:00.008071+05:30
+Closing scheduler window
+Closing Resource Manager plan via scheduler window
+2026-03-17T11:36:59.396054+05:30
+ALTER SYSTEM SET standby_file_management='MANUAL' SCOPE=BOTH;
+2026-03-17T11:45:11.842975+05:30
+ALTER SYSTEM SET standby_file_management='AUTO' SCOPE=BOTH;
+2026-03-17T12:06:37.494199+05:30
+ALTER SYSTEM SET enable_goldengate_replication=TRUE SCOPE=BOTH;
+2026-03-17T12:07:07.965007+05:30
+create tablespace TBS_GGS datafile '/data/KBLIVE/datafiles/KBLIVE/tbs_ggs_01.dbf' size 500M
+2026-03-17T12:07:11.527079+05:30
+Tablespace created: TBS_GGS ts# 12
+Completed: create tablespace TBS_GGS datafile '/data/KBLIVE/datafiles/KBLIVE/tbs_ggs_01.dbf' size 500M
+2026-03-17T12:09:21.962247+05:30
+.... (PID:1823328): Enable RFS client [krsr.c:18460]
+2026-03-17T12:09:21.997626+05:30
+ALTER SYSTEM SET log_archive_config='DG_CONFIG=(KBLIVE,KBLIVEDR,livemine)' SCOPE=BOTH;
+2026-03-17T12:10:03.597020+05:30
+.... (PID:1823328): Using STANDBY_ARCHIVE_DEST parameter default value as /archlogs/KBLIVE/archivelogs [krsd.c:18742]
+2026-03-17T12:10:03.637587+05:30
+ALTER SYSTEM SET log_archive_dest_3='SERVICE=livemine ASYNC NOREGISTER VALID_FOR=(ALL_LOGFILES,ALL_ROLES) DB_UNIQUE_NAME=livemine' SCOPE=BOTH;
+2026-03-17T12:10:06.480376+05:30
+Thread 1 advanced to log sequence 30285 (LGWR switch),  current SCN: 2189383910366
+  Current log# 3 seq# 30285 mem# 0: /log1/KBLIVE/onlinelog/o1_mf_3_jop9dyg0_.log
+  Current log# 3 seq# 30285 mem# 1: /log2/KBLIVE/onlinelog/o1_mf_3_jop9dyod_.log
+2026-03-17T12:10:07.014744+05:30
+ARC3 (PID:69872): Archived Log entry 33645 added for B-1085054558.T-1.S-30284 LOS:0x000001fdb60c9f8b NXS:0x000001fdc17343de NAB:173987 ID 0x402937ee LAD:1
+2026-03-17T12:11:18.776493+05:30
+ALTER SYSTEM SET log_archive_dest_state_3='DEFER' SCOPE=BOTH;
+2026-03-17T12:11:25.334829+05:30
+ALTER SYSTEM SET log_archive_dest_state_3='ENABLE' SCOPE=BOTH;
+^C
+[oracle@dcpmjjbydbprd trace]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Mar 17 12:12:06 2026
+Version 19.29.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.29.0.0.0
+
+SQL> alter system switch logfile;
+
+System altered.
+
+SQL> /
+
+System altered.
+
+SQL> archive log list
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            /archlogs/KBLIVE/archivelogs
+Oldest online log sequence     30285
+Next log sequence to archive   30287
+Current log sequence           30287
+SQL>
+

@@ -1,0 +1,15 @@
+
+
+Adding listener in Grid and Auto restart during grid bounce:
+==================================================================
+srvctl add listener -help
+ 
+LISTENER19c=(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=IPC)(KEY=LISTENER19c))))  ---------------> Syntax to add in grid listener and same shouldn't be in oracle
+
+srvctl add listener -listener LISTENER19c -endpoints "TCP:1861"
+
+srvctl status listener
+
+srvctl start listener -listener LISTENER19c
+
+srvctl status listener

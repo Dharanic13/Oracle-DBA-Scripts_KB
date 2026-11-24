@@ -1,0 +1,37 @@
+Export Stats in DB level using DBMS_STATS Package
+=======================================================
+
+EXEC DBMS_STATS.CREATE_STAT_TABLE('KBLMBANK', 'CBSINQ_STATS_06052024');
+EXEC DBMS_STATS.CREATE_STAT_TABLE('KBLMBANK', 'CBSOUTQ_STATS_06052024');
+EXEC DBMS_STATS.CREATE_STAT_TABLE('KBLMBANK', 'READREQMAIN_STATS_06052024');
+EXEC DBMS_STATS.CREATE_STAT_TABLE('KBLMBANK', 'USERSLOGINHIST_STATS_06052024');
+EXEC DBMS_STATS.CREATE_STAT_TABLE('KBLMBANK', 'LOGWRITEPE_STATS_06052024');
+EXEC DBMS_STATS.CREATE_STAT_TABLE('KBLMBANK', 'SERVICE_RRN_REF_STATS_06052024');
+EXEC DBMS_STATS.CREATE_STAT_TABLE('KBLMBANK', 'MOBSECURITYREQ_STATS_06052024');
+
+select OWNER, OBJECT_NAME,object_type, CREATED from dba_objects where OBJECT_NAME='CBSINQ_STATS_06052024';
+select OWNER, OBJECT_NAME,object_type, CREATED from dba_objects where OBJECT_NAME='CBSOUTQ_STATS_06052024';
+select OWNER, OBJECT_NAME,object_type, CREATED from dba_objects where OBJECT_NAME='READREQMAIN_STATS_06052024';
+select OWNER, OBJECT_NAME,object_type, CREATED from dba_objects where OBJECT_NAME='USERSLOGINHIST_STATS_06052024';
+select OWNER, OBJECT_NAME,object_type, CREATED from dba_objects where OBJECT_NAME='LOGWRITEPE_STATS_06052024';
+select OWNER, OBJECT_NAME,object_type, CREATED from dba_objects where OBJECT_NAME='SERVICE_RRN_REF_STATS_06052024';
+select OWNER, OBJECT_NAME,object_type, CREATED from dba_objects where OBJECT_NAME='MOBSECURITYREQ_STATS_06052024';
+
+exec dbms_stats.export_table_stats(ownname => 'KBLMBANK',stattab => 'CBSINQ_STATS_06052024', tabname => 'CBSINQ_STATS_06052024');
+exec dbms_stats.export_table_stats(ownname => 'KBLMBANK',stattab => 'CBSOUTQ_STATS_06052024', tabname => 'CBSOUTQ_STATS_06052024');
+exec dbms_stats.export_table_stats(ownname => 'KBLMBANK',stattab => 'READREQMAIN_STATS_06052024', tabname => 'READREQMAIN_STATS_06052024');
+exec dbms_stats.export_table_stats(ownname => 'KBLMBANK',stattab => 'USERSLOGINHIST_STATS_06052024', tabname => 'USERSLOGINHIST_STATS_06052024');
+exec dbms_stats.export_table_stats(ownname => 'KBLMBANK',stattab => 'LOGWRITEPE_STATS_06052024', tabname => 'LOGWRITEPE_STATS_06052024');
+exec dbms_stats.export_table_stats(ownname => 'KBLMBANK',stattab => 'SERVICE_RRN_REF_STATS_06052024', tabname => 'SERVICE_RRN_REF_STATS_06052024');
+exec dbms_stats.export_table_stats(ownname => 'KBLMBANK',stattab => 'MOBSECURITYREQ_STATS_06052024', tabname => 'MOBSECURITYREQ_STATS_06052024');
+
+
+exec dbms_stats.import_table_stats(OWNNAME=>'KBLMBANK', tabname => 'CBSINQ_STATS_06052024', STATTAB=> 'CBSINQ');
+exec dbms_stats.import_table_stats(OWNNAME=>'KBLMBANK', tabname => 'CBSOUTQ_STATS_06052024', STATTAB=> 'CBSOUTQ');
+exec dbms_stats.import_table_stats(OWNNAME=>'KBLMBANK', tabname => 'READREQMAIN_STATS_06052024', STATTAB=> 'READREQMAIN');
+exec dbms_stats.import_table_stats(OWNNAME=>'KBLMBANK', tabname => 'USERSLOGINHIST_STATS_06052024', STATTAB=> 'USERSLOGINHIST');
+exec dbms_stats.import_table_stats(OWNNAME=>'KBLMBANK', tabname => 'LOGWRITEPE_STATS_06052024', STATTAB=> 'LOGWRITEPE');
+exec dbms_stats.import_table_stats(OWNNAME=>'KBLMBANK', tabname => 'SERVICE_RRN_REF_STATS_06052024', STATTAB=> 'SERVICE_RRN_REF');
+exec dbms_stats.import_table_stats(OWNNAME=>'KBLMBANK', tabname => 'MOBSECURITYREQ_STATS_06052024', STATTAB=> 'MOBSECURITYREQ');
+
+

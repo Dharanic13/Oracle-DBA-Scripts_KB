@@ -1,0 +1,140 @@
+Production Explain Plan Details: KBLDC  - 172.16.214.5
+================================================================
+ 
+ explain plain for SELECT TRAN_DATE_BAL*:B2 FROM EAB WHERE ACID=:B1 AND EOD_DATE=(SELECT MAX( EOD_DATE) FROM EAB WHERE ACID=:B1 AND EOD_DATE<=:B3 );
+ 
+  select plan_table_output from table(dbms_xplan.display('plan_table',null,'basic'));
+ 
+ SQL> explain plan for SELECT TRAN_DATE_BAL*:B2 FROM EAB WHERE ACID=:B1 AND EOD_DATE=(SELECT MAX( EOD_DATE) FROM EAB WHERE ACID=:B1 AND EOD_DATE<=:B3 );
+
+Explained.
+
+SQL> select plan_table_output from table(dbms_xplan.display('plan_table',null,'basic'));
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------
+Plan hash value: 3492587264
+
+-----------------------------------------------------------------
+| Id  | Operation                      | Name                   |
+-----------------------------------------------------------------
+|   0 | SELECT STATEMENT               |                        |
+|   1 |  TABLE ACCESS BY INDEX ROWID   | EOD_ACCT_BAL_TABLE     |
+|   2 |   INDEX RANGE SCAN             | IDX_EOD_ACCT_BAL_TABLE |
+|   3 |    SORT AGGREGATE              |                        |
+|   4 |     FIRST ROW                  |                        |
+|   5 |      INDEX RANGE SCAN (MIN/MAX)| IDX_EOD_ACCT_BAL_TABLE |
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------
+-----------------------------------------------------------------
+
+12 rows selected.
+
+SQL>
+=============================================================================================================================================================
+KBLDC RPT - 172.20.104.16
+===============================
+
+
+SQL> @sqlid
+Enter value for sqlid: 76tukgy2kgvjw
+old   1: select * from table(dbms_xplan.display_cursor('&sqlid'))
+new   1: select * from table(dbms_xplan.display_cursor('76tukgy2kgvjw'))
+
+PLAN_TABLE_OUTPUT
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  76tukgy2kgvjw, child number 0
+-------------------------------------
+SELECT TRAN_DATE_BAL*:B2 FROM EAB WHERE ACID=:B1 AND EOD_DATE=(SELECT
+MAX( EOD_DATE) FROM EAB WHERE ACID=:B1 AND EOD_DATE<=:B3 )
+
+Plan hash value: 3492587264
+
+---------------------------------------------------------------------------------------------------------
+| Id  | Operation                      | Name                   | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT               |                        |       |       |     2 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID   | EOD_ACCT_BAL_TABLE     |     1 |    25 |     1   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN             | IDX_EOD_ACCT_BAL_TABLE |     1 |       |     1   (0)| 00:00:01 |
+|   3 |    SORT AGGREGATE              |                        |     1 |    19 |            |          |
+|   4 |     FIRST ROW                  |                        |     1 |    19 |     1   (0)| 00:00:01 |
+|*  5 |      INDEX RANGE SCAN (MIN/MAX)| IDX_EOD_ACCT_BAL_TABLE |     1 |    19 |     1   (0)| 00:00:01 |
+---------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("ACID"=:B1 AND "EOD_DATE"=)
+   5 - access("ACID"=:B1 AND "EOD_DATE"<=:B3)
+
+Note
+-----
+   - SQL plan baseline SQL_PLAN_0p4pff3mkhrcf12ca1a9a used for this statement
+
+
+28 rows selected.
+
+
+=======================================================================================================================================================
+BELOW DETAILS ARE FROM KBLDC RPT AND DROPPED THE BASELINES
+============================================================
+
+
+SQL> SELECT sql_handle, plan_name FROM dba_sql_plan_baselines WHERE signature IN ( SELECT exact_matching_signature FROM gv$sql WHERE sql_id='&SQL_ID');
+Enter value for sql_id: 76tukgy2kgvjw
+old   1: SELECT sql_handle, plan_name FROM dba_sql_plan_baselines WHERE signature IN ( SELECT exact_matching_signature FROM gv$sql WHERE sql_id='&SQL_ID')
+new   1: SELECT sql_handle, plan_name FROM dba_sql_plan_baselines WHERE signature IN ( SELECT exact_matching_signature FROM gv$sql WHERE sql_id='76tukgy2kgvjw')
+
+SQL_HANDLE                     PLAN_NAME
+------------------------------ --------------------------------------------------------------------------------------------------------------------------------
+SQL_0a92ae70e7285d8e           SQL_PLAN_0p4pff3mkhrcf12ca1a9a
+
+1 row selected.
+
+SQL>
+SQL>
+SQL>
+SQL> declare
+drop_result pls_integer;
+begin
+drop_result := DBMS_SPM.DROP_SQL_PLAN_BASELINE(
+sql_handle => 'SQL_0a92ae70e7285d8e',
+plan_name => 'SQL_PLAN_0p4pff3mkhrcf12ca1a9a');
+dbms_output.put_line(drop_result);
+end;
+/  2    3    4    5    6    7    8    9
+1
+
+PL/SQL procedure successfully completed.
+
+SQL>
+
+
+
+declare
+drop_result pls_integer;
+begin
+drop_result := DBMS_SPM.DROP_SQL_PLAN_BASELINE(
+sql_handle => 'SQL_0a92ae70e7285d8e',
+plan_name => 'SQL_PLAN_0p4pff3mkhrcf12ca1a9a');
+dbms_output.put_line(drop_result);
+end;
+/
+
+
+
+SQL> declare
+drop_result pls_integer;
+begin
+drop_result := DBMS_SPM.DROP_SQL_PLAN_BASELINE(
+sql_handle => 'SQL_0a92ae70e7285d8e',
+plan_name => 'SQL_PLAN_0p4pff3mkhrcf12ca1a9a');
+dbms_output.put_line(drop_result);
+end;
+/  2    3    4    5    6    7    8    9
+1
+
+PL/SQL procedure successfully completed.
+
+

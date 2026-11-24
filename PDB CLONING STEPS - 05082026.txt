@@ -1,0 +1,154 @@
+SQL*Plus: Release 23.26.1.0.0 - Production on Wed Aug 5 13:19:40 2026
+Version 23.26.1.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Enterprise Edition Release 23.26.1.0.0 - Production
+Version 23.26.1.0.0
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 DIGI                           READ WRITE NO
+         4 DIGICLUB                       READ WRITE NO
+SQL>
+SQL>
+SQL> ALTER SESSION SET CONTAINER = CDB$ROOT;
+
+Session altered.
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 DIGI                           READ WRITE NO
+         4 DIGICLUB                       READ WRITE NO
+SQL>
+SQL>
+SQL> ALTER PLUGGABLE DATABASE DIGI CLOSE IMMEDIATE;
+
+Pluggable database altered.
+
+SQL> SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 DIGI                           MOUNTED
+         4 DIGICLUB                       READ WRITE NO
+SQL>
+SQL> ALTER PLUGGABLE DATABASE DIGI OPEN READ ONLY;
+
+Pluggable database altered.
+
+SQL>
+SQL> SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 DIGI                           READ ONLY  NO
+         4 DIGICLUB                       READ WRITE NO
+SQL>
+SQL>
+SQL> CREATE PLUGGABLE DATABASE DIGINEW FROM DIGICLUB;
+
+Pluggable database created.
+
+SQL> SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 DIGI                           READ ONLY  NO
+         4 DIGICLUB                       READ WRITE NO
+         5 DIGINEW                        MOUNTED
+SQL>
+SQL> ALTER PLUGGABLE DATABASE DIGINEW OPEN;
+
+Pluggable database altered.
+
+SQL>  SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 DIGI                           READ ONLY  NO
+         4 DIGICLUB                       READ WRITE NO
+         5 DIGINEW                        READ WRITE NO
+SQL>
+SQL> ALTER PLUGGABLE DATABASE DIGI CLOSE IMMEDIATE;
+
+Pluggable database altered.
+
+SQL> SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 DIGI                           MOUNTED
+         4 DIGICLUB                       READ WRITE NO
+         5 DIGINEW                        READ WRITE NO
+SQL>
+SQL>
+SQL> DROP PLUGGABLE DATABASE DIGI  INCLUDING DATAFILES;
+
+Pluggable database dropped.
+
+SQL> SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 DIGICLUB                       READ WRITE NO
+         5 DIGINEW                        READ WRITE NO
+SQL>
+SQL>
+SQL>  CREATE PLUGGABLE DATABASE DIGI FROM DIGICLUB;
+
+Pluggable database created.
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 DIGICLUB                       READ WRITE NO
+         5 DIGINEW                        READ WRITE NO
+         6 DIGI                           MOUNTED
+SQL>  ALTER PLUGGABLE DATABASE DIGI open;
+
+Pluggable database altered.
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 DIGICLUB                       READ WRITE NO
+         5 DIGINEW                        READ WRITE NO
+         6 DIGI                           READ WRITE NO
+SQL> alter session set container=DIGI;
+s
+Session altered.
+
+SQL> how pdbs
+s
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         6 DIGI                           READ WRITE NO
+SQL> how parameter local
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+local_listener                       string      (ADDRESS_LIST=(ADDRESS = (PROT
+                                                 OCOL = TCP)(HOST = 172.16.217.
+                                                 253)(PORT = 1951)))
+parallel_force_local                 boolean     FALSE
+SQL> exit
+Disconnected from Oracle AI Database 26ai Enterprise Edition Release 23.26.1.0.0 - Produ

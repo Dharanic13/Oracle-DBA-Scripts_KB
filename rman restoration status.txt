@@ -1,0 +1,3 @@
+select round(sofar*8/1024/1024,2) "Completed[GB]",round(totalwork*8/1024/1024,2) "TotalWork[GB]", round((sofar*100)/totalwork,2) "%Completed",
+TO_CHAR(TRUNC(ELAPSED_SECONDS/3600),'FM9900') || ':' || TO_CHAR(TRUNC(MOD(ELAPSED_SECONDS,3600)/60),'FM00') || ':' || TO_CHAR(MOD(ELAPSED_SECONDS,60),'FM00') "Time Completed", TO_CHAR(TRUNC(TIME_REMAINING/3600),'FM9900') || ':' || TO_CHAR(TRUNC(MOD(TIME_REMAINING,3600)/60),'FM00') || ':' || TO_CHAR(MOD(TIME_REMAINING,60),'FM00') "Time Remaining"
+from v$session_longops where upper(opname) like '%RMAN%' and sofar <> totalwork and totalwork <> 0;

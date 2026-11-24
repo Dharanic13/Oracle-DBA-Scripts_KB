@@ -1,0 +1,30 @@
+PDB RENAME STEPS:
+===================
+PDB RENAME FROM KBHRPRD TO HRDEV:
+====================================
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 KBHRPRD                        MOUNTED
+         4 KBELMPRD                       MOUNTED
+
+
+Below step were performed for PDB rename to HRDEV:
+====================================================
+
+alter pluggable database KBHRPRD close;
+ 
+alter pluggable database KBHRPRD open restricted;
+
+alter session set container=KBHRPRD;
+ 
+alter pluggable database rename global_name to HRDEV;
+ 
+alter pluggable database close immediate;
+ 
+alter pluggable database open; 
+ 
+alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.195)(PORT = 6284)))' scope=both;

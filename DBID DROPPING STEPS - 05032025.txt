@@ -1,0 +1,40 @@
+172.16.213.5 - KBLDC UAT
+============================
+
+STEPS TO BE PERFORMED FOR DROPPING OLD DBID
+================================================
+
+spool <file_name>
+col owner for a12
+col object_name for a30
+col object_type for a15
+select owner,object_name,object_type from dba_objects where status='INVALID' ORDER BY OWNER,OBJECT_TYPE;
+
+select count(*) from dba_objects where  status='INVALID';
+
+select count(*),object_type from dba_objects where  status='INVALID' group by object_type;
+ 
+select owner,object_name,object_type from dba_objects where owner='SYS' and status='INVALID' ORDER BY OWNER,OBJECT_TYPE;
+ 
+Select owner,object_name,object_type from dba_objects where owner='TBAADM' and status='INVALID' ORDER BY OWNER,OBJECT_TYPE;
+ 
+select count(*),object_type from dba_objects where OWNER='TBAADM' and status='INVALID' group by object_type;
+ 
+select count(*) from dba_objects where owner='TBAADM' and status='INVALID';
+ 
+select count(*),object_type from dba_objects where OWNER='SYS' and status='INVALID' group by object_type;
+ 
+select count(*) from dba_objects where owner='SYS' and status='INVALID';
+
+select DBID, max(SNAP_ID), max(BEGIN_INTERVAL_TIME), min(SNAP_ID), min(BEGIN_INTERVAL_TIME) from dba_hist_snapshot group by dbid;
+
+exec dbms_workload_repository.drop_snapshot_range(min_snap, max_snap, DBID);
+
+exec dbms_workload_repository.drop_snapshot_range(115750, 120095, 1790860817);
+
+exec dbms_swrf_internal.unregister_database(1790860817);
+
+
+select DBID, max(SNAP_ID), max(BEGIN_INTERVAL_TIME), min(SNAP_ID), min(BEGIN_INTERVAL_TIME) from dba_hist_snapshot group by dbid;
+spool off;
+

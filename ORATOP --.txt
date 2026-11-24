@@ -1,0 +1,15 @@
+
+[oracle@dcmisnew oratop]$
+[oracle@dcmisnew oratop]$
+[oracle@dcmisnew oratop]$
+[oracle@dcmisnew oratop]$ pwd
+/u01/app/oracle/product/19c/dbhome_1/suptools/oratop
+[oracle@dcmisnew oratop]$
+[oracle@dcmisnew oratop]$
+[oracle@dcmisnew oratop]$ ./oratop -f -r
+
+oratop: Release 16.5.1 Production on Sat Dec 30 12:14:03 IST 2023
+
+Copyright (c) 2011, Oracle.  All rights reserved.
+
+Enter username:/ as sysdba

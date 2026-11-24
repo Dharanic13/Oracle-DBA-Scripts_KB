@@ -1,0 +1,1916 @@
+Using username "root".
+Pre-authentication banner message from server:
+| ##################################################################
+| | |        You are logged into KARNATAKA BANK  LIMITED Systems
+| | |      Only authorised persons are allowed to access the system
+| | |                   All actions will be monitored!!
+| ##################################################################
+|
+End of banner message from server
+Activate the web console with: systemctl enable --now cockpit.socket
+
+Last login: Fri Jul 31 14:11:06 2026 from 172.16.223.4
+root@kbldcoem:~# su - monusr
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$
+monusr@kbldcoem:~$ df -h
+Filesystem                                                                      Size  Used Avail Use% Mounted on
+devtmpfs                                                                        4.0M     0  4.0M   0% /dev
+tmpfs                                                                            24G  1.2G   23G   5% /dev/shm
+tmpfs                                                                           9.4G  2.9M  9.4G   1% /run
+/dev/mapper/ol-root                                                             100G   19G   82G  19% /
+/dev/mapper/ol-var                                                               50G   12G   39G  23% /var
+/dev/mapper/oem-oms                                                             200G  105G   96G  53% /u01
+/dev/sda2                                                                       5.0G  1.1G  3.9G  22% /boot
+/dev/mapper/ol-home                                                              30G   20G   11G  66% /home
+/dev/mapper/oem-report                                                          200G   11G  190G   6% /DDSCRIPT
+/dev/mapper/oem-oemdb                                                           300G  141G  160G  47% /u02
+vspstats                                                                        5.0M     0  5.0M   0% /vspstats
+172.16.209.60:/export/DB_Patching                                               500G  349G  152G  70% /dbpatch
+tmpfs                                                                           4.7G   36K  4.7G   1% /run/user/54331
+tmpfs                                                                           4.7G   36K  4.7G   1% /run/user/0
+172.20.121.26:/export/DB_Patching                                               500G  103G  398G  21% /dbpatchdr
+tmpfs                                                                           4.7G   36K  4.7G   1% /run/user/54321
+tmpfs                                                                           4.7G   36K  4.7G   1% /run/user/1002
+172.16.224.70:/DefaultStorageDomain/_cohesity_2232378695634027_12025_834129/fs  1.6P  1.3P  327T  80% /opt/cohesity/mount_paths/nfs_oracle_mounts/oracle_834129_304612747736_path0
+monusr@kbldcoem:~$ cd /DDSCRIPT/
+ANSGUI/             EXACCDISKGROUPUTIL/ PCAVMDETAILS/       SERVICEACTION/      ZFSSCRIPT/
+ANSIBLE/            myscriptbackup/     REPORT/             YUMREPOSYNC/
+monusr@kbldcoem:~$ cd /DDSCRIPT/
+ANSGUI/             EXACCDISKGROUPUTIL/ PCAVMDETAILS/       SERVICEACTION/      ZFSSCRIPT/
+ANSIBLE/            myscriptbackup/     REPORT/             YUMREPOSYNC/
+monusr@kbldcoem:~$ cd /DDSCRIPT/
+ANSGUI/             EXACCDISKGROUPUTIL/ PCAVMDETAILS/       SERVICEACTION/      ZFSSCRIPT/
+ANSIBLE/            myscriptbackup/     REPORT/             YUMREPOSYNC/
+monusr@kbldcoem:~$ cd /DDSCRIPT/ANSIBLE/
+AHF/           DBINV/         DRDRILL_SETUP/ EMAGENT/       OEMJDK/        OPATCH/
+monusr@kbldcoem:~$ cd /DDSCRIPT/ANSIBLE/
+AHF/           DBINV/         DRDRILL_SETUP/ EMAGENT/       OEMJDK/        OPATCH/
+monusr@kbldcoem:~$ cd /DDSCRIPT/ANSIBLE/D
+DBINV/         DRDRILL_SETUP/
+monusr@kbldcoem:~$ cd /DDSCRIPT/ANSIBLE/D
+DBINV/         DRDRILL_SETUP/
+monusr@kbldcoem:~$ cd /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/
+group_vars/ inventory/  playbooks/  RACDB/      STANDALONE/
+monusr@kbldcoem:~$ cd /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ls -lrth
+total 36K
+drwxr-xr-x   2 monusr monusr    6 Dec 10  2025 roles
+drwxr-xr-x   3 monusr monusr   42 Jan 19  2026 callback_plugins
+drwxr-xr-x   2 monusr monusr   25 Feb  4 15:54 vars
+-rw-r--r--   1 monusr monusr  427 Feb  4 19:08 prechecks_main.yml
+drwxr-xr-x   2 monusr monusr 4.0K Feb  5 17:50 playbooks
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:14 ansible.cfgolv
+-rw-r--r--   1 monusr monusr  451 Feb 18 16:25 switchover_main.yml
+drwxr-xr-x   3 monusr monusr   17 Feb 18 16:26 group_vars_bkp
+-rw-r--r--   1 monusr monusr  402 Feb 19 17:38 ansible.cfg1
+drwxr-xr-x   6 monusr monusr   84 Feb 21 19:56 orchestrator
+drwxr-xr-x   2 monusr monusr 4.0K Jul 30 18:57 inventory
+drwxr-xr-x 133 monusr monusr 4.0K Jul 30 21:11 logs
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ls -lrth inventory/
+total 76K
+-rw-r--r-- 1 monusr monusr  993 Feb 10 12:52 hosts.ini_10022025
+-rw-r--r-- 1 monusr monusr  991 Feb 17 17:21 hosts.ini_10022026_ideal4
+-rw-r--r-- 1 monusr monusr 1.1K Feb 18 13:56 hosts.ini_vaulttest
+-rw-r--r-- 1 monusr monusr 1000 Feb 18 16:37 hosts.ini_10022026
+-rw-r--r-- 1 monusr monusr  992 Feb 19 13:59 hosts.ini
+-rw-r--r-- 1 monusr monusr  993 Feb 21 14:37 hosts_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Feb 21 19:06 hosts.ini_10022026_mpb
+-rw-r--r-- 1 monusr monusr  996 Jul 28 16:01 hosts_DPSPLUS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1002 Jul 28 16:19 hosts_DPSPLUS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:22 hosts_MPB_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:27 hosts_MPB_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  974 Jul 30 17:08 hosts_UPI_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  973 Jul 30 17:11 hosts_UPI_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:13 hosts_LMBS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:17 hosts_LMBS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 17:29 hosts_impsxml_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 18:34 hosts_impsxml_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:45 hosts_lapscdb_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:57 hosts_lapsdrcdb_DR_switchback.ini
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ pwd
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ansible-inventory -i inventory/hosts_DPSPLUS_DC_switchover.ini --list
+{
+    "_meta": {
+        "hostvars": {
+            "DPSPLUSdcdb": {
+                "ansible_host": "172.16.209.50",
+                "ansible_port": 42202,
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "central_log_dir": "/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs",
+                "db_name": "DPSPLUS",
+                "dgmgr_dcdbname": "dpsplus",
+                "dgmgrl_sys_connect": "sys/Oracle123\\$@DPSPLUS_ODG",
+                "oracle_home": "/u01/app/oracle/product/EE/19c/dbhome_2",
+                "primary_db_unique_name": "DPSPLUS",
+                "standby_db_unique_name": "DPSPLUSDR",
+                "syspwd": "Oracle123$"
+            },
+            "DPSPLUSdrdb": {
+                "ansible_host": "172.20.123.48",
+                "ansible_port": 42202,
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "central_log_dir": "/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs",
+                "db_name": "DPSPLUS",
+                "dgmgr_drdbname": "dpsplusdr",
+                "dgmgrl_sys_connect": "sys/Oracle123\\$@DPSPLUSDR",
+                "oracle_home": "/u01/app/oracle/product/EE/19c/dbhome_2",
+                "primary_db_unique_name": "DPSPLUS",
+                "standby_db_unique_name": "DPSPLUSDR",
+                "syspwd": "Oracle123$"
+            }
+        }
+    },
+    "all": {
+        "children": [
+            "ungrouped",
+            "test_primary",
+            "test_standby"
+        ]
+    },
+    "test_primary": {
+        "hosts": [
+            "DPSPLUSdcdb"
+        ]
+    },
+    "test_standby": {
+        "hosts": [
+            "DPSPLUSdrdb"
+        ]
+    }
+}
+
+-rw-r--r-- 1 monusr monusr  993 Feb 10 12:52 hosts.ini_10022025
+-rw-r--r-- 1 monusr monusr  991 Feb 17 17:21 hosts.ini_10022026_ideal4
+-rw-r--r-- 1 monusr monusr 1.1K Feb 18 13:56 hosts.ini_vaulttest
+-rw-r--r-- 1 monusr monusr 1000 Feb 18 16:37 hosts.ini_10022026
+-rw-r--r-- 1 monusr monusr  992 Feb 19 13:59 hosts.ini
+-rw-r--r-- 1 monusr monusr  993 Feb 21 14:37 hosts_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Feb 21 19:06 hosts.ini_10022026_mpb
+-rw-r--r-- 1 monusr monusr  996 Jul 28 16:01 hosts_DPSPLUS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1002 Jul 28 16:19 hosts_DPSPLUS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:22 hosts_MPB_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:27 hosts_MPB_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  974 Jul 30 17:08 hosts_UPI_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  973 Jul 30 17:11 hosts_UPI_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:13 hosts_LMBS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:17 hosts_LMBS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 17:29 hosts_impsxml_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 18:34 hosts_impsxml_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:45 hosts_lapscdb_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:57 hosts_lapsdrcdb_DR_switchback.ini
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ pwd
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cat hosts_DPSPLUS_DC_switchover.ini
+[test_primary]
+DPSPLUSdcdb ansible_host=172.16.209.50 db_name=DPSPLUS ansible_port=42202 syspwd=Oracle123$ dgmgr_dcdbname=dpsplus dgmgrl_sys_connect=sys/"Oracle123\$"@DPSPLUS_ODG
+
+[test_standby]
+DPSPLUSdrdb ansible_host=172.20.123.48 db_name=DPSPLUS ansible_port=42202 syspwd=Oracle123$ dgmgr_drdbname=dpsplusdr  dgmgrl_sys_connect=sys/"Oracle123\$"@DPSPLUSDR
+
+[all:vars]
+#ansible_user=oracle
+#ansible_become=yes
+#ansible_become_user=oracle
+ansible_python_interpreter=/usr/bin/python3
+
+oracle_home=/u01/app/oracle/product/EE/19c/dbhome_2
+#oracle_sid=TESTDB          # same SID on both, adjust if needed
+
+primary_db_unique_name=DPSPLUS
+standby_db_unique_name=DPSPLUSDR
+
+# Your existing precheck scripts:
+#primary_precheck_sql=/home/oracle/DR_DRILL/switchover/primary_switchover_pre_checks.sql
+#standby_precheck_sql=/home/oracle/DR_DRILL/switchover/standby_switchover_pre_checks.sql
+
+# Put logs under a user-writable dir on Ansible master
+central_log_dir=/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ ls -lrth
+total 76K
+-rw-r--r-- 1 monusr monusr  993 Feb 10 12:52 hosts.ini_10022025
+-rw-r--r-- 1 monusr monusr  991 Feb 17 17:21 hosts.ini_10022026_ideal4
+-rw-r--r-- 1 monusr monusr 1.1K Feb 18 13:56 hosts.ini_vaulttest
+-rw-r--r-- 1 monusr monusr 1000 Feb 18 16:37 hosts.ini_10022026
+-rw-r--r-- 1 monusr monusr  992 Feb 19 13:59 hosts.ini
+-rw-r--r-- 1 monusr monusr  993 Feb 21 14:37 hosts_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Feb 21 19:06 hosts.ini_10022026_mpb
+-rw-r--r-- 1 monusr monusr  996 Jul 28 16:01 hosts_DPSPLUS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1002 Jul 28 16:19 hosts_DPSPLUS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:22 hosts_MPB_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:27 hosts_MPB_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  974 Jul 30 17:08 hosts_UPI_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  973 Jul 30 17:11 hosts_UPI_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:13 hosts_LMBS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:17 hosts_LMBS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 17:29 hosts_impsxml_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 18:34 hosts_impsxml_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:45 hosts_lapscdb_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:57 hosts_lapsdrcdb_DR_switchback.ini
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cat hosts_DPSPLUS_DR_switchback.ini
+[test_primary]
+DPSPLUSdrdb ansible_host=172.20.123.48 db_name=DPSPLUS ansible_port=42202 syspwd=Oracle123$ dgmgr_drdbname=dpsplusdr  dgmgrl_sys_connect=sys/Oracle123$@DPSPLUSDR
+
+[test_standby]
+DPSPLUSdcdb ansible_host=172.16.209.50 db_name=DPSPLUS ansible_port=42202 syspwd=Oracle123$ dgmgr_dcdbname=dpsplus dgmgrl_sys_connect=sys/Oracle123$@DPSPLUS_ODG
+
+[all:vars]
+#ansible_user=oracle
+#ansible_become=yes
+#ansible_become_user=oracle
+ansible_python_interpreter=/usr/bin/python3
+
+oracle_home=/u01/app/oracle/product/EE/19c/dbhome_1
+#oracle_sid=TESTDB          # same SID on both, adjust if needed
+
+primary_db_unique_name=DPSPLUSDR
+standby_db_unique_name=DPSPLUS
+
+# Your existing precheck scripts:
+#primary_precheck_sql=/home/oracle/DR_DRILL/switchover/primary_switchover_pre_checks.sql
+#standby_precheck_sql=/home/oracle/DR_DRILL/switchover/standby_switchover_pre_checks.sql
+
+# Put logs under a user-writable dir on Ansible master
+central_log_dir=/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ ls -lrth
+total 76K
+-rw-r--r-- 1 monusr monusr  993 Feb 10 12:52 hosts.ini_10022025
+-rw-r--r-- 1 monusr monusr  991 Feb 17 17:21 hosts.ini_10022026_ideal4
+-rw-r--r-- 1 monusr monusr 1.1K Feb 18 13:56 hosts.ini_vaulttest
+-rw-r--r-- 1 monusr monusr 1000 Feb 18 16:37 hosts.ini_10022026
+-rw-r--r-- 1 monusr monusr  992 Feb 19 13:59 hosts.ini
+-rw-r--r-- 1 monusr monusr  993 Feb 21 14:37 hosts_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Feb 21 19:06 hosts.ini_10022026_mpb
+-rw-r--r-- 1 monusr monusr  996 Jul 28 16:01 hosts_DPSPLUS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1002 Jul 28 16:19 hosts_DPSPLUS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:22 hosts_MPB_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:27 hosts_MPB_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  974 Jul 30 17:08 hosts_UPI_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  973 Jul 30 17:11 hosts_UPI_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:13 hosts_LMBS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:17 hosts_LMBS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 17:29 hosts_impsxml_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 18:34 hosts_impsxml_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:45 hosts_lapscdb_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:57 hosts_lapsdrcdb_DR_switchback.ini
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cd ..
+;monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ls -lrth
+total 36K
+drwxr-xr-x   2 monusr monusr    6 Dec 10  2025 roles
+drwxr-xr-x   3 monusr monusr   42 Jan 19  2026 callback_plugins
+drwxr-xr-x   2 monusr monusr   25 Feb  4 15:54 vars
+-rw-r--r--   1 monusr monusr  427 Feb  4 19:08 prechecks_main.yml
+drwxr-xr-x   2 monusr monusr 4.0K Feb  5 17:50 playbooks
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:14 ansible.cfgolv
+-rw-r--r--   1 monusr monusr  451 Feb 18 16:25 switchover_main.yml
+drwxr-xr-x   3 monusr monusr   17 Feb 18 16:26 group_vars_bkp
+-rw-r--r--   1 monusr monusr  402 Feb 19 17:38 ansible.cfg1
+drwxr-xr-x   6 monusr monusr   84 Feb 21 19:56 orchestrator
+drwxr-xr-x   2 monusr monusr 4.0K Jul 30 18:57 inventory
+drwxr-xr-x 134 monusr monusr 4.0K Jul 31 14:30 logs
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ cat prechecks_main.yml
+---
+- import_playbook: orchestrator/stages/00_precheckinit.yml
+- import_playbook: orchestrator/stages/10_prechecks_primary.yml
+- import_playbook: orchestrator/stages/11_precheckprechecks_standby.yml
+  #- import_playbook: stages/20_pretasks.yml
+  #- import_playbook: stages/30_switchover.yml
+  #- import_playbook: stages/40_postchecks.yml
+  #- import_playbook: stages/50_restore.yml
+  #- import_playbook: stages/60_summary.yml
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ls -lrth
+total 36K
+drwxr-xr-x   2 monusr monusr    6 Dec 10  2025 roles
+drwxr-xr-x   3 monusr monusr   42 Jan 19  2026 callback_plugins
+drwxr-xr-x   2 monusr monusr   25 Feb  4 15:54 vars
+-rw-r--r--   1 monusr monusr  427 Feb  4 19:08 prechecks_main.yml
+drwxr-xr-x   2 monusr monusr 4.0K Feb  5 17:50 playbooks
+-rw-r--r--   1 monusr monusr  401 Feb  7 19:14 ansible.cfgolv
+-rw-r--r--   1 monusr monusr  451 Feb 18 16:25 switchover_main.yml
+drwxr-xr-x   3 monusr monusr   17 Feb 18 16:26 group_vars_bkp
+-rw-r--r--   1 monusr monusr  402 Feb 19 17:38 ansible.cfg1
+drwxr-xr-x   6 monusr monusr   84 Feb 21 19:56 orchestrator
+drwxr-xr-x   2 monusr monusr 4.0K Jul 30 18:57 inventory
+drwxr-xr-x 134 monusr monusr 4.0K Jul 31 14:30 logs
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ ls -lrth
+total 76K
+-rw-r--r-- 1 monusr monusr  993 Feb 10 12:52 hosts.ini_10022025
+-rw-r--r-- 1 monusr monusr  991 Feb 17 17:21 hosts.ini_10022026_ideal4
+-rw-r--r-- 1 monusr monusr 1.1K Feb 18 13:56 hosts.ini_vaulttest
+-rw-r--r-- 1 monusr monusr 1000 Feb 18 16:37 hosts.ini_10022026
+-rw-r--r-- 1 monusr monusr  992 Feb 19 13:59 hosts.ini
+-rw-r--r-- 1 monusr monusr  993 Feb 21 14:37 hosts_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Feb 21 19:06 hosts.ini_10022026_mpb
+-rw-r--r-- 1 monusr monusr  996 Jul 28 16:01 hosts_DPSPLUS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1002 Jul 28 16:19 hosts_DPSPLUS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:22 hosts_MPB_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  966 Jul 30 16:27 hosts_MPB_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  974 Jul 30 17:08 hosts_UPI_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  973 Jul 30 17:11 hosts_UPI_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:13 hosts_LMBS_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr  983 Jul 30 17:17 hosts_LMBS_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 17:29 hosts_impsxml_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1.1K Jul 30 18:34 hosts_impsxml_DR_switchback.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:45 hosts_lapscdb_DC_switchover.ini
+-rw-r--r-- 1 monusr monusr 1020 Jul 30 18:57 hosts_lapsdrcdb_DR_switchback.ini
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ pwd
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/inventory$ cd ..
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$ ansible-playbook -i inventory/hosts_DPSPLUS_DC_switchover.ini switchover_main.yml
+======================================================
+DATABASE SWITCHOVER PLAYBOOK - STANDALONE
+======================================================
+
+This will perform:
+ - Primary Prechecks
+ - Standby Prechecks
+ - Pretasks
+ - Switchover
+ - Postchecks and Restore
+
+
+Proceed with PRIMARY Prechecks?
+
+Type:
+yes -> continue
+no  -> abort
+
+======================================================
+: yes
+
+PLAY [Prepare central log directory on Ansible Master] *****************************************************************************************************************
+
+TASK [Set run_log_dir fact for this run] *******************************************************************************************************************************
+ok: [localhost]
+
+TASK [Create run_log_dir on Ansible Master] ****************************************************************************************************************************
+changed: [localhost]
+
+TASK [Initialize run summary] ******************************************************************************************************************************************
+ok: [localhost]
+
+TASK [Normalize Primary Precheck decision] *****************************************************************************************************************************
+ok: [localhost]
+
+TASK [debug] ***********************************************************************************************************************************************************
+ok: [localhost] => {
+    "msg": "Output True"
+}
+
+TASK [Abort if not approved] *******************************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [Prechecks on PRIMARY (hostname, IP)] *****************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Check hostname and ip of primary db server] **********************************************************************************************************************
+ok: [DPSPLUSdcdb] => {
+    "msg": "Hostname: dccasbadbprd1, IP Address: 172.16.209.50"
+}
+
+TASK [Check hostname and ip of primary db server save to file] *********************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+PLAY [Prechecks on PRIMARY (role verification, DGMGRL validate, local process list)] ***********************************************************************************
+
+TASK [set_fact] ********************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Ensure oracle env is available and get DB role (PRIMARY?)] *******************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [check primary switchover status] *********************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [check primary Open mode] *****************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [check last sequence generated at primary] ************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [archive destination gap status] **********************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Normalize output for archive destination] ************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [check parameter job queue processes] *****************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Normalized job queue output] *************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Save primary db_role,switchover status to master log] ************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Run DGMGRL validate (primary database)] **************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Save DGMGRL primary validation output] ***************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Normalized DGMGRL primary] ***************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Collect LOCAL=YES and LOCAL=NO processes (PRE-KILL)] *************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Parse LOCAL processes counts] ************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [check DBA jobs running in primary] *******************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Save DBA jobs running in primary to master log] ******************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Check offline datafiles] *****************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Normalize offline datafiles output] ******************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Check offline tempfiles] *****************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Normalize offline tempfiles output] ******************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Check files needing recovery (v$recover_file)] *******************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Normalize recover file output] ***********************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Check redo log configuration (PRIMARY)] **************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Normalize PRIMARY redo logs] *************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Save PRIMARY redo logs to master] ********************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Update PRECHECK summary (PRIMARY)] *******************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+
+TASK [Show Precheck summary] *******************************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost] => {
+    "run_summary": {
+        "PRECHECKS": {
+            "DGMGRL Validation": "✅ PASSED",
+            "Primary Archive Dest Details": [
+                "2|VALID|NO GAP"
+            ],
+            "Primary Archive Dest Status": "✅ PASSED",
+            "Primary LOCAL NO Count": "11",
+            "Primary LOCAL Process Check": "✅ CHECKED",
+            "Primary LOCAL YES Count": "3",
+            "Primary Last Generated Sequence": "✅ CHECKED",
+            "Primary Offline Datafiles": "NONE",
+            "Primary Offline Datafiles Check": "✅ PASSED",
+            "Primary Offline Tempfiles": "NONE",
+            "Primary Offline Tempfiles Check": "✅ PASSED",
+            "Primary Open Mode": "✅ PASSED",
+            "Primary Recover File Check": "✅ PASSED",
+            "Primary Recover Files": "NONE",
+            "Primary Role": "✅ PASSED",
+            "Primary Switchover Status": "✅ PASSED",
+            "Primary job_queue_processes": "\n240",
+            "Primary job_queue_processes Check": "✅ CHECKED"
+        }
+    }
+}
+
+TASK [Precheck summary] ************************************************************************************************************************************************
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - PRIMARY
+======================================================
+
+Primary Host                : Hostname: dccasbadbprd1, IP Address: 172.16.209.50
+Primary Role                : ✅ PASSED          : PRIMARY
+Primary Open Mode           : ✅ PASSED          : READ WRITE
+Primary Switchover Status   : ✅ PASSED          : TO STANDBY
+Primary DGMGRL Validation   : ✅ PASSED          : Configuration Status: SUCCESS   (status updated 28 seconds ago)
+Primary Last Generated Seq  : ✅ CHECKED         : THREAD=1|PRIMARY_SEQ=4144
+Primary job queue processes : ✅ CHECKED         : 240
+Primary LOCAL Process Check : ✅ CHECKED         : LOCAL YES Count: 3, LOCAL NO Count: 11
+Primary Offline Datafiles   : ✅ PASSED          : NONE
+Primary Offline Tempfiles   : ✅ PASSED          : NONE
+Primary Recover File Check  : ✅ PASSED          : NONE
+Primary Archive Dest Status : ✅ PASSED          : 2|VALID|NO GAP
+
+
+Prechecks on primary has been completed
+------------------------------------------------------
+Review the logs here: ->
+  /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260731T15
+
+
+
+======================================================
+CONFIRMATION : Proceed to PRE-CHECKS on standby?
+======================================================
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^Mok: [DPSPLUSdcdb -> localhost]
+
+TASK [Normalize Standby Precheck decision] *****************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+
+TASK [Abort if standby prechecks rejected] *****************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+PLAY [Prechecks on standby (hostname, IP)] *****************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Skip standby prechecks of operator selects a skip option] ********************************************************************************************************
+skipping: [DPSPLUSdrdb]
+
+TASK [Check hostname and ip of standby db server] **********************************************************************************************************************
+ok: [DPSPLUSdrdb] => {
+    "msg": "Hostname: drasbadb, IP Address: 172.20.123.48"
+}
+
+TASK [Save hostname and ip of standby db server to the log file] *******************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+
+TASK [Check standby database role] *************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Check standby open_mode] *****************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Check standby open_mode] *****************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Check MRP status] ************************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Check transport & apply lag (standby)] ***************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize lag output] ********************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize Transport Lag] *****************************************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Normalize Apply Lag] *********************************************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Last received sequence] ******************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Last applied] ****************************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize standby archive sequence values] ***********************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Check archive gaps (v$archive_gap)] ******************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Check real-time apply mode (archive_dest_status.recovery_mode)] **************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize archive gap and realtime apply output] *****************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Save Summary to logs] ********************************************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+
+TASK [check parameter job queue processes on standby] ******************************************************************************************************************
+changed: [DPSPLUSdrdb]
+
+TASK [Normalized job queue output] *************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Save parameter job queue processes to master log] ****************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+
+TASK [Run DGMGRL validate (standby database)] **************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalized DGMGRL] ***********************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Save DGMGRL standby validation output] ***************************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+
+TASK [check DBA jobs running in Standby] *******************************************************************************************************************************
+changed: [DPSPLUSdrdb]
+
+TASK [Save DBA jobs running in standby to master log] ******************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+
+TASK [Check Data Guard processes (standby)] ****************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize DG process output] *************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalized DG process output to get recovery sequence] ***********************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Collect redo log configuration (STANDBY)] ************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize STANDBY redo logs] *************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Load PRIMARY redo log info] **************************************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Update PRECHECK summary (STANDBY)] *******************************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Show Precheck summary] *******************************************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost] => {
+    "run_summary": {
+        "PRECHECKS": {
+            "DGMGRL Validation": "✅ PASSED",
+            "Primary Redo Logs": [
+                "1|6|6442450944"
+            ],
+            "Redo Log Configuration Match": "✅ PASSED",
+            "Standby Apply Lag": "✅ PASSED",
+            "Standby Archive Gap": "✅ PASSED",
+            "Standby Archive Sequence Sync": "✅ PASSED",
+            "Standby DG Process Check": "✅ PASSED",
+            "Standby DG Processes": "log writer:0:0:IDLE redo transport monitor:0:0:IDLE gap manager:0:0:IDLE redo transport timer:0:0:IDLE archive local:0:0:IDLE archive redo:0:0:IDLE archive redo:0:0:IDLE archive redo:0:0:IDLE broker instance slave:0:0:IDLE broker monitor:0:0:IDLE broker net slave:0:0:IDLE managed recovery:0:0:IDLE recovery logmerger:1:4145:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG recovery apply slave:0:0:APPLYING_LOG broker worker:0:0:IDLE RFS archive:0:0:IDLE RFS ping:1:4145:IDLE RFS archive:0:0:IDLE RFS archive:0:0:IDLE RFS async:1:4145:IDLE",
+            "Standby Last Applied Seq": "THREAD=1|STANDBY_APPLIED_SEQ=4144",
+            "Standby Last Received Seq": "THREAD=1|STANDBY_RECEIVED_SEQ=4144",
+            "Standby MRP Status": "✅ PASSED",
+            "Standby Open Mode": "✅ PASSED",
+            "Standby Real-Time Apply": "❌ FAILED",
+            "Standby Redo Logs": [
+                "1|6|6442450944"
+            ],
+            "Standby Role": "✅ PASSED",
+            "Standby Switchover Status": "✅ PASSED",
+            "Standby Transport Lag": "✅ PASSED",
+            "Standby job_queue_processes": "\n4000",
+            "Standby job_queue_processes Check": "✅ CHECKED"
+        }
+    }
+}
+
+TASK [Precheck summary] ************************************************************************************************************************************************
+[Precheck summary]
+======================================================
+PRECHECK SUMMARY - STANDBY
+======================================================
+
+Standby Host                : Hostname: drasbadb, IP Address: 172.20.123.48
+Standby Role                : ✅ PASSED          : PHYSICAL STANDBY
+Standby Open Mode           : ✅ PASSED          : READ ONLY WITH APPLY
+Standby Switchover Status   : ✅ PASSED          : NOT ALLOWED
+Standby DGMGRL Validation   : ✅ PASSED          : Configuration Status: SUCCESS   (status updated 19 seconds ago)
+Standby MRP Status          : ✅ PASSED          : MRP0   APPLYING_LOG
+Standby Transport Lag       : ✅ PASSED          : transport lag:+00 00:00:00
+Standby Apply Lag           : ✅ PASSED          : apply lag:+00 00:00:00
+Archive Sync Status         : ✅ PASSED          : Last Received Seq: THREAD=1|STANDBY_RECEIVED_SEQ=4144, Last Applied Seq: THREAD=1|STANDBY_APPLIED_SEQ=4144
+Standby job queue processes : ✅ CHECKED         : 4000
+Standby DG Processes        : ✅ PASSED          : ['recovery logmerger:1:4145:APPLYING_LOG']
+Redo Log Configuration Match: ✅ PASSED          : Primary: ['1|6|6442450944'], Standby: ['1|6|6442450944']
+
+
+======================================================
+CONFIRMATION : Proceed to PRE-TASKS?
+======================================================
+Type:
+yes   → run prechecks on standby server
+no    → abort
+skip  → skip current task and continue to next
+======================================================
+:
+yes^Mok: [DPSPLUSdrdb -> localhost]
+
+TASK [Abort if not approved] *******************************************************************************************************************************************
+skipping: [DPSPLUSdrdb]
+
+PLAY [Run precheck SQL on Primary & Standby] ***************************************************************************************************************************
+
+TASK [Run precheck SQL (primary or standby accordingly)] ***************************************************************************************************************
+ok: [DPSPLUSdrdb]
+ok: [DPSPLUSdcdb]
+
+TASK [Save precheck SQL output to master] ******************************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+changed: [DPSPLUSdcdb -> localhost]
+
+PLAY [Stop OEM Agent on all DB hosts] **********************************************************************************************************************************
+
+TASK [Detect OEM agent processes] **************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+ok: [DPSPLUSdcdb]
+
+TASK [Initialize OEM agent status list] ********************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Stop each detected OEM agent] ************************************************************************************************************************************
+included: /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/stop_agent_logic.yml for DPSPLUSdcdb => (item=orarom /opt/OracleHomes/agent_home/agent_inst/sysman/log/emagent.nohup)
+included: /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/stop_agent_logic.yml for DPSPLUSdcdb, DPSPLUSdrdb => (item=oemusr /oem1/agent/agent_inst/sysman/log/emagent.nohup)
+
+TASK [Parse agent info] ************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Check agent status] **********************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Stop agent] ******************************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Append agent stop result] ****************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Parse agent info] ************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Check agent status] **********************************************************************************************************************************************
+changed: [DPSPLUSdrdb]
+changed: [DPSPLUSdcdb]
+
+TASK [Stop agent] ******************************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+changed: [DPSPLUSdrdb]
+
+TASK [Append agent stop result] ****************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Mark no OEM agent found] *****************************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+skipping: [DPSPLUSdrdb]
+
+TASK [Save OEM agent summary to log] ***********************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+changed: [DPSPLUSdrdb -> localhost]
+
+PLAY [Show OEM Agent Stop Summary] *************************************************************************************************************************************
+
+TASK [Display OEM agent stop status] ***********************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display OEM agent stop status]
+======================================================
+OEM AGENT STOP STATUS
+======================================================
+Host: DPSPLUSdcdb
+AGENT USER: orarom
+AGENT HOME: /opt/OracleHomes/agent_home/agent_inst
+--- STOP OUTPUT ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+Stopping agent .... stopped.
+AGENT USER: oemusr
+AGENT HOME: /oem1/agent/agent_inst
+--- STOP OUTPUT ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+Stopping agent ... stopped.
+------------------------------------------------------
+Host: DPSPLUSdrdb
+AGENT USER: oemusr
+AGENT HOME: /oem1/agent/agent_inst
+--- STOP OUTPUT ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+Stopping agent .... stopped.
+------------------------------------------------------
+Press ENTER to continue
+:
+ok: [localhost]
+
+PLAY [Stop AHF on DB hosts] ********************************************************************************************************************************************
+
+TASK [Stop AHF] ********************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Check AHF status after stop] *************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+ok: [DPSPLUSdcdb]
+
+TASK [Set AHF stop summary (per host)] *********************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Save AHF stop output to log] *************************************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+changed: [DPSPLUSdcdb -> localhost]
+
+PLAY [Show AHF stop summary] *******************************************************************************************************************************************
+
+TASK [Display AHF stop status] *****************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display AHF stop status]
+======================================================
+AHF / TFA STOP STATUS
+======================================================
+Host: DPSPLUSdcdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Host: DPSPLUSdrdb
+Process ahf-sysmon does not exist TFA-00002 Oracle Trace File Analyzer (TFA) is not running TFA-00106 TFA Shutdown/Stopped by user orachk daemon is not running
+------------------------------------------------------
+Press ENTER to continue
+:
+ok: [localhost]
+
+PLAY [Stop Security / Monitoring Services] *****************************************************************************************************************************
+
+TASK [Get current service state (before stop)] *************************************************************************************************************************
+ok: [DPSPLUSdcdb] => (item=gc-agent)
+ok: [DPSPLUSdrdb] => (item=gc-agent)
+ok: [DPSPLUSdcdb] => (item=mgmt_agent)
+ok: [DPSPLUSdrdb] => (item=mgmt_agent)
+ok: [DPSPLUSdcdb] => (item=rainit)
+ok: [DPSPLUSdrdb] => (item=rainit)
+ok: [DPSPLUSdcdb] => (item=rainstallerinit)
+ok: [DPSPLUSdrdb] => (item=rainstallerinit)
+ok: [DPSPLUSdcdb] => (item=mcafee.ma.service)
+ok: [DPSPLUSdrdb] => (item=mcafee.ma.service)
+ok: [DPSPLUSdcdb] => (item=mfeespd.service)
+ok: [DPSPLUSdrdb] => (item=mfeespd.service)
+ok: [DPSPLUSdcdb] => (item=mfetpd.service)
+ok: [DPSPLUSdrdb] => (item=mfetpd.service)
+ok: [DPSPLUSdcdb] => (item=nessusagent)
+ok: [DPSPLUSdrdb] => (item=nessusagent)
+ok: [DPSPLUSdcdb] => (item=besclient)
+ok: [DPSPLUSdrdb] => (item=besclient)
+ok: [DPSPLUSdcdb] => (item=swiagent)
+ok: [DPSPLUSdrdb] => (item=swiagent)
+
+TASK [Build service state map (before stop)] ***************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Stop running services] *******************************************************************************************************************************************
+changed: [DPSPLUSdrdb] => (item={'key': 'gc-agent', 'value': 'active'})
+skipping: [DPSPLUSdrdb] => (item={'key': 'mgmt_agent', 'value': 'inactive'})
+changed: [DPSPLUSdrdb] => (item={'key': 'rainit', 'value': 'active'})
+skipping: [DPSPLUSdrdb] => (item={'key': 'rainstallerinit', 'value': 'inactive'})
+skipping: [DPSPLUSdrdb] => (item={'key': 'mcafee.ma.service', 'value': 'inactive'})
+skipping: [DPSPLUSdrdb] => (item={'key': 'mfeespd.service', 'value': 'inactive'})
+skipping: [DPSPLUSdrdb] => (item={'key': 'mfetpd.service', 'value': 'inactive'})
+changed: [DPSPLUSdrdb] => (item={'key': 'nessusagent', 'value': 'active'})
+changed: [DPSPLUSdcdb] => (item={'key': 'gc-agent', 'value': 'active'})
+skipping: [DPSPLUSdcdb] => (item={'key': 'mgmt_agent', 'value': 'inactive'})
+changed: [DPSPLUSdrdb] => (item={'key': 'besclient', 'value': 'active'})
+skipping: [DPSPLUSdrdb] => (item={'key': 'swiagent', 'value': 'inactive'})
+changed: [DPSPLUSdcdb] => (item={'key': 'rainit', 'value': 'active'})
+changed: [DPSPLUSdcdb] => (item={'key': 'rainstallerinit', 'value': 'active'})
+skipping: [DPSPLUSdcdb] => (item={'key': 'mcafee.ma.service', 'value': 'inactive'})
+skipping: [DPSPLUSdcdb] => (item={'key': 'mfeespd.service', 'value': 'inactive'})
+skipping: [DPSPLUSdcdb] => (item={'key': 'mfetpd.service', 'value': 'inactive'})
+changed: [DPSPLUSdcdb] => (item={'key': 'nessusagent', 'value': 'active'})
+changed: [DPSPLUSdcdb] => (item={'key': 'besclient', 'value': 'active'})
+skipping: [DPSPLUSdcdb] => (item={'key': 'swiagent', 'value': 'inactive'})
+
+TASK [Set service stop summary (per host)] *****************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Save service stop summary to log] ********************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+changed: [DPSPLUSdrdb -> localhost]
+
+PLAY [Show Services Stop Summary] **************************************************************************************************************************************
+
+TASK [Display services stop status] ************************************************************************************************************************************
+[Display services stop status]
+======================================================
+SECURITY / MONITORING SERVICES STOP STATUS
+======================================================
+Host: DPSPLUSdcdb
+gc-agent : active
+mgmt_agent : inactive
+rainit : active
+rainstallerinit : active
+mcafee.ma.service : inactive
+mfeespd.service : inactive
+mfetpd.service : inactive
+nessusagent : active
+besclient : active
+swiagent : inactive
+------------------------------------------------------
+Host: DPSPLUSdrdb
+gc-agent : active
+mgmt_agent : inactive
+rainit : active
+rainstallerinit : inactive
+mcafee.ma.service : inactive
+mfeespd.service : inactive
+mfetpd.service : inactive
+nessusagent : active
+besclient : active
+swiagent : inactive
+------------------------------------------------------
+Press ENTER to continue
+:
+^Mok: [localhost]
+
+PLAY [Pretasks to run on primary (run on primary)] *********************************************************************************************************************
+
+TASK [Skip pretasks play if operator selects a skip option] ************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+TASK [Detect db role] **************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Set is_primary fact] *********************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [DEBUG is_primary] ************************************************************************************************************************************************
+ok: [DPSPLUSdcdb] => {
+    "msg": [
+        "Host: DPSPLUSdcdb",
+        "DB role raw: PRIMARY",
+        "is_primary = True"
+    ]
+}
+
+TASK [Collect enabled non-SYS scheduler jobs (primary)] ****************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Show scheduler jobs that will be disabled] ***********************************************************************************************************************
+ok: [DPSPLUSdcdb] => {
+    "msg": "The following scheduler jobs will be DISABLED on DPSPLUSdcdb:\nORACLE_OCM.MGMT_STATS_CONFIG_JOB\nORACLE_OCM.MGMT_CONFIG_JOB\n"
+}
+
+TASK [Save scheduler jobs list to master log] **************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Confirm disabling scheduler jobs] ********************************************************************************************************************************
+[Confirm disabling scheduler jobs]
+======================================================
+SCHEDULER JOB DISABLE CONFIRMATION
+======================================================
+Target Host (Current PRIAMRY): DPSPLUSdcdb
+Datbase: DPSPLUS
+
+Jobs to be disabled: ORACLE_OCM.MGMT_STATS_CONFIG_JOB
+ORACLE_OCM.MGMT_CONFIG_JOB
+
+Type:
+yes  → disable via playbook
+skip → operator will disable manually
+no   → abort playbook
+======================================================
+:
+yes^Mok: [DPSPLUSdcdb -> localhost]
+
+TASK [persistent scheduler] ********************************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+
+TASK [debug disable_scheduler_jobs] ************************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost] => {
+    "disable_scheduler_jobs": true
+}
+
+TASK [Disable scheduler jobs (confirmed)] ******************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Log scheduler jobs disable output] *******************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+PLAY [Application shutdown confirmation] *******************************************************************************************************************************
+
+TASK [Confirm application services are stopped] ************************************************************************************************************************
+[Confirm application services are stopped]
+======================================================
+APPLICATION SHUTDOWN CONFIRMATION
+======================================================
+
+Please confirm that ALL application services
+connecting to the database have been stopped.
+
+Type:
+  yes -> continue
+  no -> abort
+  skip -> skip job_queue_processes step
+======================================================
+:
+yes^Mok: [localhost]
+
+TASK [Normalize first confirmation] ************************************************************************************************************************************
+ok: [localhost]
+
+TASK [Abort if application not stopped] ********************************************************************************************************************************
+skipping: [localhost]
+
+TASK [Second critical confirmation] ************************************************************************************************************************************
+skipping: [localhost]
+
+TASK [Validate second confirmation] ************************************************************************************************************************************
+skipping: [localhost]
+
+TASK [Abort if second confirmation incorrect] **************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [Capture original job_queue_processes value] **********************************************************************************************************************
+
+TASK [Get current job_queue_processes] *********************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Save original job_queue_processes (host-wise)] *******************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+changed: [DPSPLUSdrdb -> localhost]
+
+PLAY [Set job_queue_processes to 0] ************************************************************************************************************************************
+
+TASK [Skip JQP change if operator chose SKIP] **************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+TASK [Set job_queue_processes to 0] ************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+changed: [DPSPLUSdrdb]
+
+TASK [Get job_queue_processes (after)] *********************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Save JQP before/after] *******************************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+changed: [DPSPLUSdrdb -> localhost]
+
+PLAY [Show job_queue_processes change summary] *************************************************************************************************************************
+
+TASK [Display job_queue_processes set-to-zero summary] *****************************************************************************************************************
+[Display job_queue_processes set-to-zero summary]
+======================================================
+JOB_QUEUE_PROCESSES UPDATED
+======================================================
+Host: DPSPLUSdcdb
+Original Value : 240
+New Value      : 0
+------------------------------------------------------
+Host: DPSPLUSdrdb
+Original Value : 4000
+New Value      : 0
+------------------------------------------------------
+Press ENTER to continue
+:
+^Mok: [localhost]
+
+PLAY [Identify ACTIVE SQL sessions (LOCAL=NO) on PRIMARY & STANDBY] ****************************************************************************************************
+
+TASK [Collect ACTIVE SQL sessions with OS PID] *************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Show ACTIVE SQL sessions (screen)] *******************************************************************************************************************************
+ok: [DPSPLUSdcdb] => {
+    "msg": [
+        "SID   |SERIAL  |OS_PID|LOCAL |SQL_ID      |USERNAME       |OSUSER      |STATUS  |STATE  |EVENT |PROGRAM  |SQL_TEXT   |MACHINE",
+        "174   |21607   |2869538 |NO    |-      |PUBLIC      |oracle      |INACTIVE|WAITING   |SQL*Net message from client |oracle@drasbadb (TNS V1-V3)  |select count(*) from dba_pdb_saved_states   |drasbadb",
+        "669   |17155   |3239230 |NO    |-      |CDCUSER      |SYSTEM      |INACTIVE|WAITING   |SQL*Net message from client |repctl.exe  |update user$ set spare6=DECODE(to_char(:2, 'YYYY-MM-DD'), '0000-00-00', to_date(NULL), :2) where user#=:1   |KTKBANKLTD\\KAFKAQDIPROD",
+        "171   |43965   |3239101 |NO    |-      |CDCUSER      |SYSTEM      |INACTIVE|WAITING   |SQL*Net message from client |repctl.exe  |select NVL(owner, ' ') OWNER, NVL(table_name, ' ') NAME, NVL(NUM_ROWS, 0), NVL(PARTITIONED, ' '), NVL(IOT_TYPE,' '), NVL|KTKBANKLTD\\KAFKAQDIPROD",
+        "583   |50068   |3239124 |NO    |-      |CDCUSER      |SYSTEM      |INACTIVE|WAITING   |SQL*Net message from client |repctl.exe  |SELECT DBTIMEZONE FROM dual   |KTKBANKLTD\\KAFKAQDIPROD",
+        "93    |60030   |1699755 |NO    |8n1uwayqbra9y |SYS      |oracle      |ACTIVE  |WAITED SHO|SQL*Net message from client |sqlplus@dccasbadbprd1 (TNS V1-V3)  |SELECT   RPAD('SID',6) || '|' ||   RPAD('SERIAL',8)  || '|' ||   RPAD('OS_PID',8)   || '|' ||   RPAD('LOCAL'|dccasbadbprd1",
+        "423   |10491   |3239111 |NO    |-      |CDCUSER      |SYSTEM      |INACTIVE|WAITING   |SQL*Net message from client |repctl.exe  |select max(sequence#) from v$archived_log where thread# = 1 and resetlogs_change# = (select resetlogs_change# from v$dat|KTKBANKLTD\\KAFKAQDIPROD",
+        "826   |35355   |920729|NO    |-      |DPPLUS_CDSL    |Level2      |INACTIVE|WAITING   |SQL*Net message from client |SQL Developer   ||dpsecplusprdapp",
+        "503   |30661   |3239115 |NO    |dbayabbaw15dv |CDCUSER      |SYSTEM      |INACTIVE|WAITING   |SQL*Net message from client |repctl.exe  ||KTKBANKLTD\\KAFKAQDIPROD"
+    ]
+}
+
+TASK [Prepare formatted sql session output for prompt] *****************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Save ACTIVE SQL sessions to master log] **************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Extract session list] ********************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Skip kill steps if no sessions found] ****************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+TASK [Confirm DB-level kill] *******************************************************************************************************************************************
+[Confirm DB-level kill]
+======================================================
+SQL SESSION KILL CONFIRMATION
+======================================================
+
+ACTIVE SQL sessions detected on DPSPLUSdcdb.
+
+Sessions Detected:
+
+  SID   |SERIAL  |OS_PID |LOCAL |SQL_ID       |USERNAME       |OSUSER       |STATUS  |STATE   |EVENT  |PROGRAM   |SQL_TEXT    |MACHINE\n174   |21607   |2869538 |NO    |-       |PUBLIC       |oracle       |INACTIVE|WAITING   |SQL*Net message from client  |oracle@drasbadb (TNS V1-V3)   |select count(*) from dba_pdb_saved_states    |drasbadb\n669   |17155   |3239230 |NO    |-       |CDCUSER       |SYSTEM       |INACTIVE|WAITING   |SQL*Net message from client  |repctl.exe   |update user$ set spare6=DECODE(to_char(:2, 'YYYY-MM-DD'), '0000-00-00', to_date(NULL), :2) where user#=:1    |KTKBANKLTD\KAFKAQDIPROD\n171   |43965   |3239101 |NO    |-       |CDCUSER       |SYSTEM       |INACTIVE|WAITING   |SQL*Net message from client  |repctl.exe   |select NVL(owner, ' ') OWNER, NVL(table_name, ' ') NAME, NVL(NUM_ROWS, 0), NVL(PARTITIONED, ' '), NVL(IOT_TYPE,' '), NVL|KTKBANKLTD\KAFKAQDIPROD\n583   |50068   |3239124 |NO    |-       |CDCUSER       |SYSTEM       |INACTIVE|WAITING   |SQL*Net message from client  |repctl.exe   |SELECT DBTIMEZONE FROM dual    |KTKBANKLTD\KAFKAQDIPROD\n93    |60030   |1699755 |NO    |8n1uwayqbra9y |SYS       |oracle       |ACTIVE  |WAITED SHO|SQL*Net message from client  |sqlplus@dccasbadbprd1 (TNS V1-V3)   |SELECT   RPAD('SID',6)  || '|' ||   RPAD('SERIAL',8)   || '|' ||   RPAD('OS_PID',8)    || '|' ||   RPAD('LOCAL'|dccasbadbprd1\n423   |10491   |3239111 |NO    |-       |CDCUSER       |SYSTEM       |INACTIVE|WAITING   |SQL*Net message from client  |repctl.exe   |select max(sequence#) from v$archived_log where thread# = 1 and resetlogs_change# = (select resetlogs_change# from v$dat|KTKBANKLTD\KAFKAQDIPROD\n826   |35355   |920729 |NO    |-       |DPPLUS_CDSL    |Level2       |INACTIVE|WAITING   |SQL*Net message from client  |SQL Developer    ||dpsecplusprdapp\n503   |30661   |3239115 |NO    |dbayabbaw15dv |CDCUSER       |SYSTEM       |INACTIVE|WAITING   |SQL*Net message from client  |repctl.exe   ||KTKBANKLTD\KAFKAQDIPROD
+
+Do you want to KILL these sessions at DATABASE level?
+Type 'yes' to continue, anything else to skip:
+======================================================
+:
+yes^Mok: [DPSPLUSdcdb]
+
+TASK [Kill SQL sessions at DB level] ***********************************************************************************************************************************
+changed: [DPSPLUSdcdb] => (item=174   |21607   |2869538 |NO    |-             |PUBLIC         |oracle         |INACTIVE|WAITING   |SQL*Net message from client   |oracle@drasbadb (TNS V1-V3)             |select count(*) from dba_pdb_saved_states                                                                               |drasbadb)
+changed: [DPSPLUSdcdb] => (item=669   |17155   |3239230 |NO    |-             |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe                              |update user$ set spare6=DECODE(to_char(:2, 'YYYY-MM-DD'), '0000-00-00', to_date(NULL), :2) where user#=:1               |KTKBANKLTD\KAFKAQDIPROD)
+changed: [DPSPLUSdcdb] => (item=171   |43965   |3239101 |NO    |-             |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe                              |select NVL(owner, ' ') OWNER, NVL(table_name, ' ') NAME, NVL(NUM_ROWS, 0), NVL(PARTITIONED, ' '), NVL(IOT_TYPE,' '), NVL|KTKBANKLTD\KAFKAQDIPROD)
+changed: [DPSPLUSdcdb] => (item=583   |50068   |3239124 |NO    |-             |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe                              |SELECT DBTIMEZONE FROM dual                                                                                             |KTKBANKLTD\KAFKAQDIPROD)
+changed: [DPSPLUSdcdb] => (item=93    |60030   |1699755 |NO    |8n1uwayqbra9y |SYS            |oracle         |ACTIVE  |WAITED SHO|SQL*Net message from client   |sqlplus@dccasbadbprd1 (TNS V1-V3)       |SELECT   RPAD('SID',6)        || '|' ||   RPAD('SERIAL',8)     || '|' ||   RPAD('OS_PID',8)     || '|' ||   RPAD('LOCAL'|dccasbadbprd1)
+changed: [DPSPLUSdcdb] => (item=423   |10491   |3239111 |NO    |-             |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe                              |select max(sequence#) from v$archived_log where thread# = 1 and resetlogs_change# = (select resetlogs_change# from v$dat|KTKBANKLTD\KAFKAQDIPROD)
+changed: [DPSPLUSdcdb] => (item=826   |35355   |920729  |NO    |-             |DPPLUS_CDSL    |Level2         |INACTIVE|WAITING   |SQL*Net message from client   |SQL Developer                           ||dpsecplusprdapp)
+changed: [DPSPLUSdcdb] => (item=503   |30661   |3239115 |NO    |dbayabbaw15dv |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe                              ||KTKBANKLTD\KAFKAQDIPROD)
+
+TASK [Pause before OS PID recheck] *************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [DPSPLUSdcdb]
+
+TASK [Recheck remaining OS PIDs] ***************************************************************************************************************************************
+ok: [DPSPLUSdcdb] => (item=174   |21607   |2869538 |NO    |-          |PUBLIC         |oracle         |INACTIVE|WAITING   |SQL*Net message from client   |oracle@drasbadb (TNS V1-V3)             |select count(*) from dba_pdb_saved_states                                                                               |drasbadb)
+ok: [DPSPLUSdcdb] => (item=669   |17155   |3239230 |NO    |-          |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe     |update user$ set spare6=DECODE(to_char(:2, 'YYYY-MM-DD'), '0000-00-00', to_date(NULL), :2) where user#=:1                |KTKBANKLTD\KAFKAQDIPROD)
+ok: [DPSPLUSdcdb] => (item=171   |43965   |3239101 |NO    |-          |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe     |select NVL(owner, ' ') OWNER, NVL(table_name, ' ') NAME, NVL(NUM_ROWS, 0), NVL(PARTITIONED, ' '), NVL(IOT_TYPE,' '), NVL|KTKBANKLTD\KAFKAQDIPROD)
+ok: [DPSPLUSdcdb] => (item=583   |50068   |3239124 |NO    |-          |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe     |SELECT DBTIMEZONE FROM dual                                                                                              |KTKBANKLTD\KAFKAQDIPROD)
+ok: [DPSPLUSdcdb] => (item=93    |60030   |1699755 |NO    |8n1uwayqbra9y |SYS         |oracle         |ACTIVE  |WAITED SHO|SQL*Net message from client   |sqlplus@dccasbadbprd1 (TNS V1-V3)       |SELECT   RPAD('SID',6)        || '|' ||   RPAD('SERIAL',8)     || '|' ||   RPAD('OS_PID',8)     || '|' ||   RPAD('LOCAL'|dccasbadbprd1)
+ok: [DPSPLUSdcdb] => (item=423   |10491   |3239111 |NO    |-          |CDCUSER        |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe     |select max(sequence#) from v$archived_log where thread# = 1 and resetlogs_change# = (select resetlogs_change# from v$dat|KTKBANKLTD\KAFKAQDIPROD)
+ok: [DPSPLUSdcdb] => (item=826   |35355   |920729       |NO    |-             |DPPLUS_CDSL    |Level2         |INACTIVE|WAITING   |SQL*Net message from client   |SQL Developer                           ||dpsecplusprdapp)
+ok: [DPSPLUSdcdb] => (item=503   |30661   |3239115 |NO    |dbayabbaw15dv |CDCUSER             |SYSTEM         |INACTIVE|WAITING   |SQL*Net message from client   |repctl.exe                              ||KTKBANKLTD\KAFKAQDIPROD)
+
+TASK [Initialize remaining_pids variable] ******************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Show remaining OS PIDs] ******************************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+TASK [Confirm OS-level kill] *******************************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+TASK [Kill remaining OS PIDs] ******************************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+TASK [Save OS kill results to master] **********************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+PLAY [Collect remaining processes details for LOCAL=yes/no] ************************************************************************************************************
+
+TASK [Collect LOCAL=YES and LOCAL=NO processes (POST-KILL)] ************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Save primary LOCAL processes (post-kill) on master] **************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Pretasks summary] ************************************************************************************************************************************************
+[Pretasks summary]
+======================================================
+PRETASKS SUMMARY
+======================================================
+OEM agent stop           : DONE
+AHF stop                 : DONE
+Security Agent stop      : DONE
+Scheduler Job disable    : DONE
+App Shutdown Confirmation: DONE
+Job Queue Processes to 0 : DONE
+DB Kill on primary       : yes
+OS Kill on primary       : skipped
+
+Press ENTER to continue to SWITCHOVER
+======================================================
+:
+^Mok: [DPSPLUSdcdb -> localhost]
+
+PLAY [Initialize switchover control flags] *****************************************************************************************************************************
+
+TASK [set_fact] ********************************************************************************************************************************************************
+ok: [localhost]
+
+PLAY [Force log switch and checkpoint on PRIMARY] **********************************************************************************************************************
+
+TASK [Force 3x log switch and checkpoint] ******************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Save logswitch checkpoint output] ********************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+PLAY [Final Prechecks on PRIMARY] **************************************************************************************************************************************
+
+TASK [check last sequence generated at primary] ************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [archive destination gap status] **********************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Normalize output for archive destination] ************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Final DGMGRL validate (primary database)] ************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Normalized DGMGRL primary] ***************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Collect LOCAL=YES and LOCAL=NO processes (PRE-KILL)] *************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Parse LOCAL processes counts] ************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+PLAY [Prechecks on standby (hostname, IP)] *****************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Check transport & apply lag (standby)] ***************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize lag output] ********************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize Transport Lag] *****************************************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Normalize Apply Lag] *********************************************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Last received sequence] ******************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Last applied] ****************************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [Normalize standby archive sequence values] ***********************************************************************************************************************
+ok: [DPSPLUSdrdb -> localhost]
+
+PLAY [final precheck summary] ******************************************************************************************************************************************
+
+TASK [Update PRECHECK summary (final)] *********************************************************************************************************************************
+ok: [localhost]
+
+PLAY [FINAL CONFIRMATION before switchover] ****************************************************************************************************************************
+
+TASK [Final confirmation prompt] ***************************************************************************************************************************************
+[Final confirmation prompt]
+======================================================
+FINAL CHECKS AND DATA GUARD SWITCHOVER CONFIRMATION
+======================================================
+Primary Host                : Hostname: dccasbadbprd1, IP Address: 172.16.209.50
+Standby Host                : Hostname: drasbadb, IP Address: 172.20.123.48
+
+
+Primary Role                : PRIMARY
+Standby Role                : PHYSICAL STANDBY
+
+Primary Open Mode           : READ WRITE
+Standby Open Mode           : READ ONLY WITH APPLY
+
+Final DGMGRL Validation   : ✅ PASSED          : Configuration Status: SUCCESS   (status updated 51 seconds ago)
+
+Primary Last Generated Seq  : ✅ CHECKED         : THREAD=1|PRIMARY_SEQ=4147
+Archive Sync Status         : ✅ PASSED          : Last Received Seq: THREAD=1|STANDBY_RECEIVED_SEQ=4146
+THREAD=1|STANDBY_RECEIVED_SEQ=4147, Last Applied Seq: THREAD=1|STANDBY_APPLIED_SEQ=4147
+
+
+Primary LOCAL Process Check : ✅ CHECKED         : LOCAL YES Count: 0, LOCAL NO Count: 3
+
+Standby Transport Lag       : ✅ PASSED          : transport lag:+00 00:00:00
+Standby Apply Lag           : ✅ PASSED          : apply lag:+00 00:00:00
+
+
+
+Check Logs before proceeding for the switchover.
+
+LOG DIRECTORY:
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260731T15
+
+WARNING:
+This will PERFORM DATA GUARD SWITCHOVER.
+
+Type EXACTLY:
+  YES_TO_SWITCHOVER
+
+Any other input aborts.
+======================================================
+:
+YES_TO_SWITCHOVER^Mok: [localhost]
+
+TASK [Normalize confirmation] ******************************************************************************************************************************************
+ok: [localhost]
+
+TASK [Abort if not confirmed] ******************************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [DGMGRL switchover attempt] ***************************************************************************************************************************************
+
+TASK [set_fact] ********************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Execute DGMGRL switchover] ***************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Save switchover output] ******************************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Detect DGMGRL failure] *******************************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+
+PLAY [Manual switchover decision] **************************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+skipping: [localhost]
+
+TASK [set_fact] ********************************************************************************************************************************************************
+skipping: [localhost]
+
+TASK [fail] ************************************************************************************************************************************************************
+skipping: [localhost]
+
+PLAY [Manual switchover – OLD PRIMARY] *********************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [shell] ***********************************************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+PLAY [Manual switchover – OLD STANDBY] *********************************************************************************************************************************
+
+TASK [Gathering Facts] *************************************************************************************************************************************************
+ok: [DPSPLUSdrdb]
+
+TASK [shell] ***********************************************************************************************************************************************************
+skipping: [DPSPLUSdrdb]
+
+TASK [shell] ***********************************************************************************************************************************************************
+skipping: [DPSPLUSdrdb]
+
+TASK [Log manual switchover execution] *********************************************************************************************************************************
+skipping: [DPSPLUSdrdb]
+
+PLAY [Switchover completion summary] ***********************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+[pause]
+======================================================
+SWITCHOVER COMPLETED
+======================================================
+
+Method Used :
+  DGMGRL
+
+Logs:
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260731T15
+
+Proceed to POST-CHECKS?
+Press ENTER to continue.
+======================================================
+:
+^Mok: [localhost]
+
+PLAY [Post-switchover role detection] **********************************************************************************************************************************
+
+TASK [Get database role and open mode] *********************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Parse DB state] **************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+PLAY [Postchecks on NEW STANDBY] ***************************************************************************************************************************************
+
+TASK [Check MRP status] ************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Check DG lag] ****************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Flatten DG lag] **************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Normalize Transport Lag] *****************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Normalize Apply Lag] *********************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+PLAY [Update POSTCHECK summary] ****************************************************************************************************************************************
+
+TASK [Build POSTCHECK summary] *****************************************************************************************************************************************
+ok: [localhost]
+
+PLAY [Post-switchover summary prompt] **********************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+[pause]
+======================================================
+POST-SWITCHOVER VERIFICATION SUMMARY
+======================================================
+
+New Primary Host : DPSPLUSdrdb
+New Standby Host : DPSPLUSdcdb
+
+------------------------------------------------------
+CHECK RESULTS
+------------------------------------------------------
+New Primary Role      : PASSED          : PRIMARY
+New Primary Open Mode : PASSED          : READ WRITE
+
+New Standby Role      : PASSED          : PHYSICAL STANDBY
+New Standby Open Mode : PASSED          : READ ONLY WITH APPLY
+
+MRP Status            : PASSED          : MRP0 APPLYING_LOG
+Transport Lag         : PASSED          : transport lag:+00 00:00:00 apply lag:+00 00:00:00
+Apply Lag             : PASSED         : apply lag:+00 00:00:00
+
+------------------------------------------------------
+Logs Directory:
+/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260731T15
+------------------------------------------------------
+
+Proceed to post switchover restore tasks?
+Press ENTER to continue
+:
+^Mok: [localhost]
+
+PLAY [Agent start tasks] ***********************************************************************************************************************************************
+
+TASK [Start each detected OEM Agent] ***********************************************************************************************************************************
+included: /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/start_agent_logic.yml for DPSPLUSdcdb => (item=orarom /opt/OracleHomes/agent_home/agent_inst/sysman/log/emagent.nohup)
+included: /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/orchestrator/stages/start_agent_logic.yml for DPSPLUSdcdb, DPSPLUSdrdb => (item=oemusr /oem1/agent/agent_inst/sysman/log/emagent.nohup)
+
+TASK [Set facts for current agent iteration] ***************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+
+TASK [Start agent (orarom)] ********************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Check status of agent (orarom)] **********************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+
+TASK [Log status for agent at /opt/OracleHomes/agent_home/agent_inst] **************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [Set facts for current agent iteration] ***************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Start agent (oemusr)] ********************************************************************************************************************************************
+changed: [DPSPLUSdrdb]
+changed: [DPSPLUSdcdb]
+
+TASK [Check status of agent (oemusr)] **********************************************************************************************************************************
+changed: [DPSPLUSdrdb]
+changed: [DPSPLUSdcdb]
+
+TASK [Log status for agent at /oem1/agent/agent_inst] ******************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+changed: [DPSPLUSdcdb -> localhost]
+
+TASK [agent start summary] *********************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+PLAY [Show OEM Agent start summary] ************************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[pause]
+======================================================
+OEM AGENT START STATUS
+======================================================
+Host: DPSPLUSdcdb
+  HOST: DPSPLUSdcdb
+AGENT USER: oemusr
+AGENT HOME: /oem1/agent/agent_inst
+AGENT STATUS:
+
+--- START OUTPUT ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+Starting agent .............................................. started.
+
+--- STATUS ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+---------------------------------------------------------------
+Agent Version          : 13.5.0.0.0
+OMS Version            : 13.5.0.0.0
+Protocol Version       : 12.1.0.1.0
+Agent Home             : /oem1/agent/agent_inst
+Agent Log Directory    : /oem1/agent/agent_inst/sysman/log
+Agent Binaries         : /oem1/agent/agent_13.5.0.0.0
+Core JAR Location      : /oem1/agent/agent_13.5.0.0.0/jlib
+Agent Process ID       : 1719706
+Parent Process ID      : 1718883
+Agent URL              : https://dccasbadbprd1.ktkbank.com:3872/emd/main/
+Local Agent URL in NAT : https://dccasbadbprd1.ktkbank.com:3872/emd/main/
+Repository URL         : https://kbldcoem.ktkbank.com:4903/empbs/upload
+Started at             : 2026-07-31 16:24:10
+Started by user        : oemusr
+Operating System       : Linux version 5.15.0-320.202.8.3.el9uek.x86_64 (amd64)
+Number of Targets      : 14
+Last Reload            : (none)
+Last successful upload                       : 2026-07-31 16:24:40
+Last attempted upload                        : 2026-07-31 16:24:40
+Total Megabytes of XML files uploaded so far : 0.03
+Number of XML files pending upload           : 0
+Size of XML files pending upload(MB)         : 0
+Available disk space on upload filesystem    : 47.35%
+Collection Status                            : Collections enabled
+Heartbeat Status                             : Ok
+Last attempted heartbeat to OMS              : 2026-07-31 16:24:35
+Last successful heartbeat to OMS             : 2026-07-31 16:24:35
+Next scheduled heartbeat to OMS              : 2026-07-31 16:25:35
+
+---------------------------------------------------------------
+Agent is Running and Ready
+------------------------------------------------------
+Host: DPSPLUSdrdb
+  HOST: DPSPLUSdrdb
+AGENT USER: oemusr
+AGENT HOME: /oem1/agent/agent_inst
+AGENT STATUS:
+
+--- START OUTPUT ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+Starting agent ......................... started.
+
+--- STATUS ---
+Oracle Enterprise Manager Cloud Control 13c Release 5
+Copyright (c) 1996, 2021 Oracle Corporation.  All rights reserved.
+---------------------------------------------------------------
+Agent Version          : 13.5.0.0.0
+OMS Version            : 13.5.0.0.0
+Protocol Version       : 12.1.0.1.0
+Agent Home             : /oem1/agent/agent_inst
+Agent Log Directory    : /oem1/agent/agent_inst/sysman/log
+Agent Binaries         : /oem1/agent/agent_13.5.0.0.0
+Core JAR Location      : /oem1/agent/agent_13.5.0.0.0/jlib
+Agent Process ID       : 87139
+Parent Process ID      : 87059
+Agent URL              : https://drasbadb.ktkbank.com:3872/emd/main/
+Local Agent URL in NAT : https://drasbadb.ktkbank.com:3872/emd/main/
+Repository URL         : https://kbldcoem.ktkbank.com:4903/empbs/upload
+Started at             : 2026-07-31 16:24:06
+Started by user        : oemusr
+Operating System       : Linux version 5.15.0-322.203.3.3.el9uek.x86_64 (amd64)
+Number of Targets      : 3
+Last Reload            : (none)
+Last successful upload                       : 2026-07-31 16:24:15
+Last attempted upload                        : 2026-07-31 16:24:15
+Total Megabytes of XML files uploaded so far : 0.01
+Number of XML files pending upload           : 0
+Size of XML files pending upload(MB)         : 0
+Available disk space on upload filesystem    : 64.45%
+Collection Status                            : Collections enabled
+Heartbeat Status                             : Ok
+Last attempted heartbeat to OMS              : 2026-07-31 16:24:14
+Last successful heartbeat to OMS             : 2026-07-31 16:24:14
+Next scheduled heartbeat to OMS              : 2026-07-31 16:25:15
+
+---------------------------------------------------------------
+Agent is Running and Ready
+------------------------------------------------------
+Press ENTER to continue
+:
+ok: [localhost]
+
+PLAY [AHF start tasks] *************************************************************************************************************************************************
+
+TASK [Start ahf with ahfctl] *******************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+changed: [DPSPLUSdrdb]
+
+TASK [Check status of ahf] *********************************************************************************************************************************************
+changed: [DPSPLUSdrdb]
+changed: [DPSPLUSdcdb]
+
+TASK [Set AHF start summary (per host)] ********************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Save ahf start output to file] ***********************************************************************************************************************************
+changed: [DPSPLUSdrdb -> localhost]
+changed: [DPSPLUSdcdb -> localhost]
+
+PLAY [Show AHF start summary] ******************************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[pause]
+======================================================
+AHF / TFA START STATUS
+======================================================
+Host: DPSPLUSdcdb
+  HOST: DPSPLUSdcdb
+RESULT: AHF STARTED
+
+--- START OUTPUT ---
+Starting TFA..
+Waiting up to 100 seconds for TFA to be started..
+. . . . .
+. . . . .
+Successfully started TFA Process..
+. . . . .
+TFA Started and listening for commands
+
+
+Compliance scheduler configured [PID: 1723230]
+
+--- STATUS ---
+System Health Monitor (SHM) is UP and Running (PID 1726197)
+
+.---------------------------------------------------------------------------------------------------------.
+| Host          | Status of TFA | PID     | Port  | Version    | Build ID              | Inventory Status |
++---------------+---------------+---------+-------+------------+-----------------------+------------------+
+| dccasbadbprd1 | RUNNING       | 1723230 | 13655 | 26.5.0.0.0 | 260500020260615093606 | RUNNING          |
+'---------------+---------------+---------+-------+------------+-----------------------+------------------'
+
+
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Parameter                            | Value                                                                                                                               |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Master node                          | dccasbadbprd1                                                                                                                       |
+|orachk daemon version                | 2605000                                                                                                                             |
+|Install location                     | /opt/oracle.ahf/orachk                                                                                                              |
+|Scheduled orachk collection location | /opt/oracle.ahf/data/dccasbadbprd1/orachk/user_root/output on Master node dccasbadbprd1                                             |
+|Scheduler type                       | TFA Scheduler                                                                                                                       |
+|Scheduler PID                        | 1723230                                                                                                                             |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Scheduled runs                       |                                                                                                                                     |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Scheduler                            | orachk.autostart_client_oratier1                                                                                                    |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|AUTORUN_FLAGS                        | -usediscovery -profile oratier1 -dball -showpass -tag autostart_client_oratier1 -readenvconfig                                      |
+|AUTORUN_SCHEDULE                     | 3 2 * * 1,2,3,4,5,6                                                                                                                 |
+|COLLECTION_RETENTION                 | 7                                                                                                                                   |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Scheduler                            | orachk.autostart_client                                                                                                             |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|AUTORUN_FLAGS                        | -usediscovery -tag autostart_client -readenvconfig                                                                                  |
+|AUTORUN_SCHEDULE                     | 3 3 * * 0                                                                                                                           |
+|COLLECTION_RETENTION                 | 14                                                                                                                                  |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Previous runs                        |                                                                                                                                     |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Started                              | July 30, 26 02:03:53                                                                                                                |
+|Ended                                | July 30, 26 02:18:10                                                                                                                |
+|Result location                      | /opt/oracle.ahf/data/dccasbadbprd1/orachk/user_root/output                                                                          |
+|Arguments                            | -autorun_id autostart_client_oratier1 -usediscovery -profile oratier1 -dball -showpass -tag autostart_client_oratier1 -readenvconfig|
+|Autorun id                           | autostart_client_oratier1                                                                                                           |
+|Status                               | Success                                                                                                                             |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Started                              | July 29, 26 02:03:24                                                                                                                |
+|Ended                                | July 29, 26 02:23:37                                                                                                                |
+|Result location                      | /opt/oracle.ahf/data/dccasbadbprd1/orachk/user_root/output                                                                          |
+|Arguments                            | -autorun_id autostart_client_oratier1 -usediscovery -profile oratier1 -dball -showpass -tag autostart_client_oratier1 -readenvconfig|
+|Autorun id                           | autostart_client_oratier1                                                                                                           |
+|Status                               | Success                                                                                                                             |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Next auto run starts on              | Aug 01, 2026 02:03:00 ID:orachk.autostart_client_oratier1                                                                           |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------
+Host: DPSPLUSdrdb
+  HOST: DPSPLUSdrdb
+RESULT: AHF NOT RUNNING
+
+--- START OUTPUT ---
+Starting TFA..
+Waiting up to 100 seconds for TFA to be started..
+. . . . .
+. . . . .
+. . . . .
+. . . . .
+. . . . .
+. . . . .
+. . . . .
+Successfully started TFA Process..
+. . . . .
+TFA Started and listening for commands
+
+
+Compliance scheduler configured [PID: 89073]
+
+--- STATUS ---
+Process ahf-sysmon does not exist
+
+.--------------------------------------------------------------------------------------------------.
+| Host     | Status of TFA | PID   | Port  | Version    | Build ID              | Inventory Status |
++----------+---------------+-------+-------+------------+-----------------------+------------------+
+| drasbadb | RUNNING       | 89073 | 29723 | 26.5.0.0.0 | 260500020260615093606 | COMPLETE         |
+'----------+---------------+-------+-------+------------+-----------------------+------------------'
+
+
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Parameter                            | Value                                                                                                                               |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Master node                          | drasbadb                                                                                                                            |
+|orachk daemon version                | 2605000                                                                                                                             |
+|Install location                     | /opt/oracle.ahf/orachk                                                                                                              |
+|Scheduled orachk collection location | /opt/oracle.ahf/data/drasbadb/orachk/user_root/output on Master node drasbadb                                                       |
+|Scheduler type                       | TFA Scheduler                                                                                                                       |
+|Scheduler PID                        | 89073                                                                                                                               |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Scheduled runs                       |                                                                                                                                     |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Scheduler                            | orachk.autostart_client_oratier1                                                                                                    |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|AUTORUN_FLAGS                        | -usediscovery -profile oratier1 -dball -showpass -tag autostart_client_oratier1 -readenvconfig                                      |
+|AUTORUN_SCHEDULE                     | 3 2 * * 1,2,3,4,5,6                                                                                                                 |
+|COLLECTION_RETENTION                 | 7                                                                                                                                   |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Scheduler                            | orachk.autostart_client                                                                                                             |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|AUTORUN_FLAGS                        | -usediscovery -tag autostart_client -readenvconfig                                                                                  |
+|AUTORUN_SCHEDULE                     | 3 3 * * 0                                                                                                                           |
+|COLLECTION_RETENTION                 | 14                                                                                                                                  |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Previous runs                        |                                                                                                                                     |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Started                              | July 28, 26 02:03:25                                                                                                                |
+|Ended                                | July 28, 26 02:17:38                                                                                                                |
+|Result location                      | /opt/oracle.ahf/data/drasbadb/orachk/user_root/output                                                                               |
+|Arguments                            | -autorun_id autostart_client_oratier1 -usediscovery -profile oratier1 -dball -showpass -tag autostart_client_oratier1 -readenvconfig|
+|Autorun id                           | autostart_client_oratier1                                                                                                           |
+|Status                               | Success                                                                                                                             |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Started                              | July 26, 26 03:03:28                                                                                                                |
+|Ended                                | July 26, 26 03:46:20                                                                                                                |
+|Result location                      | /opt/oracle.ahf/data/drasbadb/orachk/user_root/output                                                                               |
+|Arguments                            | -autorun_id autostart_client -usediscovery -tag autostart_client -readenvconfig                                                     |
+|Autorun id                           | autostart_client                                                                                                                    |
+|Status                               | Success                                                                                                                             |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+|Next auto run starts on              | Aug 01, 2026 02:03:00 ID:orachk.autostart_client_oratier1                                                                           |
+-------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------
+Press ENTER to continue
+======================================================
+:
+ok: [localhost]
+
+PLAY [Restore Security / Monitoring Services (post switchover)] ********************************************************************************************************
+
+TASK [Read service stop log from controller] ***************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Parse services that were ACTIVE before stop] *********************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Debug services to restore] ***************************************************************************************************************************************
+ok: [DPSPLUSdcdb] => {
+    "msg": "Services to restore on DPSPLUSdcdb: ['gc-agent', 'rainit', 'rainstallerinit', 'nessusagent', 'besclient']"
+}
+ok: [DPSPLUSdrdb] => {
+    "msg": "Services to restore on DPSPLUSdrdb: ['gc-agent', 'rainit', 'nessusagent', 'besclient']"
+}
+
+TASK [Start services that were previously active] **********************************************************************************************************************
+changed: [DPSPLUSdrdb] => (item=gc-agent)
+changed: [DPSPLUSdcdb] => (item=gc-agent)
+changed: [DPSPLUSdrdb] => (item=rainit)
+changed: [DPSPLUSdrdb] => (item=nessusagent)
+changed: [DPSPLUSdrdb] => (item=besclient)
+changed: [DPSPLUSdcdb] => (item=rainit)
+changed: [DPSPLUSdcdb] => (item=rainstallerinit)
+changed: [DPSPLUSdcdb] => (item=nessusagent)
+changed: [DPSPLUSdcdb] => (item=besclient)
+
+TASK [Save service restore log] ****************************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+changed: [DPSPLUSdrdb -> localhost]
+
+PLAY [Show Security Services Restore Summary] **************************************************************************************************************************
+
+TASK [pause] ***********************************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[pause]
+======================================================
+SECURITY / MONITORING SERVICES RESTORE SUMMARY
+======================================================
+Host: DPSPLUSdcdb
+  Log: /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260731T15/DPSPLUSdcdb_services_restore.log
+------------------------------------------------------
+Host: DPSPLUSdrdb
+  Log: /DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE/logs/20260731T15/DPSPLUSdrdb_services_restore.log
+------------------------------------------------------
+Press ENTER to continue
+======================================================
+:
+ok: [localhost]
+
+PLAY [Restore job_queue_processes to original values] ******************************************************************************************************************
+
+TASK [Load original job_queue_processes value (host-wise)] *************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+ok: [DPSPLUSdrdb -> localhost]
+
+TASK [Get current job_queue_processes (before restore)] ****************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Restore job_queue_processes] *************************************************************************************************************************************
+changed: [DPSPLUSdcdb]
+changed: [DPSPLUSdrdb]
+
+TASK [Get job_queue_processes (after restore)] *************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Save restore result (host-wise)] *********************************************************************************************************************************
+changed: [DPSPLUSdcdb -> localhost]
+changed: [DPSPLUSdrdb -> localhost]
+
+PLAY [Show job_queue_processes restore summary] ************************************************************************************************************************
+
+TASK [Display restore summary] *****************************************************************************************************************************************
+Pausing for 5 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+[Display restore summary]
+======================================================
+JOB_QUEUE_PROCESSES RESTORE SUMMARY
+======================================================
+Host: DPSPLUSdcdb
+  Original Value : 240
+  Current Value : 240
+------------------------------------------------------
+Host: DPSPLUSdrdb
+  Original Value : 4000
+  Current Value : 4000
+------------------------------------------------------
+Press ENTER to continue
+======================================================
+:
+ok: [localhost]
+
+PLAY [check db role (post switchover)] *********************************************************************************************************************************
+
+TASK [Detect database role] ********************************************************************************************************************************************
+
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+TASK [Set role fact] ***************************************************************************************************************************************************
+ok: [DPSPLUSdcdb]
+ok: [DPSPLUSdrdb]
+
+PLAY [Restore scheduler job value to original (post switchover)] *******************************************************************************************************
+
+TASK [check if schedular job file exists] ******************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+
+TASK [Load scheduler jobs list to restore] *****************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost]
+
+TASK [DEBUG scheduler_jobs_to_restore] *********************************************************************************************************************************
+ok: [DPSPLUSdcdb -> localhost] => {
+    "scheduler_jobs_to_restore": [
+        "ORACLE_OCM.MGMT_STATS_CONFIG_JOB",
+        "ORACLE_OCM.MGMT_CONFIG_JOB"
+    ]
+}
+
+TASK [Re-enable scheduler jobs on new primary] *************************************************************************************************************************
+skipping: [DPSPLUSdcdb] => (item=ORACLE_OCM.MGMT_STATS_CONFIG_JOB)
+skipping: [DPSPLUSdcdb] => (item=ORACLE_OCM.MGMT_CONFIG_JOB)
+skipping: [DPSPLUSdcdb]
+failed: [DPSPLUSdrdb] (item=ORACLE_OCM.MGMT_STATS_CONFIG_JOB) => {"ansible_loop_var": "item", "changed": true, "cmd": ". /home/oracle/.bash_profile\nexport ORACLE_SID=DPSPLUS\nOWNER=$(echo \"ORACLE_OCM.MGMT_STATS_CONFIG_JOB\" | cut -d. -f1)\nJOB=$(echo \"ORACLE_OCM.MGMT_STATS_CONFIG_JOB\" | cut -d. -f2)\n\n/u01/app/oracle/product/EE/19c/dbhome_2/bin/sqlplus -s / as sysdba <<EOF\nBEGIN\n  DBMS_SCHEDULER.ENABLE(name => '$OWNER.$JOB');\nEND;\n/\nEXIT;\nEOF\n", "delta": "0:00:00.108997", "end": "2026-07-31 16:26:56.279498", "item": "ORACLE_OCM.MGMT_STATS_CONFIG_JOB", "msg": "non-zero return code", "rc": 127, "start": "2026-07-31 16:26:56.170501", "stderr": "/bin/sh: line 6: /u01/app/oracle/product/EE/19c/dbhome_2/bin/sqlplus: No such file or directory", "stderr_lines": ["/bin/sh: line 6: /u01/app/oracle/product/EE/19c/dbhome_2/bin/sqlplus: No such file or directory"], "stdout": "", "stdout_lines": []}
+failed: [DPSPLUSdrdb] (item=ORACLE_OCM.MGMT_CONFIG_JOB) => {"ansible_loop_var": "item", "changed": true, "cmd": ". /home/oracle/.bash_profile\nexport ORACLE_SID=DPSPLUS\nOWNER=$(echo \"ORACLE_OCM.MGMT_CONFIG_JOB\" | cut -d. -f1)\nJOB=$(echo \"ORACLE_OCM.MGMT_CONFIG_JOB\" | cut -d. -f2)\n\n/u01/app/oracle/product/EE/19c/dbhome_2/bin/sqlplus -s / as sysdba <<EOF\nBEGIN\n  DBMS_SCHEDULER.ENABLE(name => '$OWNER.$JOB');\nEND;\n/\nEXIT;\nEOF\n", "delta": "0:00:00.111203", "end": "2026-07-31 16:26:57.546523", "item": "ORACLE_OCM.MGMT_CONFIG_JOB", "msg": "non-zero return code", "rc": 127, "start": "2026-07-31 16:26:57.435320", "stderr": "/bin/sh: line 6: /u01/app/oracle/product/EE/19c/dbhome_2/bin/sqlplus: No such file or directory", "stderr_lines": ["/bin/sh: line 6: /u01/app/oracle/product/EE/19c/dbhome_2/bin/sqlplus: No such file or directory"], "stdout": "", "stdout_lines": []}
+
+TASK [Log scheduler jobs restore] **************************************************************************************************************************************
+skipping: [DPSPLUSdcdb]
+
+PLAY RECAP *************************************************************************************************************************************************************
+DPSPLUSdcdb                : ok=138  changed=49   unreachable=0    failed=0    skipped=9    rescued=0    ignored=0
+DPSPLUSdrdb                : ok=92   changed=27   unreachable=0    failed=1    skipped=5    rescued=0    ignored=0
+localhost                  : ok=22   changed=1    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0
+
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$
+monusr@kbldcoem:/DDSCRIPT/ANSIBLE/DRDRILL_SETUP/STANDALONE$

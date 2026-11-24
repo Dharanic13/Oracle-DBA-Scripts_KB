@@ -1,0 +1,111 @@
+Dear Sir,
+
+ 
+
+Kindly use below incremental stats collection script for partition level tables.
+
+ 
+
+Spool /home/oracle/INCREMENTAL_FIRST_FULL_04MAR26.log
+
+ 
+
+select sysdate from dual;
+
+ 
+
+set time on;
+
+set timing on;
+
+ 
+
+select owner,table_name,last_analyzed,num_rows from dba_tables where table_name=' table_name ';
+
+ 
+
+set lines 300 pagesize 1500
+
+ 
+
+exec dbms_stats.create_stat_table ( ownname => 'owner', stattab => ' table_name _04MAR26' ) ;
+
+ 
+
+exec dbms_stats.export_table_stats ( ownname => 'owner' , stattab => ' table_name _04MAR26', tabname => ' table_name ') ;
+
+ 
+
+select owner,table_name,last_analyzed,num_rows from dba_tables where table_name=' table_name ';
+
+ 
+
+select table_owner,table_name,partition_name,blocks,num_rows,last_analyzed,interval  from dba_tab_partitions where table_name=' table_name ' ;
+
+ 
+
+#### ONE TIME FULL GATHER
+
+ 
+
+EXEC DBMS_STATS.GATHER_TABLE_STATS(OWNNAME=>'owner',TABNAME=>' table_name ',ESTIMATE_PERCENT=>100,METHOD_OPT=>'FOR ALL COLUMNS SIZE  1',DEGREE=>40);
+
+ 
+
+select dbms_stats.get_prefs('INCREMENTAL','owner','table_name') from dual;
+
+ 
+
+ 
+
+EXEC DBMS_STATS.SET_TABLE_PREFS ('owner',' table_name ','INCREMENTAL','TRUE');
+
+ 
+
+ 
+
+select dbms_stats.get_prefs('INCREMENTAL','owner',' table_name ') from dual;
+
+ 
+
+#### FURHTER INCRMENTAL GATHER
+
+ 
+
+SELECT  dbms_stats.GET_PREFS('INCREMENTAL','owner','table_name') FROM DUAL;  ---## TRUE
+
+ 
+
+SELECT  dbms_stats.GET_PREFS('PUBLISH','owner',' table_name ') FROM DUAL;     ---## TRUE
+
+ 
+
+SELECT  dbms_stats.GET_PREFS('GRANULARITY','owner',' table_name ') FROM DUAL;  ----##AUTO
+
+ 
+
+ 
+
+select table_owner,table_name,partition_name,blocks,num_rows,last_analyzed,interval  from dba_tab_partitions where table_name=' table_name ' ;
+
+ 
+
+EXEC DBMS_STATS.GATHER_TABLE_STATS(OWNNAME=>'owner',TABNAME=>' table_name ',ESTIMATE_PERCENT=>DBMS_STATS.AUTO_SAMPLE_SIZE,GRANULARITY=>'PARTITION',DEGREE=>40);
+
+ 
+
+select owner,table_name,last_analyzed,num_rows from dba_tables where table_name=' table_name ';
+
+ 
+
+select table_owner,table_name,partition_name,blocks,num_rows,last_analyzed,interval  from dba_tab_partitions where table_name=' table_name ' ;
+
+ 
+
+ 
+
+spool off;
+
+ 
+
+ 

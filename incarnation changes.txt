@@ -1,0 +1,60 @@
+SQL> set lines 150 pages 999
+set time on timing on
+col HOST_NAME for a22
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIMESQL>  from v$instance A, V$DATABASE B;15:45:28 SQL> 15:45:28 SQL> 15:45:28 SQL>
+
+INSTANCE_NAME    DB_NAME   HOST_NAME              OPEN_MODE            LOG_MODE     DATABASE_ROLE    VERSION           STARTUP_TIME
+---------------- --------- ---------------------- -------------------- ------------ ---------------- ----------------- -------------------------
+lapsdrdb         LAPSCDB   drlapsdbprd            MOUNTED              ARCHIVELOG   PHYSICAL STANDBY 19.0.0.0.0        29-sep-2026 14:25:44
+
+Elapsed: 00:00:00.00
+15:45:28 SQL>
+15:45:28 SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.32.0.0.0
+[oracle@drlapsdbprd trace]$ rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Wed Sep 30 15:45:39 2026
+Version 19.32.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: LAPSCDB (DBID=1485976222, not open)
+
+RMAN> list incarnation;
+list incarnation;
+using target database control file instead of recovery catalog
+
+List of Database Incarnations
+DB Key  Inc Key DB Name  DB ID            STATUS  Reset SCN  Reset Time
+------- ------- -------- ---------------- --- ---------- ----------
+1       1       LAPSCDB  1485976222       PARENT  1          17-APR-19
+2       2       LAPSCDB  1485976222       PARENT  1920977    23-JUL-21
+3       3       LAPSCDB  1485976222       ORPHAN  2333918750724 29-SEP-26
+4       4       LAPSCDB  1485976222       CURRENT 2334572854920 30-SEP-26
+
+
+RMAN> RESET DATABASE TO INCARNATION 2;
+RESET DATABASE TO INCARNATION 2;
+database reset to incarnation 2
+
+
+RMAN> list incarnation;
+list incarnation;
+
+List of Database Incarnations
+DB Key  Inc Key DB Name  DB ID            STATUS  Reset SCN  Reset Time
+------- ------- -------- ---------------- --- ---------- ----------
+1       1       LAPSCDB  1485976222       PARENT  1          17-APR-19
+2       2       LAPSCDB  1485976222       CURRENT 1920977    23-JUL-21
+3       3       LAPSCDB  1485976222       ORPHAN  2333918750724 29-SEP-26
+4       4       LAPSCDB  1485976222       ORPHAN  2334572854920 30-SEP-26
+
+
+RMAN> exit
+exit
+
+
+Recovery Manager complete.
+[oracle@drlapsdbprd trace]$

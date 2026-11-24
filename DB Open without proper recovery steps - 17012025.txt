@@ -1,0 +1,22 @@
+
+ In pfile created add the below parameters
+
+Add these parameters at the end of the pfile
+
+*._allow_resetlogs_corruption=true
+*._smu_debug_mode=1024
+*._rollback_segment_count=1
+*.undo_management=manual
+
+check bct enabled or not, if enabled, kindly disable and execute the below steps
+
+
+At DB Level use below query:
+alter session set events '10015 trace name adjust_scn level 1';
+
+
+
+alter session set events '10513 trace name context forever, level 2';
+
+
+

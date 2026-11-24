@@ -1,0 +1,11 @@
+srvctl status database -d kbldc
+
+
+srvctl status service -d kbldc -v
+
+srvctl relocate service -db kbldc -s kbldc_dtd2htd -oldinst kbldc1  -newinst kbldc2
+
+srvctl stop instance -d kbldc -i kbldc2 -f
+
+srvctl start instance -d kbldc -i kbldc2 
+

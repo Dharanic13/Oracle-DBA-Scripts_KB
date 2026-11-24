@@ -1,0 +1,5 @@
+impdp directory=EXP dumpfile=KBL_LIVE_26032025_%U.dmp logfile=KBL_LIVE_26032025_impmeta_new.log  remap_schema=KBL_LIVE:PRE_LIVE_DR sqlfile=kbl_live_indexes.sql include=index CONTENT=METADATA_ONLY
+
+
+impdp \'/ as sysdba\' dumpfile=KBL_LIVE_26032025_%U.dmp logfile=KBL_LIVE_26032025_imp_new.log directory=EXP remap_schema=KBL_LIVE:PRE_LIVE_DR parallel=8 exclude=statistics transform=oid:n status=60
+remap_tablespace=%:IDX_LAPSTBLSPACE

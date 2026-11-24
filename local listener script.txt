@@ -1,0 +1,4 @@
+alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.195)(PORT = 1873))(ADDRESS = (PROTOCOL=TCP)(HOST=172.20.111.195)(PORT=1895)))' scope=both;
+
+
+SQL> alter system set local_listener='(ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = 172.20.111.195)(PORT = 1873))(ADDRESS = (PROTOCOL=TCP)(HOST=172.20.111.195)(PORT=1895)))' scope=both;

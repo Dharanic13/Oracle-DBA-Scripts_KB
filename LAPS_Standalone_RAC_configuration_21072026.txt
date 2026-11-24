@@ -1,0 +1,660 @@
+11:09:27 SQL> startup mount pfile='/u02/app/oracle/product/19c/dbhome_1/dbs/initlapscdb.ora';
+ORACLE instance started.
+
+Total System Global Area 7.5162E+10 bytes
+Fixed Size                 23393672 bytes
+Variable Size            9395240960 bytes
+Database Buffers         6.5498E+10 bytes
+Redo Buffers              245039104 bytes
+Database mounted.
+11:10:15 SQL>
+
+set time on timing on
+set lines 150 pages 999
+col INSTANCE_NAME for a10
+col HOST_NAME for a23
+col OPEN_MODE for a10
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE,B.SWITCHOVER_STATUS, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIME from v$instance A, V$DATABASE B;
+11:10:24 SQL> 11:10:24 SQL> 11:10:24 SQL> 11:10:24 SQL> 11:10:24 SQL> 11:10:24 SQL> 11:10:24 SQL> 11:10:24 SQL>
+INSTANCE_N DB_NAME   HOST_NAME               OPEN_MODE  LOG_MODE     DATABASE_ROLE    SWITCHOVER_STATUS    VERSION           STARTUP_TIME
+---------- --------- ----------------------- ---------- ------------ ---------------- -------------------- ----------------- -------------------------
+lapscdb    LAPSCDB   dclapsdbprd1            MOUNTED    ARCHIVELOG   PHYSICAL STANDBY NOT ALLOWED          19.0.0.0.0        21-jul-2026 11:09:59
+
+Elapsed: 00:00:00.02
+11:10:24 SQL>
+11:10:24 SQL>
+11:10:25 SQL> recover managed standby database disconnect from session;
+Media recovery complete.
+11:10:45 SQL> show parameter pfile
+
+NAME                                 TYPE                             VALUE
+------------------------------------ -------------------------------- ------------------------------
+spfile                               string
+11:10:53 SQL>
+11:10:53 SQL> create spfile='+DATA' from pfile;
+
+File created.
+
+Elapsed: 00:00:00.76
+11:11:13 SQL>
+11:11:27 SQL> !ls -lrth
+total 80K
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-r----- 1 oracle asmadmin   24 Jul 16 21:29 lkLAPSDB
+-rw-r----- 1 oracle asmadmin  14K Jul 16 21:29 spfilelapscdb.ora_bkp_old
+-rw-r----- 1 oracle asmadmin  14K Jul 16 21:55 spfilelapscdb.ora_bkp_2
+-rw-r----- 1 oracle oinstall 2.0K Jul 16 22:12 orapwlapscdb_bkp_17072026
+-rw-r----- 1 oracle oinstall 2.0K Jul 17 13:27 orapwlapsdrcdb_bkp
+-rw-r----- 1 oracle oinstall 2.0K Jul 17 13:42 orapwlapscdb
+-rw-r----- 1 oracle asmadmin  12K Jul 17 19:25 spfilelapscdb.ora
+-rw-r--r-- 1 oracle oinstall 3.6K Jul 21 11:06 initlapscdb.ora_bkp_21072026
+-rw-r--r-- 1 oracle oinstall 5.2K Jul 21 11:07 initlapscdb.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Jul 21 11:10 hc_lapscdb.dat
+
+11:11:30 SQL> !mv spfilelapscdb.ora spfilelapscdb.ora_bkp_21072026
+
+11:11:39 SQL>
+11:11:39 SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.30.0.0.0
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb ^C
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ env |grep ORA
+ORACLE_BASE=/u02/app/oracle
+ORACLE_HOME=/u02/app/oracle/product/19c/dbhome_1
+ORACLE_HOSTNAME=dclapsdbprd1
+ORACLE_SID=lapscdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl add database -db lapsdb -oraclehome /u02/app/oracle/product/19c/dbhome_1 -spfile +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073 -policy AUTOMATIC
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name:
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file:
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Disk Groups:
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapsdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ sudo su - grid
+[grid@dclapsdbprd1 ~]$ . oraenv
+ORACLE_SID = [+ASM] ?
+The Oracle base remains unchanged with value /u01/app/grid
+[grid@dclapsdbprd1 ~]$
+[grid@dclapsdbprd1 ~]$ asmcmd
+ASMCMD>
+ASMCMD> lsdg
+State    Type    Rebal  Sector  Logical_Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+MOUNTED  EXTERN  N         512             512   4096  4194304   3145716  1235644                0         1235644              0             N  DATA/
+MOUNTED  EXTERN  N         512             512   4096  4194304   1023992   983448                0          983448              0             N  RECO/
+MOUNTED  EXTERN  N         512             512   4096  4194304    102396   102300                0          102300              0             N  REDO1/
+MOUNTED  EXTERN  N         512             512   4096  4194304    102396   102300                0          102300              0             N  REDO2/
+ASMCMD>
+ASMCMD> pwcopy --dbuniquename lapsdb /u02/app/oracle/product/19c/dbhome_1/dbs/orapwlapscdb +DATA -f
+copying /u02/app/oracle/product/19c/dbhome_1/dbs/orapwlapscdb -> +DATA/orapwlapscdb
+ASMCMD>
+ASMCMD> ls -l
+State    Type    Rebal  Name
+MOUNTED  EXTERN  N      DATA/
+MOUNTED  EXTERN  N      RECO/
+MOUNTED  EXTERN  N      REDO1/
+MOUNTED  EXTERN  N      REDO2/
+ASMCMD> cd DATA/
+ASMCMD> ls -l
+Type      Redund  Striped  Time             Sys  Name
+                                            Y    ASM/
+                                            Y    LAPSDB/
+PASSWORD  UNPROT  COARSE   JUL 15 18:00:00  N    orapwasm => +DATA/ASM/PASSWORD/pwdasm.256.1238695519
+PASSWORD  UNPROT  COARSE   JUL 21 11:00:00  N    orapwlapscdb => +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+ASMCMD> cd LAPSDB/
+ASMCMD> ls -l
+Type  Redund  Striped  Time  Sys  Name
+                             Y    C7CE8868B7B46179E0532BD110ACF118/
+                             Y    C7CEBCA1899270EAE0532BD110AC86E4/
+                             Y    CONTROLFILE/
+                             Y    DATAFILE/
+                             Y    ONLINELOG/
+                             Y    PARAMETERFILE/
+                             Y    PASSWORD/
+ASMCMD> cd PASSWORD/
+ASMCMD> pwd
++DATA/LAPSDB/PASSWORD
+ASMCMD> ls -l
+Type      Redund  Striped  Time             Sys  Name
+PASSWORD  UNPROT  COARSE   JUL 21 11:00:00  Y    pwdlapsdb.428.1239189343
+ASMCMD> pwd
++DATA/LAPSDB/PASSWORD
+ASMCMD> exit
+[grid@dclapsdbprd1 ~]$ exit
+logout
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl modify database -d lapsdb -pwfile +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name:
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file: +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Disk Groups:
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapsdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl modify database -d lapsdb -role PHYSICAL_STANDBY
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name:
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file: +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PHYSICAL_STANDBY
+Management policy: AUTOMATIC
+Disk Groups:
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapsdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ ps -ef|grep pmon
+grid     1359349       1  0 Jul15 ?        00:00:23 asm_pmon_+ASM
+oracle   1588665       1  0 11:10 ?        00:00:00 ora_pmon_lapscdb
+oracle   1593283 1583579  0 11:18 pts/1    00:00:00 grep --color=auto pmon
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl modify database -d lapsdb -dbname lapscdb
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name: lapscdb
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file: +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PHYSICAL_STANDBY
+Management policy: AUTOMATIC
+Disk Groups:
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapsdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl config -help
+
+The SRVCTL config command displays the configuration for the object stored in the OCR.
+
+Usage: srvctl config database [-db <db_unique_name> [-all] | -home] [-verbose]
+Usage: srvctl config service -db <db_unique_name> [-service <service_name>] [-verbose]
+Usage: srvctl config asm [-detail]
+Usage: srvctl config listener [-listener <lsnr_name>]
+Usage: srvctl config ons
+Usage: srvctl config oraclehome [-name <home_name>]
+For detailed help on each command and object and its options use:
+  srvctl <command> <object> -help [-compatible]
+Usage (for backward compatibility): srvctl config
+Usage (for backward compatibility): srvctl config -p <dbname> -n <node>
+Usage (for backward compatibility): srvctl config -V
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl -help
+Usage: srvctl {-version | -version -fullversion | -fullversion}
+Usage: srvctl add database -db <db_unique_name> -oraclehome <oracle_home> [-domain <domain_name>] [-spfile <spfile>] [-pwfile <password_file_path>] [-role {PRIMARY | PHYSICAL_STANDBY | LOGICAL_STANDBY | SNAPSHOT_STANDBY | FAR_SYNC}] [-startoption <start_options>] [-stopoption <stop_options>] [-dbname <db_name>] [-instance <inst_name>] [-policy {AUTOMATIC | MANUAL | NORESTART | USERONLY}] [-diskgroup "<diskgroup_list>"] [-verbose]
+Usage: srvctl config database [-db <db_unique_name> [-all] | -home] [-verbose]
+Usage: srvctl start database -db <db_unique_name> [-startoption <start_options>]
+Usage: srvctl stop database -db <db_unique_name> [-stopoption <stop_options>] [-drain_timeout <timeout>] [-force]
+Usage: srvctl status database {-db <db_unique_name> [-sid] [-home] | -thisversion | -thishome} [-force] [-verbose]
+Usage: srvctl enable database -db <db_unique_name>
+Usage: srvctl disable database -db <db_unique_name>
+Usage: srvctl modify database -db <db_unique_name> [-dbname <db_name>] [-instance <inst_name>] [-oraclehome <oracle_home>] [-user <oracle_user>] [-domain <domain>] [-spfile <spfile>] [-pwfile <password_file_path>] [-role {PRIMARY | PHYSICAL_STANDBY | LOGICAL_STANDBY | SNAPSHOT_STANDBY}] [-startoption <start_options>] [-stopoption <stop_options>] [-policy {AUTOMATIC | MANUAL | NORESTART | USERONLY}] [-diskgroup "<diskgroup_list>"|-nodiskgroup] [-force]
+Usage: srvctl remove database -db <db_unique_name> [-force] [-noprompt] [-verbose]
+Usage: srvctl update database -db <db_unique_name> -startoption <start_options>
+Usage: srvctl getenv database -db <db_unique_name> [-envs "<name>[,...]"]
+Usage: srvctl setenv database -db <db_unique_name> {-envs "<name>=<val>[,...]" | -env "<name>=<val>"}
+Usage: srvctl unsetenv database -db <db_unique_name> -envs "<name>[,...]"
+Usage: srvctl upgrade database -db <db_unique_name> -oraclehome <oracle_home>
+Usage: srvctl downgrade database -db <db_unique_name> -oraclehome <oracle_home> -targetversion <to_version>
+Usage: srvctl add service -db <db_unique_name> -service "<service_name_list>"
+       [-role [PRIMARY][,PHYSICAL_STANDBY][,LOGICAL_STANDBY][,SNAPSHOT_STANDBY]] [-policy {AUTOMATIC | MANUAL}]
+       [-notification {TRUE | FALSE}] [-clbgoal {SHORT | LONG}] [-rlbgoal {NONE | SERVICE_TIME | THROUGHPUT}]
+       [-failovertype {NONE | SESSION | SELECT | TRANSACTION | AUTO}] [-failovermethod {NONE | BASIC}][-failoverretry <failover_retries>] [-failoverdelay <failover_delay>] [-failover_restore {NONE | LEVEL1}]
+       [-edition <edition>] [-pdb <pluggable_database>] [-global <TRUE | FALSE>] [-maxlag <max_lag_time>] [-sql_translation_profile <sql_translation_profile>]
+       [-commit_outcome {TRUE | FALSE}] [-retention <retention>] [replay_init_time <replay_initiation_time>] [-tablefamilyid <table_family_id>] [-drain_timeout <timeout>]
+       [-stopoption <stop_option>] [-session_state {STATIC | DYNAMIC}] [-force]
+Usage: srvctl config service -db <db_unique_name> [-service <service_name>] [-verbose]
+Usage: srvctl start service -db <db_unique_name> [-service  "<service_name_list>" | -pdb <pluggable_database>] [-startoption <start_options>] [-global_override] [-role] [-verbose]
+Usage: srvctl stop service -db <db_unique_name> [-service  "<service_name_list>" | -pdb <pluggable_database>] [-drain_timeout <timeout>] [-stopoption <stop_option>] [-global_override] [-wait <wait_option>] [-force] [-verbose]
+Usage: srvctl status service -db <db_unique_name> [-service  "<service_name_list>" | -pdb <pluggable_database>] [-force] [-verbose]
+Usage: srvctl enable service -db <db_unique_name> -service  "<service_name_list>" [-global_override]
+Usage: srvctl disable service -db <db_unique_name> -service  "<service_name_list>" [-global_override]
+Usage: srvctl modify service -db <db_unique_name> -service <service_name>
+       [-role [PRIMARY][,PHYSICAL_STANDBY][,LOGICAL_STANDBY][,SNAPSHOT_STANDBY]] [-policy {AUTOMATIC | MANUAL}]
+       [-notification {TRUE | FALSE}] [-clbgoal {SHORT | LONG}] [-rlbgoal {NONE | SERVICE_TIME | THROUGHPUT}]
+       [-failovertype {NONE | SESSION | SELECT | TRANSACTION | AUTO}] [-failovermethod {NONE | BASIC}] [-failoverretry <integer>] [-failoverdelay <integer>] [-failover_restore {NONE | LEVEL1}]
+       [-edition <edition>] [-pdb <pluggable_database>] [-sql_translation_profile <sql_translation_profile>] [-commit_outcome {TRUE | FALSE}]
+       [-retention <retention>] [replay_init_time <replay_initiation_time>] [-tablefamilyid <table_family_id>] [-drain_timeout <timeout>] [-stopoption <stop_option>]
+       [-session_state {STATIC | DYNAMIC}] [-global_override]
+Usage: srvctl remove service -db <db_unique_name> -service <service_name> [-global_override] [-force]
+Usage: srvctl add asm [-listener <lsnr_name>] [-spfile <spfile>] [-pwfile <password_file_path>] [-diskstring <asm_diskstring>]
+Usage: srvctl config asm [-detail]
+Usage: srvctl start asm [-startoption <start_options>]
+Usage: srvctl stop asm [-stopoption <stop_options>] [-force]
+Usage: srvctl status asm [-all] [-verbose]
+Usage: srvctl enable asm
+Usage: srvctl disable asm
+Usage: srvctl modify asm [-listener <lsnr_name>] [-spfile <spfile>] [-pwfile <password_file_path>] [-diskstring <asm_diskstring>]
+Usage: srvctl remove asm [-force]
+Usage: srvctl getenv asm [-envs "<name>[,...]"]
+Usage: srvctl setenv asm {-envs "<name>=<val>[,...]" | -env "<name>=<value>"}
+Usage: srvctl unsetenv asm -envs "<name>[,...]"
+Usage: srvctl start diskgroup -diskgroup <dg_name>
+Usage: srvctl stop diskgroup -diskgroup <dg_name> [-force]
+Usage: srvctl status diskgroup -diskgroup <dg_name> [-all] [-verbose]
+Usage: srvctl enable diskgroup -diskgroup <dg_name>
+Usage: srvctl disable diskgroup -diskgroup <dg_name>
+Usage: srvctl remove diskgroup -diskgroup <dg_name> [-force]
+Usage: srvctl add listener [-listener <lsnr_name>] [-skip] [-endpoints "[TCP:]<port>[, ...][/IPC:<key>][/NMP:<pipe_name>][/TCPS:<s_port>][/SDP:<port>][/EXADIRECT:<port>]"] [-oraclehome <path>]
+Usage: srvctl config listener [-listener <lsnr_name>]
+Usage: srvctl start listener [-listener <lsnr_name>]
+Usage: srvctl stop listener [-listener <lsnr_name>] [-force]
+Usage: srvctl enable listener [-listener <lsnr_name>]
+Usage: srvctl disable listener [-listener <lsnr_name>]
+Usage: srvctl modify listener [-listener <lsnr_name>] [-oraclehome <path>] [-endpoints "[TCP:]<port>[, ...][/IPC:<key>][/NMP:<pipe_name>][/TCPS:<s_port>][/SDP:<port>][/EXADIRECT:<port>]"]
+Usage: srvctl remove listener [-listener <lsnr_name> | -all] [-force]
+Usage: srvctl getenv listener [-listener <lsnr_name>] [-envs "<name>[,...]"]
+Usage: srvctl setenv listener [-listener <lsnr_name>] -envs "<name>=<val>[,...]" | -env "<name>=<value>"
+Usage: srvctl unsetenv listener [-listener <lsnr_name>] -envs "<name>[,...]"
+Usage: srvctl start home -oraclehome <oracle_home> -statefile <state_file>
+Usage: srvctl stop home -oraclehome <oracle_home> -statefile <state_file> [-stopoption <stop_options>] [-force]
+Usage: srvctl status home -oraclehome <oracle_home> -statefile <state_file>
+Usage: srvctl add ons [-emport <em_port>] [-onslocalport <ons_local_port>]  [-onsremoteport <ons_remote_port>] [-remoteservers <host>[:<port>][,<host>[:<port>]...]] [-verbose]
+Usage: srvctl remove ons [-force] [-verbose]
+Usage: srvctl enable ons [-verbose]
+Usage: srvctl disable ons [-verbose]
+Usage: srvctl modify ons [-emport <em_port>] [-onslocalport <ons_local_port>]  [-onsremoteport <ons_remote_port>] [-remoteservers <host>[:<port>][,<host>[:<port>]...]] [-verbose]
+Usage: srvctl config ons
+Usage: srvctl status ons [-verbose]
+Usage: srvctl start ons [-verbose]
+Usage: srvctl stop ons [-verbose]
+Usage: srvctl add oraclehome -name <home_name> -path <path>
+Usage: srvctl config oraclehome [-name <home_name>]
+Usage: srvctl start oraclehome -name <home_name>
+Usage: srvctl stop oraclehome -name <home_name> [-force]
+Usage: srvctl enable oraclehome -name <home_name>
+Usage: srvctl disable oraclehome -name <home_name>
+Usage: srvctl status oraclehome -name <home_name>
+Usage: srvctl modify oraclehome -name <home_name> -path <path>
+Usage: srvctl remove oraclehome -name <home_name> [-force]
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name: lapscdb
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file: +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PHYSICAL_STANDBY
+Management policy: AUTOMATIC
+Disk Groups:
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapsdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl modify database -d lapsdb -instance lapscdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name: lapscdb
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file: +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PHYSICAL_STANDBY
+Management policy: AUTOMATIC
+Disk Groups:
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapscdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl modify database -d lapsdb -disgroup "DATA,RECO,REDO1,REDO2"
+PRKO-2002 : Invalid command line option: -disgroup
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl modify database -d lapsdb -diskgroup "DATA,RECO,REDO1,REDO2"
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name: lapscdb
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file: +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PHYSICAL_STANDBY
+Management policy: AUTOMATIC
+Disk Groups: DATA,RECO,REDO1,REDO2
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapscdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl status database -d lapsdb
+Database is not running.
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl status database -d lapsdb -v
+Database is not running.
+[oracle@dclapsdbprd1 dbs]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Jul 21 11:28:23 2026
+Version 19.30.0.0.0
+
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.30.0.0.0
+
+SQL>
+
+set time on timing on
+set lines 150 pages 999
+col INSTANCE_NAME for a10
+col HOST_NAME for a23
+col OPEN_MODE for a10
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE,B.SWITCHOVER_STATUS, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIME from v$instance A, V$DATABASE B;
+SQL> SQL> 11:28:29 SQL> 11:28:29 SQL> 11:28:29 SQL> 11:28:29 SQL> 11:28:29 SQL> 11:28:29 SQL>
+INSTANCE_N DB_NAME   HOST_NAME               OPEN_MODE  LOG_MODE     DATABASE_ROLE    SWITCHOVER_STATUS    VERSION           STARTUP_TIME
+---------- --------- ----------------------- ---------- ------------ ---------------- -------------------- ----------------- -------------------------
+lapscdb    LAPSCDB   dclapsdbprd1            MOUNTED    ARCHIVELOG   PHYSICAL STANDBY NOT ALLOWED          19.0.0.0.0        21-jul-2026 11:09:59
+
+Elapsed: 00:00:00.02
+11:28:29 SQL>
+11:28:29 SQL>
+11:28:33 SQL> shut immediate;
+ORA-01109: database not open
+
+
+Database dismounted.
+ORACLE instance shut down.
+11:29:01 SQL> exit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.30.0.0.0
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl status database -d lapsdb -v
+Database is not running.
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ ps -ef|grep pmon
+grid     1359349       1  0 Jul15 ?        00:00:23 asm_pmon_+ASM
+oracle   1599323 1583579  0 11:29 pts/1    00:00:00 grep --color=auto pmon
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl start database -d lapsdb -o mount
+[oracle@dclapsdbprd1 dbs]$ srvctl status database -d lapsdb -v
+Database lapsdb is running. Instance status: Mounted (Closed).
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ ps -ef|grep pmon
+grid     1359349       1  0 Jul15 ?        00:00:23 asm_pmon_+ASM
+oracle   1599629       1  0 11:29 ?        00:00:00 ora_pmon_lapscdb
+oracle   1600056 1583579  0 11:30 pts/1    00:00:00 grep --color=auto pmon
+[oracle@dclapsdbprd1 dbs]$
+
+---------------------------Grid Listener changes-------------------------------
+
+[oracle@dclapsdbprd1 dbs]$ ps -ef|grep pmon
+grid     1359349       1  0 Jul15 ?        00:00:24 asm_pmon_+ASM
+oracle   1618170       1  0 12:06 ?        00:00:00 ora_pmon_lapscdb
+oracle   1632201 1583579  0 12:35 pts/1    00:00:00 grep --color=auto pmon
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ ps -ef|grep tns
+root           6       2  0 Jul14 ?        00:00:00 [netns]
+grid     1358749       1  0 Jul15 ?        00:00:07 /u01/app/19.0.0/bin/tnslsnr LISTENER -no_crs_notify -inherit
+oracle   1603647       1  0 11:37 ?        00:00:00 /u02/app/oracle/product/19c/dbhome_1/bin/tnslsnr LISTENER_DGMGRL -inherit
+oracle   1632214 1583579  0 12:35 pts/1    00:00:00 grep --color=auto tns
+[oracle@dclapsdbprd1 dbs]$
+
+[oracle@dclapsdbprd1 dbs]$ srvctl config database -d lapsdb
+Database unique name: lapsdb
+Database name: lapscdb
+Oracle home: /u02/app/oracle/product/19c/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/LAPSDB/PARAMETERFILE/spfile.427.1239189073
+Password file: +DATA/LAPSDB/PASSWORD/pwdlapsdb.428.1239189343
+Domain:
+Start options: open
+Stop options: immediate
+Database role: PHYSICAL_STANDBY
+Management policy: AUTOMATIC
+Disk Groups: DATA,RECO,REDO1,REDO2
+Services:
+OSDBA group: oinstall
+OSOPER group: oinstall
+Database instance: lapscdb
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ srvctl status database -d lapsdb
+Database is running.
+[oracle@dclapsdbprd1 dbs]$
+[oracle@dclapsdbprd1 dbs]$ sudo su - grid
+[grid@dclapsdbprd1 ~]$
+[grid@dclapsdbprd1 ~]$ env |grep ORA
+ORACLE_BASE=/u01/app/grid
+ORACLE_HOME=/u01/app/19.0.0/
+ORACLE_SID=+ASM
+[grid@dclapsdbprd1 ~]$
+[grid@dclapsdbprd1 ~]$ ps -ef|grep tns
+root           6       2  0 Jul14 ?        00:00:00 [netns]
+grid     1358749       1  0 Jul15 ?        00:00:07 /u01/app/19.0.0/bin/tnslsnr LISTENER -no_crs_notify -inherit
+oracle   1603647       1  0 11:37 ?        00:00:00 /u02/app/oracle/product/19c/dbhome_1/bin/tnslsnr LISTENER_DGMGRL -inherit
+grid     1633609 1633258  0 12:37 pts/2    00:00:00 grep --color=auto tns
+[grid@dclapsdbprd1 ~]$
+[grid@dclapsdbprd1 ~]$ lsnrctl status LISTENER
+
+LSNRCTL for Linux: Version 19.0.0.0.0 - Production on 21-JUL-2026 12:37:23
+
+Copyright (c) 1991, 2025, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=dclapsdbprd1)(PORT=1521)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 19.0.0.0.0 - Production
+Start Date                15-JUL-2026 20:01:33
+Uptime                    5 days 16 hr. 35 min. 50 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /u01/app/19.0.0/network/admin/listener.ora
+Listener Log File         /u01/app/grid/diag/tnslsnr/dclapsdbprd1/listener/alert/log.xml
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=dclapsdbprd1)(PORT=1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC1521)))
+Services Summary...
+Service "+ASM" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_DATA" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_RECO" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_REDO1" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_REDO2" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+The command completed successfully
+[grid@dclapsdbprd1 ~]$
+[grid@dclapsdbprd1 ~]$ cd $ORACLE_HOME/
+[grid@dclapsdbprd1 19.0.0]$ cd network/admin/
+[grid@dclapsdbprd1 admin]$ ls -lrth
+total 16K
+-rw-r--r-- 1 grid oinstall 1.5K Feb 14  2018 shrept.lst
+drwxr-xr-x 2 grid oinstall 4.0K Apr 17  2019 samples
+-rw-r----- 1 grid oinstall  171 Jul 15 18:04 sqlnet.ora
+-rw-r----- 1 grid oinstall  564 Jul 15 18:04 listener.ora
+[grid@dclapsdbprd1 admin]$ cp listener.ora listener.ora_org_bkp_21072026
+[grid@dclapsdbprd1 admin]$ cp sqlnet.ora sqlnet.ora_org_bkp_21072026
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ cat listener.ora
+#Backup file is  /u01/app/grid/crsdata/dclapsdbprd1/output/listener.ora.bak.dclapsdbprd1.grid line added by Agent
+# listener.ora Network Configuration File: /u01/app/19.0.0/network/admin/listener.ora
+# Generated by Oracle configuration tools.
+
+LISTENER =
+  (DESCRIPTION_LIST =
+    (DESCRIPTION =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dclapsdbprd1)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = IPC)(KEY = EXTPROC1521))
+    )
+  )
+
+ENABLE_GLOBAL_DYNAMIC_ENDPOINT_LISTENER=ON              # line added by Agent
+VALID_NODE_CHECKING_REGISTRATION_LISTENER=ON            # line added by Agent
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ srvctl add listener -help
+
+Adds a listener configuration to be managed by Oracle Restart.
+
+Usage: srvctl add listener [-listener <lsnr_name>] [-oraclehome <path>] [-skip] [-endpoints "[TCP:]<port>[, ...][/IPC:<key>][/NMP:<pipe_name>][/TCPS:<s_port>][/SDP:<port>][/EXADIRECT:<port>]"] [-group <group>]
+    -listener <lsnr_name>          Listener name (default name is LISTENER)
+    -oraclehome <path>             Oracle home path (default value is CRS_HOME)
+    -skip                          Skip the checking of ports
+    -endpoints                     "[TCP:]<port>[, ...][/IPC:<key>][/NMP:<pipe_name>][/TCPS:<s_port>][/SDP:<port>][/EXADIRECT:<port>]"       Comma separated TCP ports or listener endpoints
+    -group     <group>             Group for the secure endpoint
+    -help                          Print usage
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ srvctl modify listener -listener LISTENER -endpoints "TCP:1721"
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ lsnrctl status LISTENER
+
+LSNRCTL for Linux: Version 19.0.0.0.0 - Production on 21-JUL-2026 12:41:16
+
+Copyright (c) 1991, 2025, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=dclapsdbprd1)(PORT=1521)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 19.0.0.0.0 - Production
+Start Date                15-JUL-2026 20:01:33
+Uptime                    5 days 16 hr. 39 min. 43 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /u01/app/19.0.0/network/admin/listener.ora
+Listener Log File         /u01/app/grid/diag/tnslsnr/dclapsdbprd1/listener/alert/log.xml
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=dclapsdbprd1)(PORT=1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.16.209.216)(PORT=1721)))
+Services Summary...
+Service "+ASM" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_DATA" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_RECO" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_REDO1" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+Service "+ASM_REDO2" has 1 instance(s).
+  Instance "+ASM", status READY, has 1 handler(s) for this service...
+The command completed successfully
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ vi listener.ora
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ cat listener.ora
+#Backup file is  /u01/app/grid/crsdata/dclapsdbprd1/output/listener.ora.bak.dclapsdbprd1.grid line added by Agent
+# listener.ora Network Configuration File: /u01/app/19.0.0/network/admin/listener.ora
+# Generated by Oracle configuration tools.
+
+LISTENER =
+  (DESCRIPTION_LIST =
+    (DESCRIPTION =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dclapsdbprd1)(PORT = 1721))
+      (ADDRESS = (PROTOCOL = IPC)(KEY = EXTPROC1721))
+    )
+  )
+
+ENABLE_GLOBAL_DYNAMIC_ENDPOINT_LISTENER=ON              # line added by Agent
+VALID_NODE_CHECKING_REGISTRATION_LISTENER=ON            # line added by Agent
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ cat sqlnet.ora
+# sqlnet.ora Network Configuration File: /u01/app/19.0.0/network/admin/sqlnet.ora
+# Generated by Oracle configuration tools.
+
+NAMES.DIRECTORY_PATH= (TNSNAMES, EZCONNECT)
+
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ ls -lrth
+total 24K
+-rw-r--r-- 1 grid oinstall 1.5K Feb 14  2018 shrept.lst
+drwxr-xr-x 2 grid oinstall 4.0K Apr 17  2019 samples
+-rw-r----- 1 grid oinstall  171 Jul 15 18:04 sqlnet.ora
+-rw-r----- 1 grid oinstall  564 Jul 21 12:37 listener.ora_org_bkp_21072026
+-rw-r----- 1 grid oinstall  171 Jul 21 12:37 sqlnet.ora_org_bkp_21072026
+-rw-r----- 1 grid oinstall  564 Jul 21 12:42 listener.ora
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ vi sqlnet.ora
+[grid@dclapsdbprd1 admin]$
+[grid@dclapsdbprd1 admin]$ cat sqlnet.ora
+# sqlnet.ora Network Configuration File: /u01/app/19.0.0/network/admin/sqlnet.ora
+# Generated by Oracle configuration tools.
+
+SQLNET.ALLOWED_LOGON_VERSION_CLIENT=12
+SQLNET.ALLOWED_LOGON_VERSION_SERVER=12
+NAMES.DIRECTORY_PATH= (TNSNAMES, EZCONNECT)
+##SQLNET.EXPIRE_TIME=10
+AUTOMATIC_IPC=OFF
+SQLNET.EXPIRE_TIME=2
+TRACE_LEVEL_CLIENT=OFF
+TRACE_LEVEL_SERVER=OFF
+TNSPING.TRACE_LEVEL=OFF
+SQLNET.INBOUND_CONNECT_TIMEOUT=0
+DIAG_SIGHANDLER_ENABLED=FALSE
+DIAG_ADR_ENABLED=OFF
+DIAG_DDE_ENABLED=FALSE
+DISABLE_INTERRUPT=TRUE
+##-Added as per Infy recommendation - 27.02.2025--##
+LOG_FILE_CLIENT=/dev/null
+BREAK_POLL_SKIP=10000
+DISABLE_OOB=on
+
+
+[grid@dclapsdbprd1 admin]$
+

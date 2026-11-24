@@ -1,0 +1,225 @@
+BACKUP
+=========
+
+SESSION_KEY INPUT_TYPE    STATUS    START_TIME           END_TIME                  HRS
+----------- ------------- --------- -------------------- --------------------- -------
+      12027 DB INCR       COMPLETED 10/22/23 22:29       10/22/23 23:14            .75
+      13278 DB INCR       COMPLETED 10/29/23 03:01       10/29/23 20:33          17.53
+      14336 DB FULL       FAILED    10/31/23 18:52       10/31/23 19:51            .99
+      14341 DB FULL       COMPLETED 10/31/23 19:57       11/01/23 07:54          11.94
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 KBHRPAY                        READ WRITE NO
+         4 KBELUAT                        READ WRITE NO
+         5 KBHRUAT1                       READ WRITE NO
+SQL>
+SQL>
+SQL>
+SQL>
+SQL>
+SQL> !df -h
+Filesystem                                                                    Size  Used Avail Use% Mounted on
+devtmpfs                                                                       16G     0   16G   0% /dev
+tmpfs                                                                          16G     0   16G   0% /dev/shm
+tmpfs                                                                          16G  764K   16G   1% /run
+tmpfs                                                                          16G     0   16G   0% /sys/fs/cgroup
+/dev/xvda3                                                                     66G   13G   53G  20% /
+tmpfs                                                                          15G  324K   15G   1% /tmp
+/dev/xvda1                                                                    495M  479M   17M  97% /boot
+/dev/mapper/LOG2_VG-LOG2_LV                                                    20G  627M   18G   4% /log2
+/dev/mapper/LOG1_VG-LOG1_LV                                                    20G  627M   18G   4% /log1
+/dev/mapper/ORACLE_VG-ORACLE_LV                                                98G   24K   93G   1% /oracle
+/dev/mapper/Archlogs_VG-Archlogs_LV                                            98G  8.8G   85G  10% /archlogs
+/dev/mapper/u01_new_VG-u01_new_LV                                             196G   52G  134G  28% /u01
+/dev/mapper/BACKUP_VG-BACKUP_LV                                               1.5T  356G  1.1T  25% /backup
+/dev/mapper/DATA3_VG-DATA3_LV                                                 1.5T  1.4T   30G  98% /data3
+/dev/mapper/DATA1_VG-DATA1_LV                                                 1.1T  1.1T  1.9G 100% /data1
+/dev/mapper/HOME_VAR_EXTEND_VG-HOME_EXTEND_LV                                  49G   72M   47G   1% /home
+/dev/mapper/DATA2_VG-DATA2_LV                                                1007G  931G   25G  98% /data2
+/dev/mapper/HOME_VAR_EXTEND_VG-VAR_EXTEND_LV                                   49G  7.2G   40G  16% /var
+tmpfs                                                                         3.2G     0  3.2G   0% /run/user/54321
+172.20.102.13:/DefaultStorageDomain/_cohesity_5362163525046635_381_249917/fs  249T   56T  194T  23% /opt/cohesity/mount_paths/nfs_oracle_mounts/oracle_249917_3324454664_path0
+tmpfs                                                                         3.2G     0  3.2G   0% /run/user/54322
+
+[oracle@DRORCLHRMSDBUAT ~]$ export ORACLE_SID=KBHRCDB
+[oracle@DRORCLHRMSDBUAT ~]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 1 09:42:56 2023
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Standard Edition 2 Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+
+SQL>
+SQL>
+SQL>
+SQL>
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 KBHRPAY                        READ WRITE NO
+         4 KBELUAT                        READ WRITE NO
+         5 KBHRUAT1                       READ WRITE NO
+SQL>
+SQL>
+SQL>
+SQL> alter pluggable database KBHRPAY close;
+
+Pluggable database altered.
+
+SQL>
+SQL> DROP PLUGGABLE DATABASE KBHRPAY INCLUDING DATAFILES;
+
+Pluggable database dropped.
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 KBELUAT                        READ WRITE NO
+         5 KBHRUAT1                       READ WRITE NO
+SQL>
+SQL> set time on
+09:48:49 SQL>
+09:48:50 SQL> alter pluggable database KBELUAT close;
+
+Pluggable database altered.
+
+09:49:02 SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         4 KBELUAT                        MOUNTED
+         5 KBHRUAT1                       READ WRITE NO
+09:49:06 SQL>
+09:49:08 SQL> DROP PLUGGABLE DATABASE KBELUAT INCLUDING DATAFILES;
+
+Pluggable database dropped.
+
+09:49:19 SQL>
+09:49:21 SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         5 KBHRUAT1                       READ WRITE NO
+09:49:24 SQL>
+09:49:24 SQL>
+09:49:25 SQL>  alter pluggable database KBHRUAT1 close;
+ alter pluggable database KBHRUAT1 close
+*
+ERROR at line 1:
+ORA-01013: user requested cancel of current operation
+
+
+10:49:40 SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         5 KBHRUAT1                       READ WRITE NO
+11:57:18 SQL>
+11:58:03 SQL>
+11:58:03 SQL>
+11:58:03 SQL> shut immediate;
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+11:58:52 SQL>
+11:59:11 SQL>
+11:59:11 SQL> show pdbs
+ERROR:
+ORA-01034: ORACLE not available
+Process ID: 0
+Session ID: 0 Serial number: 0
+
+
+SP2-1545: This feature requires Database availability.
+11:59:13 SQL>
+11:59:17 SQL> exit
+Disconnected from Oracle Database 19c Standard Edition 2 Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+[oracle@DRORCLHRMSDBUAT ~]$ export ORACLE_SID=KBHRCDB
+[oracle@DRORCLHRMSDBUAT ~]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 1 11:59:26 2023
+Version 19.21.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL> startup
+ORACLE instance started.
+
+Total System Global Area 1.6106E+10 bytes
+Fixed Size                 13901728 bytes
+Variable Size            1409286144 bytes
+Database Buffers         1.4663E+10 bytes
+Redo Buffers               19652608 bytes
+Database mounted.
+Database opened.
+SQL>
+SQL>
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         5 KBHRUAT1                       MOUNTED
+SQL>
+SQL>
+SQL>
+SQL>
+SQL> DROP PLUGGABLE DATABASE KBHRUAT1 INCLUDING DATAFILES;
+
+Pluggable database dropped.
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+SQL>
+SQL>
+SQL> exit
+Disconnected from Oracle Database 19c Standard Edition 2 Release 19.0.0.0.0 - Production
+Version 19.21.0.0.0
+[oracle@DRORCLHRMSDBUAT ~]$
+[oracle@DRORCLHRMSDBUAT ~]$
+[oracle@DRORCLHRMSDBUAT ~]$ df -h
+Filesystem                                                                    Size  Used Avail Use% Mounted on
+devtmpfs                                                                       16G     0   16G   0% /dev
+tmpfs                                                                          16G     0   16G   0% /dev/shm
+tmpfs                                                                          16G  764K   16G   1% /run
+tmpfs                                                                          16G     0   16G   0% /sys/fs/cgroup
+/dev/xvda3                                                                     66G   13G   53G  20% /
+tmpfs                                                                          15G  324K   15G   1% /tmp
+/dev/xvda1                                                                    495M  479M   17M  97% /boot
+/dev/mapper/LOG2_VG-LOG2_LV                                                    20G  627M   18G   4% /log2
+/dev/mapper/LOG1_VG-LOG1_LV                                                    20G  627M   18G   4% /log1
+/dev/mapper/ORACLE_VG-ORACLE_LV                                                98G   24K   93G   1% /oracle
+/dev/mapper/Archlogs_VG-Archlogs_LV                                            98G  8.8G   85G  10% /archlogs
+/dev/mapper/u01_new_VG-u01_new_LV                                             196G   52G  134G  28% /u01
+/dev/mapper/BACKUP_VG-BACKUP_LV                                               1.5T  356G  1.1T  25% /backup
+/dev/mapper/DATA3_VG-DATA3_LV                                                 1.5T   72K  1.5T   1% /data3
+/dev/mapper/DATA1_VG-DATA1_LV                                                 1.1T   17G  1.1T   2% /data1
+/dev/mapper/HOME_VAR_EXTEND_VG-HOME_EXTEND_LV                                  49G   72M   47G   1% /home
+/dev/mapper/DATA2_VG-DATA2_LV                                                1007G  314G  642G  33% /data2
+/dev/mapper/HOME_VAR_EXTEND_VG-VAR_EXTEND_LV                                   49G  7.2G   40G  16% /var
+tmpfs                                                                         3.2G     0  3.2G   0% /run/user/54321
+172.20.102.13:/DefaultStorageDomain/_cohesity_5362163525046635_381_249917/fs  249T   56T  193T  23% /opt/cohesity/mount_paths/nfs_oracle_mounts/oracle_249917_3324454664_path0
+tmpfs                                                                         3.2G     0  3.2G   0% /run/user/54322
+[oracle@DRORCLHRMSDBUAT ~]$

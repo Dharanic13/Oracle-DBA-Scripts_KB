@@ -1,0 +1,9 @@
+ run {
+    allocate auxiliary channel aux1 device type disk;
+    allocate auxiliary channel aux2 device type disk;
+    allocate auxiliary channel aux3 device type disk;
+    DUPLICATE DATABASE TO NEFTQE BACKUP LOCATION 'F:\NEFT_OCT2024\NEFTDB\K\RMAN\DATAFILES';
+    release channel aux1;
+    release channel aux2;
+    release channel aux3;
+  }

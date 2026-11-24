@@ -1,0 +1,122 @@
+[oracle@dcasbadbuat dbs]$ cat initKBHRUAT1.ora
+*.audit_file_dest='/hrms/oradata'
+*.audit_trail='db'
+*.compatible='19.0.0'
+*.control_files='/hrms/oradata/controlfiles/control01.ctl','/hrms/oradata/controlfiles/control02.ctl'
+*.db_block_size=8192
+#*.db_create_file_dest='/data2/KBHRCDB/datafiles/KBELUAT_FILES'
+#*.db_create_online_log_dest_1='/log1'
+#*.db_create_online_log_dest_2='/log2'
+*.db_name='KBHRUAT1'
+#*.db_recovery_file_dest='/data1/KBHRCDB/fast_recovery_area'
+#*.db_recovery_file_dest_size=12732m
+*.diagnostic_dest='/hrms/oradata'
+#*.dispatchers='(PROTOCOL=TCP) (SERVICE=KBHRCDBXDB)'
+#*.enable_pluggable_database=true
+#*.local_listener='(ADDRESS = (PROTOCOL=TCP)(HOST=DRORCLHRMSDBUAT.ktkbankltd.com)(PORT=1521))'
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=300
+*.pga_aggregate_target=5117m
+*.processes=640
+*.remote_login_passwordfile='EXCLUSIVE'
+*.sga_target=15348m
+*.undo_tablespace='UNDOTBS1'
+*.log_archive_dest_1='location=/hrms/oradata/archivelogs'
+*.log_archive_format='KBHRUAT1_%t_%s_%r.arc'
+[oracle@dcasbadbuat dbs]$
+
+======================
+
+[oracle@dcasbadbuat dbs]$ export ORACLE_SID=KBHRUAT1
+[oracle@dcasbadbuat dbs]$
+[oracle@dcasbadbuat dbs]$ sqlplus /nolog
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Fri May 26 16:33:51 2023
+Version 19.19.0.0.0
+
+Copyright (c) 1982, 2022, Oracle.  All rights reserved.
+
+
+SQL>
+SQL> conn /as sysdba
+Connected to an idle instance.
+SQL>
+SQL> startup nomount;
+ORACLE instance started.
+
+Total System Global Area 1.6106E+10 bytes
+Fixed Size                 13662792 bytes
+Variable Size            2080374784 bytes
+Database Buffers         1.3992E+10 bytes
+Redo Buffers               19890176 bytes
+SQL>
+SQL>
+
+
+select * from v$nls_parameters;   ==> (if u r creating same like another database check parameters from this query , if you are creating new database no need to check)
+
+
+PARAMETER                            VALUE                                    CON_ID
+------------------------------------ ------------------------------------ ----------
+NLS_LANGUAGE                         AMERICAN                                      0
+NLS_TERRITORY                        AMERICA                                       0
+NLS_CURRENCY                         $                                             0
+NLS_ISO_CURRENCY                     AMERICA                                       0
+NLS_NUMERIC_CHARACTERS               .,                                            0
+NLS_CALENDAR                         GREGORIAN                                     0
+NLS_DATE_FORMAT                      DD-MON-RR                                     0
+NLS_DATE_LANGUAGE                    AMERICAN                                      0
+NLS_CHARACTERSET                     WE8ISO8859P15                                 0   ->Main
+NLS_SORT                             BINARY                                        0
+NLS_TIME_FORMAT                      HH.MI.SSXFF AM                                0
+NLS_TIMESTAMP_FORMAT                 DD-MON-RR HH.MI.SSXFF AM                      0
+NLS_TIME_TZ_FORMAT                   HH.MI.SSXFF AM TZR                            0
+NLS_TIMESTAMP_TZ_FORMAT              DD-MON-RR HH.MI.SSXFF AM TZR                  0
+NLS_DUAL_CURRENCY                    $                                             0
+NLS_NCHAR_CHARACTERSET               UTF8                                          0   -> Main
+NLS_COMP                             BINARY                                        0
+NLS_LENGTH_SEMANTICS                 BYTE                                          0
+NLS_NCHAR_CONV_EXCP                  FALSE                                         0
+
+19 rows selected.
+
+SQL> CREATE DATABASE UPIARCHIVE
+    MAXLOGFILES 16
+    MAXLOGMEMBERS 3
+    MAXDATAFILES 1024
+    MAXINSTANCES 8
+    MAXLOGHISTORY 9344
+        CHARACTER SET "AL32UTF8" national character set "UTF8"
+        logfile   group 1 ('/hrms/oradata/redologs/redo1a.log','/hrms/oradata/redologs/redo1b.log') size 100M,
+            group 2 ('/hrms/oradata/redologs/redo2a.log','/hrms/oradata/redologs/redo2b.log') size 100M,
+            group 3 ('/hrms/oradata/redologs/redo3a.log','/hrms/oradata/redologs/redo3b.log') size 100M
+                        DATAFILE '/hrms/oradata/datafiles/system01.dbf' size 1024M
+                        extent management local
+sysaux datafile '/hrms/oradata/datafiles/sysaux.dbf' size 1024M
+undo tablespace UNDOTBS1 datafile '/hrms/oradata/datafiles/undo01.dbf' size 1024M
+default temporary tablespace TEMP tempfile '/hrms/oradata/datafiles/temp01.dbf' size 1024M;  2    3    4    5    6    7    8    9   10   11   12   13   14   15
+
+Database created.
+
+SQL>
+
+=============================================
+
+@?/rdbms/admin/catalog.sql
+
+@?/rdbms/admin/catproc.sql
+
+Run from system user
+
+alter user system identified by manager;
+
+@?/sqlplus/admin/pupbld.sql   
+
+conn /as sysdba
+
+@?/rdbms/admin/catexp.sql
+
+
+
+create tablespace TRANS_HIS datafile ''/CSISNEW/KBCSIS/DATAFILES/TRANS_HIS_01.dbf' size 6500m;

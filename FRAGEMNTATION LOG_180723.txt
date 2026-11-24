@@ -1,0 +1,776 @@
+OWNER                SEGMENT_NAME                            SEGMENT_TYPE       TABLESPACE_NAME                BYTES/1024/1024/1024
+-------------------- --------------------------------------- ------------------ ------------------------------ --------------------
+SYSADM               PS_MESSAGE_LOG                          TABLE              PTRPTS                                      .015625
+SYSADM               PS_GP_PYE_ITER_WRK                      TABLE              GPAPP                                    .000305176
+SYSADM               PS_GP_EXCL_WRK                          TABLE              GPAPP                                    .001953125
+SYSADM               PS_MESSAGE_LOGPARM                      TABLE              PTTBL                                    .021484375
+SYSADM               PS_GP_MESSAGES                          TABLE              GPAPP                                      .2109375
+SYSADM               PS_CDM_FILE_LIST                        TABLE              PTRPTS                                   .000244141
+SYSADM               PS_GP_NEW_RTO_WRK                       TABLE              GPAPP                                    .002929688
+SYSADM               PS_CDM_LIST                             TABLE              PTRPTS                                   .001953125
+SYSADM               PS_CDM_AUTH                             TABLE              PTRPTS                                   .000183105
+SYSADM               PS_GP_OLD_RTO_WRK                       TABLE              GPAPP                                    .002929688
+SYSADM               PS_GP_PYE_ITER_LST                      TABLE              GPAPP                                    .001953125
+SYSADM               PS_GP_RTO_PRC_WRK                       TABLE              GPAPP                                     .00012207
+
+12 rows selected.
+
+OWNER           INDEX_NAME                          COLUMN_NAME               TABLESPACE_NAME                INDEX_TYPE   TABLE_NAME
+--------------- ----------------------------------- ------------------------- ------------------------------ ------------ ------------------------------
+SYSADM          PS_GP_MESSAGES                      GP_PAYGROUP               PSINDEX                        NORMAL       PS_GP_MESSAGES
+SYSADM          PS_GP_MESSAGES                      MESSAGE_SEQ               PSINDEX                        NORMAL       PS_GP_MESSAGES
+SYSADM          PS_GP_MESSAGES                      EMPLID                    PSINDEX                        NORMAL       PS_GP_MESSAGES
+SYSADM          PS_GP_MESSAGES                      CAL_ID                    PSINDEX                        NORMAL       PS_GP_MESSAGES
+SYSADM          PS_GP_MESSAGES                      EMPL_RCD                  PSINDEX                        NORMAL       PS_GP_MESSAGES
+SYSADM          PS_GP_MESSAGES                      CAL_RUN_ID                PSINDEX                        NORMAL       PS_GP_MESSAGES
+SYSADM          PS_GP_MESSAGES                      RSLT_SEG_NUM              PSINDEX                        NORMAL       PS_GP_MESSAGES
+SYSADM          PS_GP_MESSAGES                      STRM_NUM                  PSINDEX                        NORMAL       PS_GP_MESSAGES
+
+8 rows selected.
+
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_MESSAGE_LOG';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_MESSAGES                      0 428.7MB                             0Mb                       428.7MB                          100
+
+alter table SYSADM.PS_GP_MESSAGES move;
+
+alter index SYSADM.PS_GP_MESSAGES rebuild online;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_MESSAGES', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:11:05 SQL> SET TIMING ON
+08:11:09 SQL>
+08:11:10 SQL> alter table SYSADM.PS_GP_MESSAGES move;
+
+Table altered.
+
+Elapsed: 00:00:13.48
+08:11:29 SQL>
+08:11:57 SQL> alter index SYSADM.PS_GP_MESSAGES rebuild online;
+alter index SYSADM.PS_GP_MESSAGES rebuild online
+*
+ERROR at line 1:
+ORA-00439: feature not enabled: Online Index Build
+
+
+Elapsed: 00:00:00.01
+08:12:04 SQL> alter index SYSADM.PS_GP_MESSAGES rebuild;
+
+Index altered.
+
+Elapsed: 00:00:04.63
+08:12:17 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_MESSAGES', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:01.17
+08:13:14 SQL>
+08:13:15 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_MESSAGES';08:13:48 SQL> 08:13:48 SQL> 08:13:48 SQL> 08:13:48 SQL> 08:13:48 SQL> 08:13:48 SQL> 08:13:48   2  08:13:48   3  08:13:48   4  08:13:48   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_MESSAGES                    128 424.89MB                            176.1Mb                   248.79MB                  58.5539787
+
+Elapsed: 00:00:00.00
+
+========================================================================================================
+08:15:29 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_MESSAGE_LOG';08:15:30 SQL> 08:15:30 SQL> 08:15:30 SQL> 08:15:30 SQL> 08:15:30 SQL> 08:15:30 SQL> 08:15:30   2  08:15:30   3  08:15:30   4  08:15:30   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_MESSAGE_LOG                     48 32MB                                7.73Mb                    24.27MB                     75.84375
+
+alter table SYSADM.PS_MESSAGE_LOG move;
+
+alter index SYSADM.PS_MESSAGE_LOG rebuild online;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_MESSAGE_LOG', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:15:32 SQL> alter table SYSADM.PS_MESSAGE_LOG move;
+
+Table altered.
+
+Elapsed: 00:00:01.01
+08:17:57 SQL> alter index SYSADM.PS_MESSAGE_LOG rebuild online;
+alter index SYSADM.PS_MESSAGE_LOG rebuild online
+*
+ERROR at line 1:
+ORA-00439: feature not enabled: Online Index Build
+
+
+Elapsed: 00:00:00.00
+08:18:05 SQL> alter index SYSADM.PS_MESSAGE_LOG rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.28
+08:18:14 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_MESSAGE_LOG', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.13
+08:18:35 SQL>
+08:18:38 SQL> col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_MESSAGE_LOG';08:18:48 SQL> 08:18:48 SQL> 08:18:48 SQL> 08:18:48 SQL> 08:18:48 SQL> 08:18:48   2  08:18:48   3  08:18:48   4  08:18:48   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_MESSAGE_LOG                     48 20.58MB                             7.9Mb                     12.67MB                   61.5646259
+
+Elapsed: 00:00:00.00
+============================================================================================================
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_PYE_ITER_WRK' and owner='SYSADM';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_PYE_ITER_WRK                  0 .55MB                               0Mb                       .55MB                            100
+
+alter table SYSADM.PS_GP_PYE_ITER_WRK move;
+
+alter index SYSADM.PS_GP_PYE_ITER_WRK rebuild online;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_PYE_ITER_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:24:28 SQL>
+08:24:28 SQL> alter table SYSADM.PS_GP_PYE_ITER_WRK move;
+
+Table altered.
+
+Elapsed: 00:00:00.10
+08:25:04 SQL> alter index SYSADM.PS_GP_PYE_ITER_WRK rebuild
+08:25:14   2  ;
+
+Index altered.
+
+Elapsed: 00:00:00.03
+08:25:16 SQL>
+08:25:17 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_PYE_ITER_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.03
+08:25:24 SQL>
+08:25:25 SQL> col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_PYE_ITER_WRK';08:25:35 SQL> 08:25:35 SQL> 08:25:35 SQL> 08:25:35 SQL> 08:25:35 SQL> 08:25:35   2  08:25:35   3  08:25:35   4  08:25:35   5
+from all_tables WHERE table_name='PS_GP_PYE_ITER_WRK'
+                                                    *
+ERROR at line 5:
+ORA-01476: divisor is equal to zero
+
+
+Elapsed: 00:00:00.00
+08:25:37 SQL> col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_PYE_ITER_WRK' and owner='SYSADM';08:26:40 SQL> 08:26:40 SQL> 08:26:40 SQL> 08:26:40 SQL> 08:26:40 SQL> 08:26:40   2  08:26:40   3  08:26:40   4  08:26:40   5
+from all_tables WHERE table_name='PS_GP_PYE_ITER_WRK' and owner='SYSADM'
+                                                                       *
+ERROR at line 5:
+ORA-01476: divisor is equal to zero
+
+
+Elapsed: 00:00:00.08
+08:26:40 SQL> select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/
+round(((decode(blocks,0,1,blocks)*16/1024)),2))*100 "percentage"
+from dba_tables where table_name='PS_GP_PYE_ITER_WRK';08:29:46   2  08:29:46   3  08:29:46   4  08:29:46   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_PYE_ITER_WRK                  0 0MB                                 0Mb                       0MB                                0
+
+Elapsed: 00:00:00.00
+
+===========================================================================================
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_EXCL_WRK';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_EXCL_WRK                     43 3.81MB                              .48Mb                     3.33MB                    87.4015748
+
+
+alter table SYSADM.PS_GP_EXCL_WRK move;
+
+alter index SYSADM.PS_GP_EXCL_WRK rebuild; online;
+
+alter index SYSADM.PSAGP_EXCL_WRK rebuild; online;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_EXCL_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:32:02 SQL> alter table SYSADM.PS_GP_EXCL_WRK move;
+
+Table altered.
+
+Elapsed: 00:00:00.50
+08:33:06 SQL> alter index SYSADM.PS_GP_EXCL_WRK rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.17
+08:33:16 SQL> alter index SYSADM.PSAGP_EXCL_WRK rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.09
+08:33:22 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_EXCL_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.10
+08:33:47 SQL>
+08:33:48 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_EXCL_WRK';08:34:12 SQL> 08:34:12 SQL> 08:34:12 SQL> 08:34:12 SQL> 08:34:12 SQL> 08:34:12 SQL> 08:34:12   2  08:34:12   3  08:34:12   4  08:34:12   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_EXCL_WRK                     44 1.38MB                              .5Mb                      .88MB                     63.7681159
+===========================================================================================================================
+
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_MESSAGE_LOGPARM';
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_MESSAGE_LOGPARM                 62 44MB                                10.88Mb                   33.12MB                   75.2727273
+
+
+alter table SYSADM.PS_MESSAGE_LOGPARM move;
+
+alter index SYSADM.PS_MESSAGE_LOGPARM rebuild; online;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_MESSAGE_LOGPARM', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:37:26 SQL>
+08:37:26 SQL> alter table SYSADM.PS_MESSAGE_LOGPARM move;
+
+Table altered.
+
+Elapsed: 00:00:01.63
+08:38:03 SQL> alter index SYSADM.PS_MESSAGE_LOGPARM rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.34
+08:38:11 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_MESSAGE_LOGPARM', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.13
+08:38:23 SQL>
+08:38:24 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_MESSAGE_LOGPARM';08:38:32 SQL> 08:38:32 SQL> 08:38:32 SQL> 08:38:32 SQL> 08:38:32 SQL> 08:38:32 SQL> 08:38:32   2  08:38:32   3  08:38:32   4  08:38:32   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_MESSAGE_LOGPARM                 61 26.75MB                             10.52Mb                   16.23MB                   60.6728972
+
+Elapsed: 00:00:00.00
+======================================================================================================
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_CDM_FILE_LIST';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_CDM_FILE_LIST                   61 .5MB                                .04Mb                     .46MB                             92
+
+
+alter table SYSADM.PS_CDM_FILE_LIST move;
+
+alter index SYSADM.PS_CDM_FILE_LIST rebuild; online;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_CDM_FILE_LIST', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:40:55 SQL> alter table SYSADM.PS_CDM_FILE_LIST move;
+
+Table altered.
+
+Elapsed: 00:00:00.11
+08:41:23 SQL> alter index SYSADM.PS_CDM_FILE_LIST rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.02
+08:41:31 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_CDM_FILE_LIST', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.15
+08:41:47 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_CDM_FILE_LIST';08:42:11 SQL> 08:42:11 SQL> 08:42:11 SQL> 08:42:11 SQL> 08:42:11 SQL> 08:42:11 SQL> 08:42:11   2  08:42:11   3  08:42:11   4  08:42:11   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_CDM_FILE_LIST                   61 .14MB                               .03Mb                     .11MB                     78.5714286
+
+Elapsed: 00:00:00.00
+08:42:12 SQL>
+================================================================================================
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_NEW_RTO_WRK';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_NEW_RTO_WRK                  98 5.78MB                              1.11Mb                    4.68MB                    80.9688581
+
+alter table SYSADM.PS_GP_NEW_RTO_WRK move;
+
+alter index SYSADM.PS_GP_NEW_RTO_WRK rebuild; online;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_NEW_RTO_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:44:17 SQL> alter table SYSADM.PS_GP_NEW_RTO_WRK move;
+
+
+Table altered.
+
+Elapsed: 00:00:01.03
+08:44:38 SQL> 08:44:38 SQL> alter index SYSADM.PS_GP_NEW_RTO_WRK rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.09
+08:44:49 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_NEW_RTO_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.07
+08:45:02 SQL>
+08:45:03 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_NEW_RTO_WRK';08:45:18 SQL> 08:45:18 SQL> 08:45:18 SQL> 08:45:18 SQL> 08:45:18 SQL> 08:45:18 SQL> 08:45:18   2  08:45:18   3  08:45:18   4  08:45:18   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_NEW_RTO_WRK                  98 2.88MB                              1.11Mb                    1.77MB                    61.4583333
+
+=========================================================================================================
+
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_CDM_LIST';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_CDM_LIST                       220 4MB                                 .16Mb                     3.84MB                            96
+
+
+alter table SYSADM.PS_CDM_LIST move;
+
+alter index SYSADM.PSACDM_LIST rebuild; online;
+
+alter index SYSADM.PS_CDM_LIST rebuild;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_CDM_LIST', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:47:24 SQL> alter table SYSADM.PS_CDM_LIST move;
+
+Table altered.
+
+Elapsed: 00:00:00.18
+08:48:24 SQL> alter index SYSADM.PSACDM_LIST rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.17
+08:48:32 SQL> alter index SYSADM.PS_CDM_LIST rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.04
+08:48:37 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_CDM_LIST', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.12
+08:48:43 SQL>
+08:48:44 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_CDM_LIST';08:48:54 SQL> 08:48:54 SQL> 08:48:54 SQL> 08:48:54 SQL> 08:48:54 SQL> 08:48:54 SQL> 08:48:54   2  08:48:54   3  08:48:54   4  08:48:54   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_CDM_LIST                       218 .41MB                               .14Mb                     .26MB                     63.4146341
+
+Elapsed: 00:00:00.00
+
+=================================================================================================
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_CDM_AUTH';
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_CDM_AUTH                        20 .38MB                               .01Mb                     .36MB                     94.7368421
+
+alter table SYSADM.PS_CDM_AUTH move;
+
+alter index SYSADM.PS_CDM_AUTH rebuild; online;
+
+alter index SYSADM.PSACDM_AUTH rebuild;
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_CDM_AUTH', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:50:27 SQL> alter table SYSADM.PS_CDM_AUTH move;
+
+Table altered.
+
+Elapsed: 00:00:00.19
+08:51:18 SQL> alter index SYSADM.PS_CDM_AUTH rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.01
+08:51:27 SQL> alter index SYSADM.PSACDM_AUTH rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.00
+08:51:33 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_CDM_AUTH', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.10
+08:51:41 SQL>
+08:51:42 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_CDM_AUTH';08:51:50 SQL> 08:51:50 SQL> 08:51:50 SQL> 08:51:50 SQL> 08:51:50 SQL> 08:51:50 SQL> 08:51:50   2  08:51:50   3  08:51:50   4  08:51:50   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_CDM_AUTH                        20 .09MB                               .01Mb                     .08MB                     88.8888889
+
+Elapsed: 00:00:00.00
+=================================================================================================================
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_OLD_RTO_WRK';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_OLD_RTO_WRK                 105 5.78MB                              1.18Mb                    4.6MB                     79.5847751
+
+alter table SYSADM.PS_GP_OLD_RTO_WRK move;
+
+alter index SYSADM.PS_GP_OLD_RTO_WRK rebuild; online;
+
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_OLD_RTO_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:53:48 SQL> alter table SYSADM.PS_GP_OLD_RTO_WRK move;
+
+Table altered.
+
+Elapsed: 00:00:01.20
+08:55:38 SQL>
+08:55:41 SQL> alter index SYSADM.PS_GP_OLD_RTO_WRK rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.06
+08:55:55 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_OLD_RTO_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.13
+08:56:03 SQL>
+08:56:03 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_OLD_RTO_WRK';08:56:13 SQL> 08:56:13 SQL> 08:56:13 SQL> 08:56:13 SQL> 08:56:13 SQL> 08:56:13 SQL> 08:56:13   2  08:56:13   3  08:56:13   4  08:56:13   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_OLD_RTO_WRK                 105 3.03MB                              1.18Mb                    1.86MB                    61.3861386
+
+==============================================================================================================
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_PYE_ITER_LST';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_PYE_ITER_LST                  0 3.92MB                              0Mb                       3.92MB                           100
+
+alter table SYSADM.PS_GP_PYE_ITER_LST move;
+
+alter index SYSADM.PS_GP_PYE_ITER_LST rebuild; online;
+
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_PYE_ITER_LST', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+08:58:18 SQL> alter table SYSADM.PS_GP_PYE_ITER_LST move;
+
+Table altered.
+
+Elapsed: 00:00:01.06
+08:58:27 SQL> alter index SYSADM.PS_GP_PYE_ITER_LST rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.05
+08:58:36 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_PYE_ITER_LST', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.04
+08:58:43 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_PYE_ITER_LST';08:58:52 SQL> 08:58:52 SQL> 08:58:52 SQL> 08:58:52 SQL> 08:58:52 SQL> 08:58:52 SQL> 08:58:52   2  08:58:52   3  08:58:52   4  08:58:52   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_PYE_ITER_LST                 52 2.34MB                              .9Mb                      1.45MB                     61.965812
+
+===========================================================================================================================
+set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_RTO_PRC_WRK';
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_RTO_PRC_WRK                  37 .25MB                               .03Mb                     .22MB                             88
+
+alter table SYSADM.PS_GP_RTO_PRC_WRK move;
+
+alter index SYSADM.PS_GP_RTO_PRC_WRK rebuild; online;
+
+
+EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_RTO_PRC_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+09:01:52 SQL> alter table SYSADM.PS_GP_RTO_PRC_WRK move;
+
+Table altered.
+
+Elapsed: 00:00:00.88
+09:02:15 SQL> alter index SYSADM.PS_GP_RTO_PRC_WRK rebuild;
+
+Index altered.
+
+Elapsed: 00:00:00.02
+09:02:22 SQL> EXEC dbms_stats.gather_table_stats(ownname => 'SYSADM', tabname => 'PS_GP_RTO_PRC_WRK', cascade => true, estimate_percent => 10,method_opt=>'for all indexed columns size 1', granularity => 'ALL', degree => 1);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.04
+09:02:30 SQL> set lines 165 pages 999
+col table_name for a25
+col total_size for a35
+col actual_size for a25
+col FRAGMENTED_SPACE for a25
+
+select table_name,avg_row_len,round(((blocks*16/1024)),2)||'MB' "TOTAL_SIZE",
+round((num_rows*avg_row_len/1024/1024),2)||'Mb' "ACTUAL_SIZE",
+round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2) ||'MB' "FRAGMENTED_SPACE",
+(round(((blocks*16/1024)-(num_rows*avg_row_len/1024/1024)),2)/round(((blocks*16/1024)),2))*100 "percentage"
+from all_tables WHERE table_name='PS_GP_RTO_PRC_WRK';09:02:38 SQL> 09:02:38 SQL> 09:02:38 SQL> 09:02:38 SQL> 09:02:38 SQL> 09:02:38 SQL> 09:02:38   2  09:02:38   3  09:02:38   4  09:02:38   5
+
+TABLE_NAME                AVG_ROW_LEN TOTAL_SIZE                          ACTUAL_SIZE               FRAGMENTED_SPACE          percentage
+------------------------- ----------- ----------------------------------- ------------------------- ------------------------- ----------
+PS_GP_RTO_PRC_WRK                  37 .14MB                               .03Mb                     .11MB                     78.5714286
+
+===============================================================================================================================

@@ -1,0 +1,317 @@
+14:39:35 SQL>
+15:10:52 SQL>
+17:05:37 SQL> SELECT * FROM V$TIMEZONE_FILE;
+
+FILENAME                VERSION     CON_ID
+-------------------- ---------- ----------
+timezlrg_36.dat              36          0
+
+Elapsed: 00:00:00.13
+17:05:39 SQL> set pages 999 lines 199
+17:05:51 SQL> SELECT * FROM V$TIMEZONE_FILE;
+
+FILENAME                VERSION     CON_ID
+-------------------- ---------- ----------
+timezlrg_36.dat              36          0
+
+Elapsed: 00:00:00.00
+17:05:54 SQL>
+17:05:55 SQL> SELECT DBMS_DST.GET_LATEST_TIMEZONE_VERSION FROM dual;
+
+GET_LATEST_TIMEZONE_VERSION
+---------------------------
+                         45
+
+Elapsed: 00:00:01.13
+17:06:13 SQL> col property_name for a45
+SELECT PROPERTY_NAME,SUBSTR(PROPERTY_VALUE,1,30) VALUE FROM DATABASE_PROPERTIES WHERE PROPERTY_NAME LIKE 'DST_%' ORDER BY PROPERTY_NAME;17:12:12 SQL>
+
+PROPERTY_NAME                                 VALUE
+--------------------------------------------- ------------------------------
+DST_PRIMARY_TT_VERSION                        36
+DST_SECONDARY_TT_VERSION                      0
+DST_UPGRADE_STATE                             NONE
+
+Elapsed: 00:00:00.27
+17:12:14 SQL>
+17:12:15 SQL> EXEC DBMS_DST.BEGIN_PREPARE(44);
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.13
+17:12:35 SQL> EXEC DBMS_DST.FIND_AFFECTED_TABLES;
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:02:28.95
+17:15:12 SQL> SELECT * FROM SYS.DST$AFFECTED_TABLES;
+
+no rows selected
+
+Elapsed: 00:00:00.01
+17:15:53 SQL> EXEC DBMS_DST.END_PREPARE;
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.01
+17:16:00 SQL>
+17:16:01 SQL> def
+DEFINE _DATE           = "05-OCT-26" (CHAR)
+DEFINE _CONNECT_IDENTIFIER = "MPB" (CHAR)
+DEFINE _USER           = "SYS" (CHAR)
+DEFINE _PRIVILEGE      = "AS SYSDBA" (CHAR)
+DEFINE _SQLPLUS_RELEASE = "1932000000" (CHAR)
+DEFINE _EDITOR         = "vi" (CHAR)
+DEFINE _O_VERSION      = "Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.32.0.0.0" (CHAR)
+DEFINE _O_RELEASE      = "1932000000" (CHAR)
+DEFINE _RC             = "0" (CHAR)
+17:16:05 SQL>
+17:16:06 SQL>
+17:16:07 SQL> shut immediate;
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+17:16:41 SQL>
+17:17:06 SQL> STARTUP UPGRADE;
+ORACLE instance started.
+
+Total System Global Area 1.6106E+10 bytes
+Fixed Size                 18424640 bytes
+Variable Size            2113929216 bytes
+Database Buffers         1.3959E+10 bytes
+Redo Buffers               15126528 bytes
+Database mounted.
+Database opened.
+17:17:54 SQL>
+17:18:33 SQL>
+17:18:33 SQL>
+Elapsed: 00:00:00.29
+17:19:55 SQL> ALTER SYSTEM SET DB_RECOVERY_FILE_DEST_SIZE = 20G SCOPE=BOTH;
+
+System altered.
+
+Elapsed: 00:00:00.13
+17:20:48 SQL> show parameter recovery
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+db_recovery_file_dest                string
+db_recovery_file_dest_size           big integer 20G
+recovery_parallelism                 integer     0
+remote_recovery_file_dest            string
+17:20:57 SQL>
+17:20:58 SQL> alter system set db_recovery_file_dest='/DATA2/MPB_TEST/FRA' scope=both;
+
+System altered.
+
+Elapsed: 00:00:00.45
+17:21:33 SQL> show parameter recovery
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+db_recovery_file_dest                string      /DATA2/MPB_TEST/FRA
+db_recovery_file_dest_size           big integer 20G
+recovery_parallelism                 integer     0
+remote_recovery_file_dest            string
+17:21:36 SQL>
+17:21:37 SQL>
+17:21:38 SQL> create restore point TMZ_UPGRADE GUARANTEE FLASHBACK DATABASE;
+
+Restore point created.
+
+Elapsed: 00:00:19.19
+17:22:01 SQL>
+17:22:34 SQL> SET SERVEROUTPUT ON
+BEGIN
+   DBMS_DST.BEGIN_UPGRADE(44);
+END;
+/
+17:22:37 SQL> 17:22:37   2  17:22:37   3  17:22:37   4
+An upgrade window has been successfully started.
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:31.80
+17:23:09 SQL> 17:23:09 SQL>
+17:23:11 SQL>
+17:23:39 SQL>
+17:23:39 SQL> SELECT * FROM V$TIMEZONE_FILE;
+
+FILENAME                VERSION     CON_ID
+-------------------- ---------- ----------
+timezlrg_36.dat              36          0
+
+Elapsed: 00:00:00.01
+17:23:50 SQL>
+17:23:55 SQL> SHUTDOWN IMMEDIATE;
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+17:24:21 SQL>
+17:24:21 SQL>
+17:24:22 SQL> STARTUP
+ORACLE instance started.
+
+Total System Global Area 1.6106E+10 bytes
+Fixed Size                 18424640 bytes
+Variable Size            2113929216 bytes
+Database Buffers         1.3959E+10 bytes
+Redo Buffers               15126528 bytes
+Database mounted.
+Database opened.
+17:25:00 SQL>
+17:25:02 SQL>
+17:25:02 SQL> SET SERVEROUTPUT ON
+17:25:30 SQL> DECLARE
+   l_failures NUMBER;
+BEGIN
+   DBMS_DST.UPGRADE_DATABASE(l_failures);
+   DBMS_OUTPUT.PUT_LINE('Failures = '||l_failures);
+   DBMS_DST.END_UPGRADE(l_failures);
+END;
+/17:25:35   2  17:25:35   3  17:25:35   4  17:25:35   5  17:25:35   6  17:25:35   7  17:25:35   8
+Table list: "GSMADMIN_INTERNAL"."AQ$_CHANGE_LOG_QUEUE_TABLE_S"
+Number of failures: 0
+Table list: "GSMADMIN_INTERNAL"."AQ$_CHANGE_LOG_QUEUE_TABLE_L"
+Number of failures: 0
+Table list: "OGGUSER"."AQ$_OGG$Q_TAB_MBPTST_L"
+Number of failures: 0
+Table list: "OGGUSER"."AQ$_OGG$Q_TAB_MBPTST_S"
+Number of failures: 0
+Failures = 0
+An upgrade window has been successfully ended.
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:02.71
+17:25:39 SQL>
+17:26:45 SQL> SELECT * FROM V$TIMEZONE_FILE
+17:26:46   2  ;
+
+FILENAME                VERSION     CON_ID
+-------------------- ---------- ----------
+timezlrg_44.dat              44          0
+
+Elapsed: 00:00:00.01
+17:26:48 SQL> SELECT PROPERTY_NAME,PROPERTY_VALUE FROM DATABASE_PROPERTIES WHERE PROPERTY_NAME LIKE 'DST_%' ORDER BY PROPERTY_NAME;
+17:26:55 SQL> col property_value for a45
+17:27:06 SQL> /
+
+PROPERTY_NAME                                 PROPERTY_VALUE
+--------------------------------------------- ---------------------------------------------
+DST_PRIMARY_TT_VERSION                        44
+DST_SECONDARY_TT_VERSION                      0
+DST_UPGRADE_STATE                             NONE
+
+Elapsed: 00:00:00.00
+17:27:06 SQL> @?/rdbms/admin/utlrp.sql
+
+Session altered.
+
+Elapsed: 00:00:00.00
+
+TIMESTAMP
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+COMP_TIMESTAMP UTLRP_BGN              2026-10-05 17:27:18
+
+Elapsed: 00:00:00.94
+17:27:19 DOC>   The following PL/SQL block invokes UTL_RECOMP to recompile invalid
+17:27:19 DOC>   objects in the database. Recompilation time is proportional to the
+17:27:19 DOC>   number of invalid objects in the database, so this command may take
+17:27:19 DOC>   a long time to execute on a database with a large number of invalid
+17:27:19 DOC>   objects.
+17:27:19 DOC>
+17:27:19 DOC>   Use the following queries to track recompilation progress:
+17:27:19 DOC>
+17:27:19 DOC>   1. Query returning the number of invalid objects remaining. This
+17:27:19 DOC>      number should decrease with time.
+17:27:19 DOC>         SELECT COUNT(*) FROM obj$ WHERE status IN (4, 5, 6);
+17:27:19 DOC>
+17:27:19 DOC>   2. Query returning the number of objects compiled so far. This number
+17:27:19 DOC>      should increase with time.
+17:27:19 DOC>         SELECT COUNT(*) FROM UTL_RECOMP_COMPILED;
+17:27:19 DOC>
+17:27:19 DOC>   This script automatically chooses serial or parallel recompilation
+17:27:19 DOC>   based on the number of CPUs available (parameter cpu_count) multiplied
+17:27:19 DOC>   by the number of threads per CPU (parameter parallel_threads_per_cpu).
+17:27:19 DOC>   On RAC, this number is added across all RAC nodes.
+17:27:19 DOC>
+17:27:19 DOC>   UTL_RECOMP uses DBMS_SCHEDULER to create jobs for parallel
+17:27:19 DOC>   recompilation. Jobs are created without instance affinity so that they
+17:27:19 DOC>   can migrate across RAC nodes. Use the following queries to verify
+17:27:19 DOC>   whether UTL_RECOMP jobs are being created and run correctly:
+17:27:19 DOC>
+17:27:19 DOC>   1. Query showing jobs created by UTL_RECOMP
+17:27:19 DOC>         SELECT job_name FROM dba_scheduler_jobs
+17:27:19 DOC>            WHERE job_name like 'UTL_RECOMP_SLAVE_%';
+17:27:19 DOC>
+17:27:19 DOC>   2. Query showing UTL_RECOMP jobs that are running
+17:27:19 DOC>         SELECT job_name FROM dba_scheduler_running_jobs
+17:27:19 DOC>            WHERE job_name like 'UTL_RECOMP_SLAVE_%';
+17:27:19 DOC>#
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:26.20
+
+TIMESTAMP
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+COMP_TIMESTAMP UTLRP_END              2026-10-05 17:27:45
+
+Elapsed: 00:00:00.19
+17:27:45 DOC> The following query reports the number of invalid objects.
+17:27:45 DOC>
+17:27:45 DOC> If the number is higher than expected, please examine the error
+17:27:45 DOC> messages reported with each object (using SHOW ERRORS) to see if they
+17:27:45 DOC> point to system misconfiguration or resource constraints that must be
+17:27:45 DOC> fixed before attempting to recompile these objects.
+17:27:45 DOC>#
+
+OBJECTS WITH ERRORS
+-------------------
+                 12
+
+Elapsed: 00:00:00.01
+17:27:45 DOC> The following query reports the number of exceptions caught during
+17:27:45 DOC> recompilation. If this number is non-zero, please query the error
+17:27:45 DOC> messages in the table UTL_RECOMP_ERRORS to see if any of these errors
+17:27:45 DOC> are due to misconfiguration or resource constraints that must be
+17:27:45 DOC> fixed before objects can compile successfully.
+17:27:45 DOC> Note: Typical compilation errors (due to coding errors) are not
+17:27:45 DOC>       logged into this table: they go into DBA_ERRORS instead.
+17:27:45 DOC>#
+
+ERRORS DURING RECOMPILATION
+---------------------------
+                          0
+
+Elapsed: 00:00:00.00
+
+Function created.
+
+Elapsed: 00:00:00.39
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.03
+
+Function dropped.
+
+Elapsed: 00:00:00.33
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:09.11
+17:27:55 SQL> set lines 150 pages 999
+set time on timing on
+col HOST_NAME for a22
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIME from v$instance A, V$DATABASE B;17:28:12 SQL> 17:28:12 SQL> 17:28:12 SQL> 17:28:12 SQL>
+
+INSTANCE_NAME    DB_NAME   HOST_NAME              OPEN_MODE            LOG_MODE     DATABASE_ROLE    VERSION           STARTUP_TIME
+---------------- --------- ---------------------- -------------------- ------------ ---------------- ----------------- -------------------------
+MPB              MPB       dcorclnodetest1        READ WRITE           ARCHIVELOG   PRIMARY          19.0.0.0.0        05-oct-2026 17:24:42
+
+Elapsed: 00:00:00.01
+1

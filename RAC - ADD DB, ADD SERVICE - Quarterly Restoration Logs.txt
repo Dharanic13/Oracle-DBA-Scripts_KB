@@ -1,0 +1,1022 @@
+Last login: Wed Nov  6 15:15:11 IST 2024 from 172.20.113.5 on ssh
+Last login: Wed Nov  6 15:22:06 2024 from 172.16.223.45
+[oracle@drexasitcbs02 ~]$ df -h
+Filesystem                                                Size  Used Avail Use% Mounted on
+devtmpfs                                                   49G     0   49G   0% /dev
+tmpfs                                                      98G  721M   98G   1% /dev/shm
+tmpfs                                                      49G  8.5M   49G   1% /run
+tmpfs                                                      49G     0   49G   0% /sys/fs/cgroup
+/dev/mapper/VGExaDb-LVDbSys1                               30G  9.0G   21G  30% /
+/dev/sda1                                                 412M  161M  252M  39% /boot
+/dev/mapper/VGExaDb-LVDbVar1                               10G  2.6G  7.4G  26% /var
+/dev/mapper/VGExaDb-LVDbKdump                              20G  175M   20G   1% /crashfiles
+/dev/mapper/VGExaDb-LVDbTmp                               8.0G  107M  7.8G   2% /tmp
+/dev/mapper/VGExaDbDisk.u01.20.img-LVDBDisk                50G  5.8G   45G  12% /u01
+/dev/mapper/VGExaDbDisk.grid19.0.0.0.240416.img-LVDBDisk   50G   12G   39G  24% /u01/app/19.0.0.0/grid
+/dev/mapper/VGExaDbDisk.u02_extra.img-LVDBDisk             96G   45G   47G  49% /u02
+/dev/mapper/VGExaDb-LVDbVarLog                             30G  3.1G   27G  11% /var/log
+/dev/mapper/VGExaDb-LVDbVarLogAudit                        10G  231M  9.7G   3% /var/log/audit
+/dev/mapper/VGExaDb-LVDbHome                               10G  237M  9.8G   3% /home
+vspstats                                                  5.0M   28K  5.0M   1% /vspstats
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/2008
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/985
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/1001
+172.20.114.175:/export/DR_EXACC_SYSLOGS                   250G   47G  204G  19% /os_log
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/2005
+/dev/asm/acfsvol01-397                                    100G   23G   78G  23% /acfs01
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/1000
+[oracle@drexasitcbs02 ~]$ ps -ef|grep pmon
+oracle    17376 315709  0 15:44 pts/0    00:00:00 grep --color=auto pmon
+grid      40545      1  0 Oct28 ?        00:00:37 asm_pmon_+ASM2
+grid      42935      1  0 Oct28 ?        00:00:43 apx_pmon_+APX2
+oracle   208403      1  0 Oct30 ?        00:00:40 ora_pmon_wasdc2
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$ cd $ORACLE_HOME
+[oracle@drexasitcbs02 ~]$ . kbldc.env
+[oracle@drexasitcbs02 ~]$ cd $ORACLE_HOME
+[oracle@drexasitcbs02 dbhome_3]$ ls -lrth
+total 316K
+-rw-r--r--  1 oracle oinstall  852 Aug 18  2015 env.ora
+-rw-r--r--  1 oracle oinstall 2.9K Oct 14  2016 schagent.conf
+-rwxr-x---  1 oracle oinstall 1.8K Mar  8  2017 runInstaller
+drwxr-x---  7 oracle oinstall 4.0K Apr 17  2019 xdk
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 wwg
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 17  2019 usm
+drwxr-xr-x  6 oracle oinstall 4.0K Apr 17  2019 srvm
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 sqlj
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 slax
+-rw-r-----  1 oracle oinstall   10 Apr 17  2019 root.sh.old.1
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 relnotes
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 17  2019 racg
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 17  2019 owm
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 oss
+drwxr-xr-x  6 oracle oinstall 4.0K Apr 17  2019 ord
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 17  2019 oracore
+drwxr-xr-x  7 oracle oinstall 4.0K Apr 17  2019 opmn
+drwxr-xr-x  5 oracle oinstall 4.0K Apr 17  2019 olap
+drwxr-xr-x  5 oracle oinstall 4.0K Apr 17  2019 nls
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 17  2019 mgw
+drwxr-xr-x 10 oracle oinstall 4.0K Apr 17  2019 ldap
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 dv
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 diagnostics
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 demo
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 dbjava
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 data
+drwxr-xr-x  7 oracle oinstall 4.0K Apr 17  2019 cv
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 css
+drwxr-xr-x  6 oracle oinstall 4.0K Apr 17  2019 crs
+drwxr-xr-x  5 oracle oinstall 4.0K Apr 17  2019 R
+drwxr-xr-x  6 oracle oinstall 4.0K Apr 17  2019 plsql
+drwxr-xr-x  2 oracle oinstall 4.0K Apr 17  2019 utl
+drwxr-xr-x  2 oracle oinstall 4.0K Apr 17  2019 instantclient
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 ucp
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 17  2019 jdbc
+drwxr-xr-x  2 oracle oinstall 4.0K Apr 17  2019 QOpatch
+drwxr-xr-x  5 oracle oinstall 4.0K Apr 17  2019 sdk
+drwxr-xr-x  8 oracle oinstall 4.0K Apr 17  2019 odbc
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 17  2019 drdaas
+drwxr-xr-x 11 oracle oinstall 4.0K Apr 17  2019 ctx
+drwxr-xr-x 10 oracle oinstall 4.0K Apr 17  2019 network
+drwxr-xr-x  5 oracle oinstall 4.0K Apr 17  2019 hs
+drwxr-xr-x  9 oracle oinstall 4.0K Apr 17  2019 assistants
+-rwx------  1 oracle oinstall  638 Apr 18  2024 root.sh.old
+drwxrwxr-x  3 oracle oinstall 4.0K Apr 18  2024 opatchautocfg
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 18  2024 sqlcl
+drwxr-xr-x  5 oracle oinstall 4.0K Apr 18  2024 apex
+drwxr-xr-x  5 oracle oinstall 4.0K Apr 18  2024 perl
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 18  2024 suptools
+drwxr-xr-x 16 oracle oinstall 4.0K Apr 18  2024 rdbms
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 18  2024 sdo
+drwxr-xr-x  8 oracle oinstall 4.0K Apr 18  2024 md
+drwxr-xr-x  2 oracle oinstall 4.0K Apr 18  2024 jlib
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 18  2024 ords
+drwxr-xr-x  3 oracle oinstall 4.0K Apr 18  2024 client
+drwxr-xr-x  4 oracle oinstall 4.0K Apr 18  2024 has
+drwxr-xr-x  7 oracle oinstall 4.0K Apr 18  2024 sqlpatch
+drwxr-xr-x  7 oracle oinstall 4.0K Apr 18  2024 jdk
+drwxr-xr-x  6 oracle oinstall 4.0K Apr 18  2024 precomp
+drwxr-xr-x  8 oracle oinstall 4.0K Apr 18  2024 javavm
+-rw-r-----  1 oracle oinstall   56 Jul 22 13:12 oraInst.loc
+drwxr-xr-x  2 oracle oinstall 4.0K Oct 30 20:50 META-INF
+drwxr-x--- 15 oracle oinstall 4.0K Oct 30 20:54 OPatch
+-rwx------  1 oracle oinstall  561 Oct 30 20:54 root.sh
+drwxr-x--- 14 oracle oinstall 4.0K Oct 30 20:54 inventory
+drwxr-xr-x  8 oracle oinstall 4.0K Oct 30 20:55 oui
+drwxr-xr-x  5 oracle oinstall 4.0K Oct 30 20:55 deinstall
+drwxr-xr-x  4 oracle oinstall 4.0K Oct 30 20:55 clone
+drwxr-xr-x  2 oracle oinstall 4.0K Oct 30 20:55 addnode
+drwxr-xr-x  6 oracle oinstall 4.0K Oct 30 20:55 sqlplus
+drwxr-xr-x  2 oracle oinstall 4.0K Oct 30 20:55 bin
+drwxr-xr-x  5 oracle oinstall 4.0K Oct 30 20:56 cfgtoollogs
+drwxrwx--- 11 oracle oinstall 4.0K Oct 30 21:05 install
+drwxr-xr-x  3 oracle asmadmin 4.0K Oct 30 21:27 admin
+drwxr-xr-x  4 oracle oinstall  16K Nov  4 19:54 lib
+drwxr-xr-x  2 oracle oinstall 4.0K Nov  4 22:58 dbs
+[oracle@drexasitcbs02 dbhome_3]$ ls
+META-INF  apex         crs     dbs          env.ora        javavm  md       opatchautocfg  oss      racg           runInstaller   sqlj      usm
+OPatch    assistants   css     deinstall    has            jdbc    mgw      opmn           oui      rdbms          schagent.conf  sqlpatch  utl
+QOpatch   bin          ctx     demo         hs             jdk     network  oraInst.loc    owm      relnotes       sdk            sqlplus   wwg
+R         cfgtoollogs  cv      diagnostics  install        jlib    nls      oracore        perl     root.sh        sdo            srvm      xdk
+addnode   client       data    drdaas       instantclient  ldap    odbc     ord            plsql    root.sh.old    slax           suptools
+admin     clone        dbjava  dv           inventory      lib     olap     ords           precomp  root.sh.old.1  sqlcl          ucp
+[oracle@drexasitcbs02 dbhome_3]$ cd dbs
+[oracle@drexasitcbs02 dbs]$ l -lrth
+-bash: l: command not found
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 8.1M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Nov  4 22:57 hc_kbldc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  4 22:57 id_kbldc2.dat
+[oracle@drexasitcbs02 dbs]$ cd
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$ sudo su - grid
+Last login: Wed Nov  6 15:42:06 IST 2024
+[grid@drexasitcbs02 ~]$ id
+uid=1000(grid) gid=1001(oinstall) groups=1001(oinstall),1004(asmdba),1005(asmoper),1006(asmadmin)
+[grid@drexasitcbs02 ~]$ asmcmd
+ASMCMD> lsdg
+State    Type  Rebal  Sector  Logical_Sector  Block       AU   Total_MB   Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+MOUNTED  HIGH  N         512             512   4096  4194304  120794688  11006040                0         3668680              0             Y  DATAC3/
+MOUNTED  HIGH  N         512             512   4096  4194304   30198528  28683408                0         9561136              0             N  RECOC3/
+ASMCMD>
+ASMCMD>
+ASMCMD> cd DATAC3
+ASMCMD> ls
+ASM/
+KBLDC_SIT/
+KBLDC_SIT3/
+WASDC/
+WASDC_SIT/
+bom1996clu030a2/
+orapwasm
+orapwasm_backup
+ASMCMD> cd KBLDC_SIT3/
+ASMCMD> ls
+CONTROLFILE/
+DATAFILE/
+ONLINELOG/
+PARAMETERFILE/
+PASSWORD/
+TEMPFILE/
+ASMCMD> cd PARAMETERFILE/
+ASMCMD> ls
+spfile.4884.1183757179_bkp_01nov2024
+spfile.4884.1183757179_bkp_sit3_Old
+ASMCMD> cd ../../..
+ASMCMD> ls
+DATAC3/
+RECOC3/
+ASMCMD> exit
+[grid@drexasitcbs02 ~]$ exit
+logout
+[oracle@drexasitcbs02 ~]$ id
+uid=1001(oracle) gid=1001(oinstall) groups=1001(oinstall),1002(dba),1003(racoper),1004(asmdba)
+[oracle@drexasitcbs02 ~]$ df -h
+Filesystem                                                Size  Used Avail Use% Mounted on
+devtmpfs                                                   49G     0   49G   0% /dev
+tmpfs                                                      98G  721M   98G   1% /dev/shm
+tmpfs                                                      49G  8.6M   49G   1% /run
+tmpfs                                                      49G     0   49G   0% /sys/fs/cgroup
+/dev/mapper/VGExaDb-LVDbSys1                               30G  9.0G   21G  30% /
+/dev/sda1                                                 412M  161M  252M  39% /boot
+/dev/mapper/VGExaDb-LVDbVar1                               10G  2.6G  7.4G  26% /var
+/dev/mapper/VGExaDb-LVDbKdump                              20G  175M   20G   1% /crashfiles
+/dev/mapper/VGExaDb-LVDbTmp                               8.0G  107M  7.8G   2% /tmp
+/dev/mapper/VGExaDbDisk.u01.20.img-LVDBDisk                50G  5.8G   45G  12% /u01
+/dev/mapper/VGExaDbDisk.grid19.0.0.0.240416.img-LVDBDisk   50G   12G   39G  24% /u01/app/19.0.0.0/grid
+/dev/mapper/VGExaDbDisk.u02_extra.img-LVDBDisk             96G   45G   47G  49% /u02
+/dev/mapper/VGExaDb-LVDbVarLog                             30G  3.1G   27G  11% /var/log
+/dev/mapper/VGExaDb-LVDbVarLogAudit                        10G  236M  9.7G   3% /var/log/audit
+/dev/mapper/VGExaDb-LVDbHome                               10G  237M  9.8G   3% /home
+vspstats                                                  5.0M   28K  5.0M   1% /vspstats
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/2008
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/985
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/1001
+172.20.114.175:/export/DR_EXACC_SYSLOGS                   250G   47G  204G  19% /os_log
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/2005
+/dev/asm/acfsvol01-397                                    100G   23G   78G  23% /acfs01
+tmpfs                                                     9.8G     0  9.8G   0% /run/user/1000
+[oracle@drexasitcbs02 ~]$ cd /u02
+[oracle@drexasitcbs02 u02]$ ls
+app  app_acfs  corruption_check  dbnodeupdate  dbserver.patch.zip_exadata_ol8_24.1.2.0.0.240812_Linux-x86-64.zip  exapatch  lost+found  opt  oracle.ahf
+[oracle@drexasitcbs02 u02]$ cd app
+[oracle@drexasitcbs02 app]$ ls
+oracle
+[oracle@drexasitcbs02 app]$ cd oracle/
+[oracle@drexasitcbs02 oracle]$ ls
+admin  audit  cfgtoollogs  diag  product
+[oracle@drexasitcbs02 oracle]$ cd product/
+[oracle@drexasitcbs02 product]$ ls
+19.0.0.0
+[oracle@drexasitcbs02 product]$ cd 19.0.0.0/
+[oracle@drexasitcbs02 19.0.0.0]$ ls
+dbhome_1  dbhome_3
+[oracle@drexasitcbs02 19.0.0.0]$ cd dbhome_1
+[oracle@drexasitcbs02 dbhome_1]$ ls
+META-INF  apex         crs     dbs          env.ora        javavm  log      olap           ords   precomp      root.sh.old.1  sqlcl     ucp
+OPatch    assistants   css     deinstall    has            jdbc    md       opatchautocfg  oss    racg         runInstaller   sqlj      usm
+QOpatch   bin          ctx     demo         hs             jdk     mgw      opmn           oui    rdbms        schagent.conf  sqlpatch  utl
+R         cfgtoollogs  cv      diagnostics  install        jlib    network  oraInst.loc    owm    relnotes     sdk            sqlplus   wwg
+addnode   client       data    drdaas       instantclient  ldap    nls      oracore        perl   root.sh      sdo            srvm      xdk
+admin     clone        dbjava  dv           inventory      lib     odbc     ord            plsql  root.sh.old  slax           suptools
+[oracle@drexasitcbs02 dbhome_1]$ cd db
+-bash: cd: db: No such file or directory
+[oracle@drexasitcbs02 dbhome_1]$ cd dbs
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 263M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-r----- 1 oracle asmadmin 247M Sep 20 23:53 snapcf_kbldc2.f
+-rw-r--r-- 1 oracle oinstall   64 Oct 30 18:22 initwasdc2.ora
+-rw-r----- 1 oracle asmadmin 8.0M Oct 30 19:00 id_kbldc2.dat
+-rw-rw---- 1 oracle asmadmin 1.6K Oct 30 19:00 hc_kbldc2.dat
+-rw-rw---- 1 oracle asmadmin 1.6K Oct 30 19:10 hc_wasdc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  6 15:51 id_wasdc2.dat
+[oracle@drexasitcbs02 dbs]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_1/dbs
+[oracle@drexasitcbs02 dbs]$ cd ../..
+[oracle@drexasitcbs02 19.0.0.0]$ cd dbhome_3/dbs
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 8.1M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Nov  4 22:57 hc_kbldc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  4 22:57 id_kbldc2.dat
+[oracle@drexasitcbs02 dbs]$ cd
+[oracle@drexasitcbs02 ~]$ cat kbldc.env
+PATH=/u02/app/oracle/product/19.0.0.0/dbhome_3/bin:/u02/app/oracle/product/19.0.0.0/dbhome_3/OPatch:$PATH; export PATH
+ORACLE_UNQNAME=kbldc_SIT3; export ORACLE_UNQNAME
+ORACLE_SID=kbldc2; export ORACLE_SID
+ORACLE_HOSTNAME=drexasitcbs02.ktkbank.com; export ORACLE_HOSTNAME
+LD_LIBRARY_PATH=/u02/app/oracle/product/19.0.0.0/dbhome_3/lib; export LD_LIBRARY_PATH
+ORACLE_BASE=/u02/app/oracle; export ORACLE_BASE
+OH=/u02/app/oracle/product/19.0.0.0/dbhome_3; export OH
+ORACLE_HOME=/u02/app/oracle/product/19.0.0.0/dbhome_3; export ORACLE_HOME
+TNS_ADMIN=/u02/app/oracle/product/19.0.0.0/dbhome_3/network/admin/kbldc; export TNS_ADMIN
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$
+[oracle@drexasitcbs02 ~]$ cd /u02/app/oracle/product/19.0.0.0/dbhome_3
+[oracle@drexasitcbs02 dbhome_3]$ ls
+META-INF  apex         crs     dbs          env.ora        javavm  md       opatchautocfg  oss      racg           runInstaller   sqlj      usm
+OPatch    assistants   css     deinstall    has            jdbc    mgw      opmn           oui      rdbms          schagent.conf  sqlpatch  utl
+QOpatch   bin          ctx     demo         hs             jdk     network  oraInst.loc    owm      relnotes       sdk            sqlplus   wwg
+R         cfgtoollogs  cv      diagnostics  install        jlib    nls      oracore        perl     root.sh        sdo            srvm      xdk
+addnode   client       data    drdaas       instantclient  ldap    odbc     ord            plsql    root.sh.old    slax           suptools
+admin     clone        dbjava  dv           inventory      lib     olap     ords           precomp  root.sh.old.1  sqlcl          ucp
+[oracle@drexasitcbs02 dbhome_3]$ cd dbs
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 8.1M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Nov  4 22:57 hc_kbldc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  4 22:57 id_kbldc2.dat
+[oracle@drexasitcbs02 dbs]$ ^C
+[oracle@drexasitcbs02 dbs]$ cp init.ora initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 8.1M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Nov  4 22:57 hc_kbldc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  4 22:57 id_kbldc2.dat
+-rw-r--r-- 1 oracle oinstall 3.1K Nov  6 15:52 initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ ps -ef|grep pmon
+grid      40545      1  0 Oct28 ?        00:00:37 asm_pmon_+ASM2
+grid      42935      1  0 Oct28 ?        00:00:43 apx_pmon_+APX2
+oracle    57373 315709  0 15:53 pts/0    00:00:00 grep --color=auto pmon
+oracle   208403      1  0 Oct30 ?        00:00:40 ora_pmon_wasdc2
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ cat initkbldc2.ora
+#
+# $Header: rdbms/admin/init.ora /main/25 2015/05/14 15:02:30 kasingha Exp $
+#
+# Copyright (c) 1991, 2015, Oracle and/or its affiliates. All rights reserved.
+# NAME
+#   init.ora
+# FUNCTION
+# NOTES
+# MODIFIED
+#     kasingha   05/12/15  - 21041456 - fix copyright header
+#     ysarig     02/01/12  - Renaming flash_recovery_area to
+#                            fast_recovery_area
+#     ysarig     05/14/09  - Updating compatible to 11.2
+#     ysarig     08/13/07  - Fixing the sample for 11g
+#     atsukerm   08/06/98 -  fix for 8.1.
+#     hpiao      06/05/97 -  fix for 803
+#     glavash    05/12/97 -  add oracle_trace_enable comment
+#     hpiao      04/22/97 -  remove ifile=, events=, etc.
+#     alingelb   09/19/94 -  remove vms-specific stuff
+#     dpawson    07/07/93 -  add more comments regarded archive start
+#     maporter   10/29/92 -  Add vms_sga_use_gblpagfile=TRUE
+#     jloaiza    03/07/92 -  change ALPHA to BETA
+#     danderso   02/26/92 -  change db_block_cache_protect to _db_block_cache_p
+#     ghallmar   02/03/92 -  db_directory -> db_domain
+#     maporter   01/12/92 -  merge changes from branch 1.8.308.1
+#     maporter   12/21/91 -  bug 76493: Add control_files parameter
+#     wbridge    12/03/91 -  use of %c in archive format is discouraged
+#     ghallmar   12/02/91 -  add global_names=true, db_directory=us.acme.com
+#     thayes     11/27/91 -  Change default for cache_clone
+#     jloaiza    08/13/91 -         merge changes from branch 1.7.100.1
+#     jloaiza    07/31/91 -         add debug stuff
+#     rlim       04/29/91 -         removal of char_is_varchar2
+#   Bridge     03/12/91 - log_allocation no longer exists
+#   Wijaya     02/05/91 - remove obsolete parameters
+#
+##############################################################################
+# Example INIT.ORA file
+#
+# This file is provided by Oracle Corporation as a starting point for
+# customizing the Oracle Database installation for your site.
+#
+# NOTE: The values that are used in this file are example values only.
+# You may want to adjust those values for your specific requirements.
+# You might also consider using the Database Configuration Assistant
+# tool (DBCA) to create a server-side initialization parameter file
+# and to size your initial set of tablespaces. See the
+# Oracle Database 2 Day DBA guide for more information.
+###############################################################################
+
+# Change '<ORACLE_BASE>' to point to the oracle base (the one you specify at
+# install time)
+
+db_name='ORCL'
+memory_target=1G
+processes = 150
+audit_file_dest='<ORACLE_BASE>/admin/orcl/adump'
+audit_trail ='db'
+db_block_size=8192
+db_domain=''
+db_recovery_file_dest='<ORACLE_BASE>/fast_recovery_area'
+db_recovery_file_dest_size=2G
+diagnostic_dest='<ORACLE_BASE>'
+dispatchers='(PROTOCOL=TCP) (SERVICE=ORCLXDB)'
+open_cursors=300
+remote_login_passwordfile='EXCLUSIVE'
+undo_tablespace='UNDOTBS1'
+# You may want to ensure that control files are created on separate physical
+# devices
+control_files = (ora_control1, ora_control2)
+compatible ='11.2.0'
+[oracle@drexasitcbs02 dbs]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs
+[oracle@drexasitcbs02 dbs]$ vi initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$ cat initkbldc2.ora
+
+*._assm_segment_repair_bg=FALSE
+*._parallel_adaptive_max_users=2
+*.audit_sys_operations=TRUE
+*.audit_trail='DB'
+#*.cluster_database=true
+#kbldc1.cluster_interconnects='100.107.8.9:100.107.8.10'
+#kbldc2.cluster_interconnects='100.107.8.11:100.107.8.12'
+*.compatible='19.0.0'
+*.control_files='+DATAC3/KBLDC_SIT3/CONTROLFILE/current.4891'
+*.control_management_pack_access='DIAGNOSTIC+TUNING'
+*.db_block_checking='OFF'
+*.db_block_checksum='TYPICAL'
+*.db_block_size=8192
+*.db_create_file_dest='+DATAC3'
+*.db_create_online_log_dest_1='+DATAC3'
+#*.db_domain='ktkbank.com'
+*.db_files=10000
+*.db_flashback_retention_target=1440
+*.db_lost_write_protect='typical'
+*.db_name='kbldc'
+*.db_recovery_file_dest='+RECOC3'
+*.db_recovery_file_dest_size=10164040105984
+*.db_file_name_convert='+DATAC2','+DATAC3'
+*.log_file_name_convert='+DATAC2','+RECOC3'
+*.db_unique_name='kbldc_SIT3'
+*.diagnostic_dest='/u02/app/oracle'
+*.dispatchers='(PROTOCOL=TCP) (SERVICE=kbldcXDB)'
+*.distributed_lock_timeout=360
+*.enable_ddl_logging=TRUE
+*.encrypt_new_tablespaces='ALWAYS'
+*.fast_start_mttr_target=300
+*.filesystemio_options='setall'
+*.global_names=TRUE
+*.inmemory_force='cellmemory_level'
+family:dw_helper.instance_mode='read-only'
+#kbldc1.instance_number=1
+#kbldc2.instance_number=2
+*.local_listener='-oraagent-dummy-'
+*.log_archive_dest_1='LOCATION=USE_DB_RECOVERY_FILE_DEST VALID_FOR=(ALL_LOGFILES,ALL_ROLES) MAX_FAILURE=1 REOPEN=5 DB_UNIQUE_NAME=kbldc_SIT3 ALTERNATE=LOG_ARCHIVE_DEST_10'
+*.log_archive_dest_10='LOCATION=+DATAC3 VALID_FOR=(ALL_LOGFILES,ALL_ROLES) DB_UNIQUE_NAME=kbldc_SIT3 ALTERNATE=LOG_ARCHIVE_DEST_1'
+*.log_archive_dest_state_10='ALTERNATE'
+*.log_archive_format='%t_%s_%r.dbf'
+*.log_buffer=268435456
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=1000
+*.os_authent_prefix=''
+*.parallel_execution_message_size=16384
+*.parallel_threads_per_cpu=1
+*.pga_aggregate_target=5000m
+*.processes=2048
+*.recyclebin='on'
+*.remote_listener='drexasitcbs:2521'
+*.remote_login_passwordfile='exclusive'
+*.sec_protocol_error_further_action='(DROP,3)'
+*.sga_target=7600m
+*.sql92_security=TRUE
+*.tde_configuration='keystore_configuration=FILE'
+#kbldc2.thread=2
+#kbldc1.thread=1
+#kbldc2.undo_tablespace='UNDOTBS2'
+kbldc1.undo_tablespace='UNDOTBS1'
+*.use_large_pages='ONLY'
+*.wallet_root='/var/opt/oracle/dbaas_acfs/kbldc/wallet_root'
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ sudo su - grid
+Last login: Wed Nov  6 15:50:18 IST 2024 on pts/1
+[grid@drexasitcbs02 ~]$ asmcmd
+lASMCMD> sdg
+State    Type  Rebal  Sector  Logical_Sector  Block       AU   Total_MB   Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+MOUNTED  HIGH  N         512             512   4096  4194304  120794688  11006040                0         3668680              0             Y  DATAC3/
+MOUNTED  HIGH  N         512             512   4096  4194304   30198528  28683408                0         9561136              0             N  RECOC3/
+ASMCMD> cd DATAC3/
+ASMCMD> ls
+cASM/
+KBLDC_SIT/
+KBLDC_SIT3/
+WASDC/
+WASDC_SIT/
+bom1996clu030a2/
+orapwasm
+orapwasm_backup
+ASMCMD> d KBLDC_SIT3/
+ASMCMD> ls
+CONTROLFILE/
+DATAFILE/
+ONLINELOG/
+PARAMETERFILE/
+PASSWORD/
+TEMPFILE/
+ASMCMD> cd CONTROLFILE/
+ASMCMD> ls
+Backup.4883.1183758049
+Current.4891.1183756681_bkp_01nov2024
+current.4884.1184201577
+current.4891
+snapcf_kbldc.f
+ASMCMD> pwd
++DATAC3/KBLDC_SIT3/CONTROLFILE
+ASMCMD> exit
+[grid@drexasitcbs02 ~]$ exit
+logout
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 8.1M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Nov  4 22:57 hc_kbldc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  4 22:57 id_kbldc2.dat
+-rw-r--r-- 1 oracle oinstall 2.3K Nov  6 15:56 initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ cat initkbldc2.ora
+
+*._assm_segment_repair_bg=FALSE
+*._parallel_adaptive_max_users=2
+*.audit_sys_operations=TRUE
+*.audit_trail='DB'
+#*.cluster_database=true
+#kbldc1.cluster_interconnects='100.107.8.9:100.107.8.10'
+#kbldc2.cluster_interconnects='100.107.8.11:100.107.8.12'
+*.compatible='19.0.0'
+*.control_files='+DATAC3/KBLDC_SIT3/CONTROLFILE/current.4891'
+*.control_management_pack_access='DIAGNOSTIC+TUNING'
+*.db_block_checking='OFF'
+*.db_block_checksum='TYPICAL'
+*.db_block_size=8192
+*.db_create_file_dest='+DATAC3'
+*.db_create_online_log_dest_1='+DATAC3'
+#*.db_domain='ktkbank.com'
+*.db_files=10000
+*.db_flashback_retention_target=1440
+*.db_lost_write_protect='typical'
+*.db_name='kbldc'
+*.db_recovery_file_dest='+RECOC3'
+*.db_recovery_file_dest_size=10164040105984
+*.db_file_name_convert='+DATAC2','+DATAC3'
+*.log_file_name_convert='+DATAC2','+RECOC3'
+*.db_unique_name='kbldc_SIT3'
+*.diagnostic_dest='/u02/app/oracle'
+*.dispatchers='(PROTOCOL=TCP) (SERVICE=kbldcXDB)'
+*.distributed_lock_timeout=360
+*.enable_ddl_logging=TRUE
+*.encrypt_new_tablespaces='ALWAYS'
+*.fast_start_mttr_target=300
+*.filesystemio_options='setall'
+*.global_names=TRUE
+*.inmemory_force='cellmemory_level'
+family:dw_helper.instance_mode='read-only'
+#kbldc1.instance_number=1
+#kbldc2.instance_number=2
+*.local_listener='-oraagent-dummy-'
+*.log_archive_dest_1='LOCATION=USE_DB_RECOVERY_FILE_DEST VALID_FOR=(ALL_LOGFILES,ALL_ROLES) MAX_FAILURE=1 REOPEN=5 DB_UNIQUE_NAME=kbldc_SIT3 ALTERNATE=LOG_ARCHIVE_DEST_10'
+*.log_archive_dest_10='LOCATION=+DATAC3 VALID_FOR=(ALL_LOGFILES,ALL_ROLES) DB_UNIQUE_NAME=kbldc_SIT3 ALTERNATE=LOG_ARCHIVE_DEST_1'
+*.log_archive_dest_state_10='ALTERNATE'
+*.log_archive_format='%t_%s_%r.dbf'
+*.log_buffer=268435456
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=1000
+*.os_authent_prefix=''
+*.parallel_execution_message_size=16384
+*.parallel_threads_per_cpu=1
+*.pga_aggregate_target=5000m
+*.processes=2048
+*.recyclebin='on'
+*.remote_listener='drexasitcbs:2521'
+*.remote_login_passwordfile='exclusive'
+*.sec_protocol_error_further_action='(DROP,3)'
+*.sga_target=7600m
+*.sql92_security=TRUE
+*.tde_configuration='keystore_configuration=FILE'
+#kbldc2.thread=2
+#kbldc1.thread=1
+#kbldc2.undo_tablespace='UNDOTBS2'
+kbldc1.undo_tablespace='UNDOTBS1'
+*.use_large_pages='ONLY'
+*.wallet_root='/var/opt/oracle/dbaas_acfs/kbldc/wallet_root'
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 8.1M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Nov  4 22:57 hc_kbldc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  4 22:57 id_kbldc2.dat
+-rw-r--r-- 1 oracle oinstall 2.3K Nov  6 15:56 initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ vi initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$ vi initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs
+[oracle@drexasitcbs02 dbs]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 6 16:13:50 2024
+Version 19.23.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL> startup nomount pfile='/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs/initkbldc2.ora';
+ORA-01102: cannot mount database in EXCLUSIVE mode
+SQL> startup nomount pfile='/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs/initkbldc2.ora';
+ORACLE instance started.
+
+Total System Global Area 7953072552 bytes
+Fixed Size                  8958376 bytes
+Variable Size            1342177280 bytes
+Database Buffers         6325010432 bytes
+Redo Buffers              276926464 bytes
+SQL>
+SQL> alter database mount;
+
+Database altered.
+
+SQL> alter database open;
+alter database open
+*
+ERROR at line 1:
+ORA-28365: wallet is not open
+
+
+SQL> exit
+Disconnected from Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+[oracle@drexasitcbs02 dbs]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs
+[oracle@drexasitcbs02 dbs]$ cd ../network/admin/
+[oracle@drexasitcbs02 admin]$ ls -lrth
+total 20K
+-rw-r--r-- 1 oracle oinstall 1.5K Feb 14  2018 shrept.lst
+drwxr-xr-x 2 oracle oinstall 4.0K Apr 17  2019 samples
+lrwxrwxrwx 1 oracle oinstall   72 Oct 30 21:29 sqlnet.ora -> /u02/app/oracle/product/19.0.0.0/dbhome_3/network/admin/kbldc/sqlnet.ora
+drwxr-x--- 2 oracle oinstall 4.0K Oct 30 21:29 kbldc
+lrwxrwxrwx 1 oracle oinstall   74 Oct 30 21:29 tnsnames.ora -> /u02/app/oracle/product/19.0.0.0/dbhome_3/network/admin/kbldc/tnsnames.ora
+[oracle@drexasitcbs02 admin]$
+[oracle@drexasitcbs02 admin]$
+[oracle@drexasitcbs02 admin]$ cat sqlnet.ora
+HTTPS_SSL_VERSION=1.2
+SQLNET.CRYPTO_CHECKSUM_CLIENT=ACCEPTED
+SQLNET.CRYPTO_CHECKSUM_SERVER=ACCEPTED
+SQLNET.CRYPTO_CHECKSUM_TYPES_CLIENT=(SHA256,SHA384,SHA512,SHA1)
+SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER=(SHA256,SHA384,SHA512)
+SQLNET.ENCRYPTION_CLIENT=REQUESTED
+SQLNET.ENCRYPTION_SERVER=REQUESTED
+SQLNET.ENCRYPTION_TYPES_CLIENT=(AES256,AES192,AES128)
+SQLNET.ENCRYPTION_TYPES_SERVER=(AES256,AES192,AES128)
+SQLNET.EXPIRE_TIME=10
+SQLNET.IGNORE_ANO_ENCRYPTION_FOR_TCPS=TRUE
+SQLNET.WALLET_OVERRIDE=FALSE
+SSL_CIPHER_SUITES=(SSL_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,SSL_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,SSL_ECDHE_RSA_WITH_AES_128_GCM_SHA256,SSL_ECDHE_RSA_WITH_AES_256_GCM_SHA384)
+SSL_CLIENT_AUTHENTICATION=FALSE
+SSL_VERSION=1.2
+WALLET_LOCATION=
+    (SOURCE=
+      (METHOD=FILE)
+      (METHOD_DATA=(DIRECTORY=/var/opt/oracle/dbaas_acfs/kbldc/db_wallet)))
+ENCRYPTION_WALLET_LOCATION=
+    (SOURCE=
+      (METHOD=FILE)
+      (METHOD_DATA=(DIRECTORY=/var/opt/oracle/dbaas_acfs/kbldc/wallet_root/tde)))
+
+[oracle@drexasitcbs02 admin]$ cp sqlnet.ora sqlnet.ora_bkp_06112024
+[oracle@drexasitcbs02 admin]$ vi sqlnet.ora
+[oracle@drexasitcbs02 admin]$
+[oracle@drexasitcbs02 admin]$
+[oracle@drexasitcbs02 admin]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 6 16:17:26 2024
+Version 19.23.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+
+SQL> set lines 150 pages 999
+col HOST_NAME for a22
+col STARTUP_TIME for a25
+select A.INSTANCE_NAME,B.NAME DB_NAME, A.HOST_NAME,B.OPEN_MODE, B.LOG_MODE,B.DATABASE_ROLE, A.VERSION,to_char(STARTUP_TIME,'dd-mon-yyyy hh24:mi:ss') STARTUP_TIME from v$instance A, V$DATABASE B;SQL> SQL> SQL>
+
+INSTANCE_NAME    DB_NAME   HOST_NAME              OPEN_MODE            LOG_MODE     DATABASE_ROLE    VERSION           STARTUP_TIME
+---------------- --------- ---------------------- -------------------- ------------ ---------------- ----------------- -------------------------
+kbldc2           KBLDC     drexasitcbs02          MOUNTED              ARCHIVELOG   PRIMARY          19.0.0.0.0        06-nov-2024 16:15:44
+
+SQL>
+SQL> create spfile='+DATAC3' from pfile='/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs/initkbldc2.ora';
+
+File created.
+
+SQL> exit
+Disconnected from Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+[oracle@drexasitcbs02 admin]$ sudo su - grid
+Last login: Wed Nov  6 16:12:06 IST 2024
+[grid@drexasitcbs02 ~]$ asmcmd
+ASMCMD> lsdg
+State    Type  Rebal  Sector  Logical_Sector  Block       AU   Total_MB   Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+cMOUNTED  HIGH  N         512             512   4096  4194304  120794688  11006028                0         3668676              0             Y  DATAC3/
+MOUNTED  HIGH  N         512             512   4096  4194304   30198528  28683408                0         9561136              0             N  RECOC3/
+ASMCMD> d DATAC3/
+ASMCMD> ls
+cASM/
+KBLDC_SIT/
+KBLDC_SIT3/
+WASDC/
+WASDC_SIT/
+bom1996clu030a2/
+orapwasm
+orapwasm_backup
+ASMCMD> d KBLDC_SIT3/
+ASMCMD> ls
+cCONTROLFILE/
+DATAFILE/
+ONLINELOG/
+PARAMETERFILE/
+PASSWORD/
+TEMPFILE/
+ASMCMD> d PARAMETERFILE/
+ASMCMD> ls
+spfile.4884.1183757179_bkp_01nov2024
+spfile.4884.1183757179_bkp_sit3_Old
+spfile.4919.1184343491
+ASMCMD> pwd
++DATAC3/KBLDC_SIT3/PARAMETERFILE
+ASMCMD> ls -l
+Type           Redund  Striped  Time             Sys  Name
+PARAMETERFILE  HIGH    COARSE   NOV 01 07:00:00  N    spfile.4884.1183757179_bkp_01nov2024 => +DATAC3/ASM/PARAMETERFILE/spfile.4884.1183757179_bkp_01nov2024.3789.1183880877
+PARAMETERFILE  HIGH    COARSE   NOV 04 23:00:00  N    spfile.4884.1183757179_bkp_sit3_Old => +DATAC3/ASM/PARAMETERFILE/spfile.4884.1183757179_bkp_sit3_Old.2917.1184195189
+PARAMETERFILE  HIGH    COARSE   NOV 06 16:00:00  Y    spfile.4919.1184343491
+ASMCMD>
+ASMCMD> exit
+[grid@drexasitcbs02 ~]$ exit
+logout
+[oracle@drexasitcbs02 admin]$ sqlplus '/as sysdba'
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Nov 6 16:19:12 2024
+Version 19.23.0.0.0
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+
+SQL> shut immediate;
+ORA-01109: database not open
+
+
+Database dismounted.
+ORACLE instance shut down.
+SQL> exit
+Disconnected from Oracle Database 19c EE Extreme Perf Release 19.0.0.0.0 - Production
+Version 19.23.0.0.0
+[oracle@drexasitcbs02 admin]$ cd ../../dbs
+[oracle@drexasitcbs02 dbs]$ ls -lrth
+total 8.1M
+-rw-r--r-- 1 oracle oinstall 3.1K May 14  2015 init.ora
+-rw-r--r-- 1 oracle oinstall 2.3K Nov  6 16:13 initkbldc2.ora
+-rw-rw---- 1 oracle asmadmin 1.6K Nov  6 16:19 hc_kbldc2.dat
+-rw-r----- 1 oracle asmadmin 8.0M Nov  6 16:19 id_kbldc2.dat
+[oracle@drexasitcbs02 dbs]$ cp initkbldc2.ora initkbldc2.ora_bkp_06112024
+[oracle@drexasitcbs02 dbs]$ vi initkbldc2.ora
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ srvctl add database -help
+
+Adds a database configuration to the Oracle Clusterware.
+
+Usage: srvctl add database -db <db_unique_name> -oraclehome <oracle_home> [-dbtype {RACONENODE | RAC | SINGLE} [-server "<server_list>"] [-instance <inst_name>] [-timeout <timeout>]] [-domain <domain_name>] [-spfile <spfile>] [-pwfile <password_file_path>] [-role {PRIMARY | PHYSICAL_STANDBY | LOGICAL_STANDBY | SNAPSHOT_STANDBY | FAR_SYNC}] [-startoption <start_options>] [-stopoption <stop_options>] [-startconcurrency <start_concurrency>] [-stopconcurrency <stop_concurrency>] [-dbname <db_name>] [-policy {AUTOMATIC | MANUAL | NORESTART | USERONLY}] [-serverpool "<serverpool_list>" [-pqpool <pq_server_pools>]] [-node <node_list>] [-diskgroup "<diskgroup_list>"] [-acfspath "<acfs_path_list>"] [-eval] [-fixed] [-css_critical {YES | NO}] [-cpucount <cpu_count>] [-memorytarget <memory_target>] [-maxmemory <max_memory>] [-defaultnetnum <network_number>] [-verbose]
+    -db <db_unique_name>           Unique name for the database
+    -oraclehome <path>             Oracle home path
+    -dbtype <type>                 Type of database: RAC One Node, RAC, or Single Instance
+    -server "<server_list>"        Candidate server list for RAC One Node database
+    -instance <inst_name>          Instance name prefix for administrator-managed RAC One Node database (default first 12 characters of <db_unique_name>)
+    -timeout <timeout>             Online relocation timeout in minutes
+    -node <node_list>              Node name or comma-delimited list of node names (for single-instance databases)
+    -domain <domain_name>          Domain for database. Must be set if database has DB_DOMAIN set.
+    -spfile <spfile>               Server parameter file path
+    -pwfile <password_file_path>   Password file path
+    -role <role>                   Role of the database (PRIMARY, PHYSICAL_STANDBY, LOGICAL_STANDBY, SNAPSHOT_STANDBY, FAR_SYNC)
+    -startoption <start_options>   Startup options for the database. Examples of startup options are OPEN, MOUNT, or "READ ONLY".
+    -stopoption <stop_options>     Stop options for the database. Examples of shutdown options are NORMAL, TRANSACTIONAL, IMMEDIATE, or ABORT.
+    -dbname <db_name>              Database name (DB_NAME), if different from the unique name given by the -db option
+    -policy <dbpolicy>             Management policy for the database (AUTOMATIC, MANUAL, NORESTART or USERONLY)
+    -serverpool "<serverpool_list>" Comma separated list of database server pool names
+    -pqpool "<pq_pool_list>"       Comma separated list of parallel query server pool names
+    -diskgroup "<diskgroup_list>"  Comma separated list of disk group names
+    -acfspath "<acfs_path_list>"   Comma separated list of ACFS paths where database's dependency will be set
+    -startconcurrency <start_concurrency> Number of instances to be started simultaneously (or 0 for empty start_concurrency value)
+    -stopconcurrency <stop_concurrency> Number of instances to be stopped simultaneously (or 0 for empty stop_concurrency value )
+    -eval                          Evaluates the effects of event without making any changes to the system
+    -fixed                         Sets the HOSTING_MEMBERS attribute instead of the SERVER_POOLS attribute for a Single-Instance database(SIDB).
+    -css_critical {YES | NO}          Define whether the database or service is CSS critical
+    -cpucount <cpu_count>          Number of workload CPUs
+    -memorytarget <memory_target>          Target memory, in MB, used by the resource
+    -maxmemory <max_memory>          Maximum memory, in MB, used by the resource
+    -defaultnetnum <network_number> Default network number for database services
+    -verbose                       Verbose output
+    -help                          Print usage
+[oracle@drexasitcbs02 dbs]$ pwd
+/u02/app/oracle/product/19.0.0.0/dbhome_3/dbs
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ srvctl add database -db kbldc_SIT3 -oraclehome /u02/app/oracle/product/19.0.0.0/dbhome_3 -dbtype RAC -spfile +DATAC3/KBLDC_SIT3/PARAMETERFILE/spfile.4919.1184343491
+PRCS-1007 : Server pool kbldc_SIT3 already exists
+PRCR-1086 : server pool ora.kbldc_SIT3 is already registered
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ srvctl config database -d kbldc_SIT3
+Database unique name: kbldc_SIT3
+Database name: kbldc
+Oracle home: /u02/app/oracle/product/19.0.0.0/dbhome_3
+Oracle user: oracle
+Spfile: +DATAC3/KBLDC_SIT3/PARAMETERFILE/spfile.4919.1184343491
+Password file: +DATAC3/KBLDC_SIT3/PASSWORD/pwdkbldc_sit3.2994.1183756427
+Domain: ktkbank.com
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Server pools:
+Disk Groups: DATAC3,RECOC3
+Mount point paths: /acfs01
+Services:
+Type: RAC
+Start concurrency:
+Stop concurrency:
+OSDBA group: dba
+OSOPER group: racoper
+Database instances: kbldc1,kbldc2
+Configured nodes: drexasitcbs01,drexasitcbs02
+CSS critical: no
+CPU count: 0
+Memory target: 0
+Maximum memory: 0
+Default network number for database services:
+Database is administrator managed
+[oracle@drexasitcbs02 dbs]$ srvctl modify database -d kbldc_SIT3 -spfile +DATAC3/KBLDC_SIT3/PARAMETERFILE/spfile.4919.1184343491
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$ srvctl add service -hrlp
+PRKO-2002 : Invalid command line option: -hrlp
+[oracle@drexasitcbs02 dbs]$ srvctl add service -help
+
+Adds a service configuration to the Oracle Clusterware.
+
+Usage: srvctl add service -db <db_unique_name> -service "<service_name_list>"
+       {-preferred "<preferred_list>" [-available "<available_list>"] [-tafpolicy {BASIC | NONE | PRECONNECT}] | -serverpool <pool_name> [-cardinality {UNIFORM | SINGLETON}] }
+       [-netnum <network_number>] [-role "[PRIMARY][,PHYSICAL_STANDBY][,LOGICAL_STANDBY][,SNAPSHOT_STANDBY]"] [-policy {AUTOMATIC | MANUAL}]
+       [-notification {TRUE | FALSE}] [-dtp {TRUE | FALSE}] [-clbgoal {SHORT | LONG}] [-rlbgoal {NONE | SERVICE_TIME | THROUGHPUT}]
+       [-failovertype {NONE | SESSION | SELECT | TRANSACTION | AUTO}] [-failovermethod {NONE | BASIC}] [-failoverretry <failover_retries>] [-failoverdelay <failover_delay>] [-failover_restore {NONE | LEVEL1}] [-failback {YES | NO}]
+       [-edition <edition>] [-pdb <pluggable_database>] [-global {TRUE | FALSE}] [-maxlag <max_lag_time>] [-sql_translation_profile <sql_translation_profile>]
+       [-commit_outcome {TRUE | FALSE}] [-retention <retention>] [-replay_init_time <replay_initiation_time>] [-session_state {STATIC | DYNAMIC}]
+       [-pqservice <pq_service>] [-pqpool "<pq_pool_list>"] [-gsmflags <gsm_flags>] [-tablefamilyid <table_family_id>] [-drain_timeout <drain_timeout>] [-stopoption <stop_option>] [-css_critical {YES | NO}] [-rfpool <pool_name> -hubsvc <hub_service>]
+       [-force] [-eval] [-verbose]
+    -db <db_unique_name>           Unique name for the database
+    -service "<serv,...>"          Comma separated service names
+    -preferred "<preferred_list>"  Comma separated list of preferred instances
+    -available "<available_list>"  Comma separated list of available instances
+    -serverpool <pool_name>        Server pool name
+    -cardinality                   (UNIFORM | SINGLETON) Service runs on every active server in the server pool hosting this service (UNIFORM) or just one server (SINGLETON)
+    -netnum  <network_number>      Network number (default number is 1)
+    -tafpolicy                     (NONE | BASIC | PRECONNECT)        TAF policy specification
+    -role <role>                   Role of the service (primary, physical_standby, logical_standby, snapshot_standby)
+    -policy <policy>               Management policy for the service (AUTOMATIC or MANUAL)
+    -failovertype                  (NONE | SESSION | SELECT | TRANSACTION | AUTO)      Failover type
+    -failovermethod                (NONE | BASIC)     Failover method
+    -failoverdelay <failover_delay> Failover delay (in seconds)
+    -failoverretry <failover_retries> Number of attempts to retry connection
+    -failover_restore <failover_restore>  Option to restore initial environment for Application Continuity and TAF (NONE or LEVEL1)
+    -failback                      (YES|NO) Failback to a preferred instance for a administrator-managed database
+    -edition <edition>             Edition (or "" for empty edition value)
+    -pdb <pluggable_database>      Pluggable database name
+    -maxlag <max_lag_time>         Maximum replication lag time in seconds (Non-negative integer, default value is 'ANY')
+    -clbgoal                       (SHORT | LONG)                   Connection Load Balancing Goal. Default is LONG.
+    -rlbgoal                       (SERVICE_TIME | THROUGHPUT | NONE)     Runtime Load Balancing Goal
+    -dtp                           (TRUE | FALSE)  Distributed Transaction Processing
+    -notification                  (TRUE | FALSE)  Enable Fast Application Notification (FAN) for OCI connections
+    -global <global>               Global attribute (TRUE or FALSE)
+    -sql_translation_profile <sql_translation_profile> Specify a database object for SQL translation profile
+    -commit_outcome                (TRUE | FALSE)          Commit outcome
+    -retention <retention>         Specifies the number of seconds the commit outcome is retained
+    -replay_init_time <replay_initiation_time> Seconds after which replay will not be initiated
+    -session_state <session_state> Session state consistency (STATIC or DYNAMIC)
+    -pqservice <pq_service>        Parallel query service name
+    -pqpool "<pq_pool_list>"       Comma separated list of parallel query server pool names
+    -gsmflags <gsm_flags>          Set locality and region failover values
+    -tablefamilyid <table_family_id> Set table family ID for a given service
+    -drain_timeout <drain_timeout> Service drain timeout specified in seconds
+    -stopoption <stop_options>     Options to stop service (e.g. TRANSACTIONAL or IMMEDIATE)
+    -css_critical {YES | NO}          Define whether the database or service is CSS critical
+    -rfpool <pool_name>            Reader farm server pool name
+    -hubsvc <hub_service>            Hub service used by Reader Farm service
+    -eval                          Evaluates the effects of event without making any changes to the system
+Usage: srvctl add service -db <db_unique_name> -service "<service_name_list>" -update {-preferred "<new_pref_inst>" | -available "<new_avail_inst>"} [-force] [-verbose]
+    -db <db_unique_name>           Unique name for the database
+    -service "<serv,...>"          Comma separated service names
+    -update                        Add a new instance to service configuration
+    -preferred <new_pref_inst>     Name of new preferred instance
+    -available <new_avail_inst>    Name of new available instance
+    -force                         Force the add operation even though a listener is not configured for a network
+    -verbose                       Verbose output
+    -help                          Print usage
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+[oracle@drexasitcbs02 dbs]$
+Default network number for database services:
+Database is administrator managed
+[oracle@drexasitcbs01 dbs]$
+[oracle@drexasitcbs01 dbs]$
+[oracle@drexasitcbs01 dbs]$ srvctl add service -db kbldc_SIT3 -service kbldc_qr -preferred 1 -available 1,2-serverpool
+PRKO-2101 : Failed to find database instances 1
+[oracle@drexasitcbs01 dbs]$
+[oracle@drexasitcbs01 dbs]$ srvctl add service -db kbldc_SIT3 -service kbldc_qr -preferred kbldc1 -available kbldc2
+[oracle@drexasitcbs01 dbs]$
+[oracle@drexasitcbs01 dbs]$
+[oracle@drexasitcbs01 dbs]$ srvctl start database -d kbldc_SIT3
+
+
+
+
+=====================================================================================================================
+
+[oracle@drexasitcbs01 restore]$ cat initkbldc2.ora
+
+*._assm_segment_repair_bg=FALSE
+*._parallel_adaptive_max_users=2
+*.audit_sys_operations=TRUE
+*.audit_trail='DB'
+#*.cluster_database=true
+#kbldc1.cluster_interconnects='100.107.8.9:100.107.8.10'
+#kbldc2.cluster_interconnects='100.107.8.11:100.107.8.12'
+*.compatible='19.0.0'
+*.control_files='+DATAC3/KBLDC_SIT3/CONTROLFILE/current.4891'
+*.control_management_pack_access='DIAGNOSTIC+TUNING'
+*.db_block_checking='OFF'
+*.db_block_checksum='TYPICAL'
+*.db_block_size=8192
+*.db_create_file_dest='+DATAC3'
+*.db_create_online_log_dest_1='+DATAC3'
+#*.db_domain='ktkbank.com'
+*.db_files=10000
+*.db_flashback_retention_target=1440
+*.db_lost_write_protect='typical'
+*.db_name='kbldc'
+*.db_recovery_file_dest='+RECOC3'
+*.db_recovery_file_dest_size=10164040105984
+*.db_file_name_convert='+DATAC2','+DATAC3'
+*.log_file_name_convert='+DATAC2','+RECOC3'
+*.db_unique_name='kbldc_SIT3'
+*.diagnostic_dest='/u02/app/oracle'
+*.dispatchers='(PROTOCOL=TCP) (SERVICE=kbldcXDB)'
+*.distributed_lock_timeout=360
+*.enable_ddl_logging=TRUE
+*.encrypt_new_tablespaces='ALWAYS'
+*.fast_start_mttr_target=300
+*.filesystemio_options='setall'
+*.global_names=TRUE
+*.inmemory_force='cellmemory_level'
+family:dw_helper.instance_mode='read-only'
+#kbldc1.instance_number=1
+#kbldc2.instance_number=2
+*.local_listener='-oraagent-dummy-'
+*.log_archive_dest_1='LOCATION=USE_DB_RECOVERY_FILE_DEST VALID_FOR=(ALL_LOGFILES,ALL_ROLES) MAX_FAILURE=1 REOPEN=5 DB_UNIQUE_NAME=kbldc_SIT3 ALTERNATE=LOG_ARCHIVE_DEST_10'
+*.log_archive_dest_10='LOCATION=+DATAC3 VALID_FOR=(ALL_LOGFILES,ALL_ROLES) DB_UNIQUE_NAME=kbldc_SIT3 ALTERNATE=LOG_ARCHIVE_DEST_1'
+*.log_archive_dest_state_10='ALTERNATE'
+*.log_archive_format='%t_%s_%r.dbf'
+*.log_buffer=268435456
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=1000
+*.os_authent_prefix=''
+*.parallel_execution_message_size=16384
+*.parallel_threads_per_cpu=1
+*.pga_aggregate_target=5000m
+*.processes=2048
+*.recyclebin='on'
+*.remote_listener='drexasitcbs:2521'
+*.remote_login_passwordfile='exclusive'
+*.sec_protocol_error_further_action='(DROP,3)'
+*.sga_target=7600m
+*.sql92_security=TRUE
+*.tde_configuration='keystore_configuration=FILE'
+#kbldc2.thread=2
+#kbldc1.thread=1
+#kbldc2.undo_tablespace='UNDOTBS2'
+kbldc1.undo_tablespace='UNDOTBS1'
+*.use_large_pages='ONLY'
+*.wallet_root='/var/opt/oracle/dbaas_acfs/kbldc/wallet_root'
+[oracle@drexasitcbs01 restore]$
+
+
+
+
++DATAC3/KBLDC_SIT3/PARAMETERFILE/spfile.4919.1184343491
+
+
+Database unique name: wasdc_sit
+Database name: wasdc
+Oracle home: /u02/app/oracle/product/19.0.0.0/dbhome_1
+Oracle user: oracle
+Spfile: +DATAC3/WASDC_SIT/PARAMETERFILE/spfile.4913.1183745869
+Password file:
+Domain: ktkbank.com
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Server pools:
+Disk Groups: DATAC3
+Mount point paths:
+Services: wasdc_sr
+Type: RAC
+Start concurrency:
+Stop concurrency:
+OSDBA group: dba
+OSOPER group: racoper
+Database instances: wasdc1,wasdc2
+Configured nodes: drexasitcbs01,drexasitcbs02
+CSS critical: no
+CPU count: 0
+Memory target: 0
+Maximum memory: 0
+Default network number for database services:
+Database is administrator managed
+
+
+
+Usage: srvctl add database -db <db_unique_name> -oraclehome <oracle_home> [-dbtype {RACONENODE | RAC | SINGLE} [-server "<server_list>"] [-instance <inst_name>] [-timeout <timeout>]] [-domain <domain_name>] [-spfile <spfile>] [-pwfile <password_file_path>] [-role {PRIMARY | PHYSICAL_STANDBY | LOGICAL_STANDBY | SNAPSHOT_STANDBY | FAR_SYNC}] [-startoption <start_options>] [-stopoption <stop_options>] [-startconcurrency <start_concurrency>] [-stopconcurrency <stop_concurrency>] [-dbname <db_name>] [-policy {AUTOMATIC | MANUAL | NORESTART | USERONLY}] [-serverpool "<serverpool_list>" [-pqpool <pq_server_pools>]] [-node <node_list>] [-diskgroup "<diskgroup_list>"] [-acfspath "<acfs_path_list>"] [-eval] [-fixed] [-css_critical {YES | NO}] [-cpucount <cpu_count>] [-memorytarget <memory_target>] [-maxmemory <max_memory>] [-defaultnetnum <network_number>] [-verbose]
+
+
+
+srvctl add database -db kbldc_SIT3 -oraclehome /u02/app/oracle/product/19.0.0.0/dbhome_3 -dbtype RAC -spfile +DATAC3/KBLDC_SIT3/PARAMETERFILE/spfile.4919.1184343491
+
+
+srvctl modify database -d kbldc_SIT3 -spfile +DATAC3/KBLDC_SIT3/PARAMETERFILE/spfile.4919.1184343491
+
+ srvctl add service -db kbldc_SIT3 -service kbldc_qr -preferred kbldc1 -available kbldc2
+ 
+ 
+ 
+ 
+=========================================================================================================================
+
